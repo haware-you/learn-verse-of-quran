@@ -1,0 +1,318 @@
+@import "tailwindcss";
+
+/*
+  Theme colours are defined ONCE here as CSS custom properties. No component ever
+  hardcodes a hex — they read var(--theme-<id>). Recolouring a theme is a one-line edit.
+
+  Colour is used for ACCENTS only: the rail down the study page, badges, journal dots,
+  stat bars. Never as a saturated background behind Arabic or translation text, because
+  scripture has to stay maximally legible.
+*/
+
+:root {
+  --bg: #fbfaf7;
+  --bg-raised: #ffffff;
+  --bg-sunken: #f3f1ec;
+  --fg: #1c1917;
+  --fg-muted: #57534e;
+  --fg-subtle: #857f78;
+  --border: #e4e0d8;
+  --border-strong: #d3cec3;
+  /* Coral is a POSITION colour, not a brand colour — active nav, the current numeral in
+     a count, today in the week strip, focus rings. Nothing else. See design.md §3. */
+  --accent: #e0625c;
+  --accent-ink: #ffffff;
+  /* Near-black, for the single primary button on a page. One per screen. */
+  --ink: #16130f;
+  --ink-fg: #fbfaf7;
+  --danger: #b91c1c;
+  --ok: #15803d;
+
+  /* Paper for the mushaf hero: a touch warmer than --bg-raised so the page block reads
+     as a physical object rather than another panel. */
+  --paper: #fffdf8;
+  --paper-edge: #eae4d8;
+
+  --theme-ahkam: #4f46e5;
+  --theme-kawniyyah: #0284c7;
+  --theme-qasas: #b45309;
+  --theme-aqidah: #7c3aed;
+  --theme-akhlaq: #e11d48;
+  --theme-muamalah: #0d9488;
+  --theme-akhirah: #334155;
+  --theme-dua: #059669;
+  --theme-sabr: #78716c;
+  --theme-dakwah: #ea580c;
+  --theme-family: #c026d3;
+  --theme-tazkiyah: #65a30d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17161a;
+    --bg-raised: #201f24;
+    --bg-sunken: #121114;
+    --fg: #f0ede8;
+    --fg-muted: #b3ada4;
+    --fg-subtle: #8a847b;
+    --border: #33313a;
+    --border-strong: #46434e;
+    --accent: #f0817b;
+    --accent-ink: #1a0f0e;
+    /* The "near-black" primary button inverts to near-white on a dark ground. */
+    --ink: #f0ede8;
+    --ink-fg: #17161a;
+    --danger: #f87171;
+    --ok: #4ade80;
+
+    --paper: #232227;
+    --paper-edge: #34323a;
+
+    --theme-ahkam: #818cf8;
+    --theme-kawniyyah: #38bdf8;
+    --theme-qasas: #fbbf24;
+    --theme-aqidah: #a78bfa;
+    --theme-akhlaq: #fb7185;
+    --theme-muamalah: #2dd4bf;
+    --theme-akhirah: #94a3b8;
+    --theme-dua: #34d399;
+    --theme-sabr: #d6d3d1;
+    --theme-dakwah: #fb923c;
+    --theme-family: #e879f9;
+    --theme-tazkiyah: #a3e635;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #17161a;
+  --bg-raised: #201f24;
+  --bg-sunken: #121114;
+  --fg: #f0ede8;
+  --fg-muted: #b3ada4;
+  --fg-subtle: #8a847b;
+  --border: #33313a;
+  --border-strong: #46434e;
+  --accent: #f0817b;
+  --accent-ink: #1a0f0e;
+  --ink: #f0ede8;
+  --ink-fg: #17161a;
+  --danger: #f87171;
+  --ok: #4ade80;
+
+  --paper: #232227;
+  --paper-edge: #34323a;
+
+  --theme-ahkam: #818cf8;
+  --theme-kawniyyah: #38bdf8;
+  --theme-qasas: #fbbf24;
+  --theme-aqidah: #a78bfa;
+  --theme-akhlaq: #fb7185;
+  --theme-muamalah: #2dd4bf;
+  --theme-akhirah: #94a3b8;
+  --theme-dua: #34d399;
+  --theme-sabr: #d6d3d1;
+  --theme-dakwah: #fb923c;
+  --theme-family: #e879f9;
+  --theme-tazkiyah: #a3e635;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-raised: var(--bg-raised);
+  --color-bg-sunken: var(--bg-sunken);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-border-base: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-ink: var(--ink);
+  --color-ink-fg: var(--ink-fg);
+  --color-paper: var(--paper);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --font-arabic: var(--font-amiri), "Traditional Arabic", serif;
+  --font-display: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Theme backdrop --------------------------------------------------------- */
+
+/*
+  The hand-painted per-theme scene. Three things keep it from competing with scripture,
+  and all three are load-bearing rather than decorative:
+
+  1. `opacity` holds it far below text contrast. Dark mode uses a LOWER value, not a
+     higher one — a bright painting on a dark ground is far louder than the same painting
+     on a light one.
+  2. The mask fades the art out of the centre column, where the mushaf hero and the
+     translation live. Art survives at the edges; text sits on clean --bg.
+  3. `z-index: -1` + `pointer-events: none` keep it behind and inert. It is never a
+     target, and it never carries meaning — see ThemeBackdrop in theme-visual.tsx.
+
+  Anyone who has asked the OS to reduce motion or transparency gets it removed entirely.
+*/
+:root {
+  --theme-art-opacity: 0.1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --theme-art-opacity: 0.07;
+  }
+}
+
+:root[data-theme="dark"] {
+  --theme-art-opacity: 0.07;
+}
+
+.theme-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: var(--theme-art-opacity);
+  /* Clear the centre column so nothing paints behind the Arabic. */
+  -webkit-mask-image: radial-gradient(
+    ellipse 55% 70% at 50% 45%,
+    transparent 40%,
+    #000 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 55% 70% at 50% 45%,
+    transparent 40%,
+    #000 100%
+  );
+}
+
+/*
+  The theme-colour wash.
+
+  The KÖK BÖRÜ look is built on a desaturated cold base carrying exactly ONE warm accent.
+  The artwork supplies the cold base and nothing else; this layer supplies the accent, and
+  it is the theme's own colour. That is what makes twelve separate paintings read as one
+  film instead of twelve stock images — and it means a theme can be recoloured from
+  `--theme-<id>` without regenerating any art.
+
+  `soft-light` tints without flattening the painting's values, so the brushwork survives.
+*/
+.theme-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--theme-art-accent, transparent);
+  mix-blend-mode: soft-light;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .theme-backdrop {
+    display: none;
+  }
+}
+
+/* Arabic ---------------------------------------------------------------- */
+
+.arabic {
+  font-family: var(--font-amiri), "Amiri", "Traditional Arabic", serif;
+  direction: rtl;
+  text-align: right;
+  line-height: 2.15;
+  font-size: 1.9rem;
+  /* Quranic text carries dense diacritics; extra leading keeps them from colliding. */
+  word-spacing: 0.08em;
+}
+
+.arabic-sm {
+  font-family: var(--font-amiri), "Amiri", "Traditional Arabic", serif;
+  direction: rtl;
+  line-height: 1.9;
+}
+
+/* The focus ayah must be unambiguous inside a passage — everything from the root
+   quiz onward refers to it. Marked by weight and a left rail, not by colour alone. */
+.ayah-focus {
+  background: var(--bg-raised);
+  box-shadow: inset 3px 0 0 0 var(--theme-color, var(--accent));
+}
+
+/* Utilities -------------------------------------------------------------- */
+
+.themed {
+  --tc: var(--theme-color, var(--accent));
+}
+
+textarea,
+input {
+  font-family: inherit;
+}
+
+textarea:focus-visible,
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Display type ----------------------------------------------------------- */
+
+/* Serif for nouns (headings, titles, quotes), sans for machinery (labels, buttons,
+   counts). Two voices only — Amiri is for Arabic and takes on no Latin duties. */
+.display {
+  font-family: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.quote {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-style: italic;
+}
+
+/* Surfaces --------------------------------------------------------------- */
+
+/*
+  Exactly ONE element per screen gets elevation — the hero passage card. Everything
+  else separates by tone (--bg / --bg-raised / --bg-sunken) plus a --border hairline.
+  Nothing in this app has a border AND a shadow.
+*/
+.paper {
+  background: var(--paper);
+  border-radius: 16px;
+  box-shadow:
+    0 24px 48px -12px rgb(28 25 23 / 0.18),
+    0 4px 12px -4px rgb(28 25 23 / 0.08);
+}
+
+/* Shadows do not read on a dark ground — the card is defined by an edge instead. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .paper {
+    box-shadow: 0 0 0 1px var(--border-strong);
+  }
+}
+
+:root[data-theme="dark"] .paper {
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

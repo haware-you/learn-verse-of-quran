@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+build/
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+/data/tafsir/
+/data/.cache/
+/data/.pglite/
+# PGlite corrupts on abrupt shutdown and the datadir gets set aside as
+# .pglite.corrupt-<date>. The pattern above does NOT match those, and each one is ~39MB
+# of binary — they must never reach a commit.
+/data/.pglite.corrupt-*/

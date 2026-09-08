@@ -1,0 +1,488 @@
+{
+  "id": "sabr",
+  "name_en": "Patience and Endurance",
+  "name_id": "Sabar",
+  "description_en": "Holding fast under what Allah decrees: trial, affliction, delay, and denial — and the reward promised to those who endure.",
+  "description_id": "Bertahan atas apa yang Allah tetapkan: ujian, musibah, penundaan, dan penolakan — serta ganjaran bagi orang-orang yang sabar.",
+  "source_note": "Boundary: sabr is endurance under what Allah DECREES — affliction, delay, denial, and the discipline of holding to obedience when it is costly. Conduct directed outward toward other people belongs to `akhlaq`; the inner state of the soul before Allah belongs to `tazkiyah`. Verses that pair sabr with tawakkul are kept here when the endurance is the point rather than the reliance (16:42, 29:59, 14:12). Passages about the reward of the patient are kept here rather than in `akhirah` when the verse names sabr as the reason for the reward.",
+  "color": "stone",
+  "icon": "mountain",
+  "entries": [
+    {
+      "surah": 2,
+      "ayahStart": 153,
+      "ayahEnd": 157,
+      "focus": 155,
+      "note": "We will surely test you with fear, hunger, and loss of wealth, lives and fruits"
+    },
+    {
+      "surah": 2,
+      "ayahStart": 45,
+      "ayahEnd": 46,
+      "focus": 45,
+      "note": "Seek help through patience and prayer"
+    },
+    {
+      "surah": 2,
+      "ayahStart": 214,
+      "ayahEnd": 214,
+      "focus": 214,
+      "note": "Do you suppose you will enter Paradise without what came to those before you"
+    },
+    {
+      "surah": 2,
+      "ayahStart": 177,
+      "ayahEnd": 177,
+      "focus": 177,
+      "note": "The patient in poverty, hardship and the moment of fear — those are the truthful"
+    },
+    {
+      "surah": 2,
+      "ayahStart": 249,
+      "ayahEnd": 250,
+      "focus": 250,
+      "note": "Our Lord, pour upon us patience and plant firmly our feet"
+    },
+    {
+      "surah": 3,
+      "ayahStart": 200,
+      "ayahEnd": 200,
+      "focus": 200,
+      "note": "Persevere, endure, remain stationed, and fear Allah"
+    },
+    {
+      "surah": 3,
+      "ayahStart": 186,
+      "ayahEnd": 186,
+      "focus": 186,
+      "note": "You will surely be tested in your possessions and in yourselves"
+    },
+    {
+      "surah": 3,
+      "ayahStart": 139,
+      "ayahEnd": 142,
+      "focus": 139,
+      "note": "Do not weaken and do not grieve — you will be superior if you are believers"
+    },
+    {
+      "surah": 3,
+      "ayahStart": 146,
+      "ayahEnd": 148,
+      "focus": 146,
+      "note": "They never lost assurance at what struck them — and Allah loves the steadfast"
+    },
+    {
+      "surah": 3,
+      "ayahStart": 120,
+      "ayahEnd": 120,
+      "focus": 120,
+      "note": "If you are patient and fear Allah, their plot will not harm you at all"
+    },
+    {
+      "surah": 3,
+      "ayahStart": 15,
+      "ayahEnd": 17,
+      "focus": 17,
+      "note": "The patient, the truthful, the obedient, and those who seek forgiveness before dawn"
+    },
+    {
+      "surah": 3,
+      "ayahStart": 172,
+      "ayahEnd": 174,
+      "focus": 173,
+      "note": "Sufficient for us is Allah, and He is the best Disposer of affairs"
+    },
+    {
+      "surah": 64,
+      "ayahStart": 11,
+      "ayahEnd": 13,
+      "focus": 11,
+      "note": "No disaster strikes except by permission of Allah"
+    },
+    {
+      "surah": 57,
+      "ayahStart": 22,
+      "ayahEnd": 23,
+      "focus": 23,
+      "note": "So that you not despair over what has eluded you, nor exult over what He has given you"
+    },
+    {
+      "surah": 9,
+      "ayahStart": 51,
+      "ayahEnd": 52,
+      "focus": 51,
+      "note": "Never will we be struck except by what Allah has decreed for us"
+    },
+    {
+      "surah": 21,
+      "ayahStart": 34,
+      "ayahEnd": 35,
+      "focus": 35,
+      "note": "We test you with evil and with good as trial, and to Us you will be returned"
+    },
+    {
+      "surah": 67,
+      "ayahStart": 1,
+      "ayahEnd": 2,
+      "focus": 2,
+      "note": "He created death and life to test which of you is best in deed"
+    },
+    {
+      "surah": 29,
+      "ayahStart": 1,
+      "ayahEnd": 3,
+      "focus": 2,
+      "note": "Do people think they will be left to say 'We believe' and not be tried"
+    },
+    {
+      "surah": 47,
+      "ayahStart": 31,
+      "ayahEnd": 31,
+      "focus": 31,
+      "note": "We will surely test you until We make evident those who strive and the patient"
+    },
+    {
+      "surah": 8,
+      "ayahStart": 27,
+      "ayahEnd": 28,
+      "focus": 28,
+      "note": "Your properties and your children are but a trial"
+    },
+    {
+      "surah": 94,
+      "ayahStart": 1,
+      "ayahEnd": 8,
+      "focus": 6,
+      "note": "Indeed, with hardship comes ease"
+    },
+    {
+      "surah": 65,
+      "ayahStart": 2,
+      "ayahEnd": 3,
+      "focus": 3,
+      "note": "Whoever relies upon Allah — He is sufficient for him"
+    },
+    {
+      "surah": 65,
+      "ayahStart": 7,
+      "ayahEnd": 7,
+      "focus": 7,
+      "note": "Allah will bring about, after hardship, ease"
+    },
+    {
+      "surah": 12,
+      "ayahStart": 86,
+      "ayahEnd": 87,
+      "focus": 87,
+      "note": "Do not despair of relief from Allah"
+    },
+    {
+      "surah": 12,
+      "ayahStart": 83,
+      "ayahEnd": 84,
+      "focus": 83,
+      "note": "Jacob after the second loss: patience is most fitting"
+    },
+    {
+      "surah": 12,
+      "ayahStart": 16,
+      "ayahEnd": 18,
+      "focus": 18,
+      "note": "Jacob at the false blood on the shirt: Allah is the one sought for help"
+    },
+    {
+      "surah": 12,
+      "ayahStart": 88,
+      "ayahEnd": 90,
+      "focus": 90,
+      "note": "Whoever fears Allah and is patient — Allah does not allow reward to be lost"
+    },
+    {
+      "surah": 21,
+      "ayahStart": 83,
+      "ayahEnd": 84,
+      "focus": 83,
+      "note": "Job: adversity has touched me, and You are the most merciful of the merciful"
+    },
+    {
+      "surah": 38,
+      "ayahStart": 41,
+      "ayahEnd": 44,
+      "focus": 44,
+      "note": "We found him patient — an excellent servant"
+    },
+    {
+      "surah": 21,
+      "ayahStart": 85,
+      "ayahEnd": 86,
+      "focus": 85,
+      "note": "Ishmael, Idris and Dhul-Kifl — all were of the patient"
+    },
+    {
+      "surah": 68,
+      "ayahStart": 48,
+      "ayahEnd": 50,
+      "focus": 48,
+      "note": "Be patient for the decision of your Lord; be not like the companion of the fish"
+    },
+    {
+      "surah": 46,
+      "ayahStart": 35,
+      "ayahEnd": 35,
+      "focus": 35,
+      "note": "Be patient as were those of determination among the messengers"
+    },
+    {
+      "surah": 18,
+      "ayahStart": 66,
+      "ayahEnd": 70,
+      "focus": 69,
+      "note": "Moses with al-Khidr: you will find me, if Allah wills, patient"
+    },
+    {
+      "surah": 7,
+      "ayahStart": 127,
+      "ayahEnd": 129,
+      "focus": 128,
+      "note": "Seek help through Allah and be patient — the earth belongs to Allah"
+    },
+    {
+      "surah": 7,
+      "ayahStart": 123,
+      "ayahEnd": 126,
+      "focus": 126,
+      "note": "The magicians under threat: our Lord, pour upon us patience"
+    },
+    {
+      "surah": 20,
+      "ayahStart": 70,
+      "ayahEnd": 73,
+      "focus": 72,
+      "note": "Decree whatever you decree — you can only decree for this worldly life"
+    },
+    {
+      "surah": 14,
+      "ayahStart": 11,
+      "ayahEnd": 12,
+      "focus": 12,
+      "note": "We will surely be patient against whatever harm you cause us"
+    },
+    {
+      "surah": 11,
+      "ayahStart": 115,
+      "ayahEnd": 116,
+      "focus": 115,
+      "note": "Be patient — Allah does not allow to be lost the reward of those who do good"
+    },
+    {
+      "surah": 6,
+      "ayahStart": 33,
+      "ayahEnd": 34,
+      "focus": 34,
+      "note": "Messengers were denied before you, but they were patient over the denial"
+    },
+    {
+      "surah": 73,
+      "ayahStart": 10,
+      "ayahEnd": 11,
+      "focus": 10,
+      "note": "Be patient over what they say and avoid them with gracious avoidance"
+    },
+    {
+      "surah": 70,
+      "ayahStart": 5,
+      "ayahEnd": 7,
+      "focus": 5,
+      "note": "So be patient with gracious patience"
+    },
+    {
+      "surah": 76,
+      "ayahStart": 23,
+      "ayahEnd": 26,
+      "focus": 24,
+      "note": "Be patient for the decision of your Lord and do not obey a sinner or ingrate"
+    },
+    {
+      "surah": 20,
+      "ayahStart": 130,
+      "ayahEnd": 132,
+      "focus": 130,
+      "note": "Be patient over what they say, and exalt your Lord before sunrise and sunset"
+    },
+    {
+      "surah": 52,
+      "ayahStart": 47,
+      "ayahEnd": 49,
+      "focus": 48,
+      "note": "Be patient for the decision of your Lord — indeed, you are in Our eyes"
+    },
+    {
+      "surah": 30,
+      "ayahStart": 60,
+      "ayahEnd": 60,
+      "focus": 60,
+      "note": "So be patient — indeed, the promise of Allah is truth"
+    },
+    {
+      "surah": 16,
+      "ayahStart": 126,
+      "ayahEnd": 128,
+      "focus": 127,
+      "note": "Be patient, and your patience is not but through Allah"
+    },
+    {
+      "surah": 38,
+      "ayahStart": 17,
+      "ayahEnd": 17,
+      "focus": 17,
+      "note": "Be patient over what they say, and remember David, possessor of strength"
+    },
+    {
+      "surah": 18,
+      "ayahStart": 27,
+      "ayahEnd": 28,
+      "focus": 28,
+      "note": "Keep yourself patient with those who call upon their Lord morning and evening"
+    },
+    {
+      "surah": 19,
+      "ayahStart": 65,
+      "ayahEnd": 65,
+      "focus": 65,
+      "note": "Worship Him and be steadfast in His worship"
+    },
+    {
+      "surah": 31,
+      "ayahStart": 16,
+      "ayahEnd": 17,
+      "focus": 17,
+      "note": "Be patient over what befalls you — that is of the matters requiring determination"
+    },
+    {
+      "surah": 42,
+      "ayahStart": 41,
+      "ayahEnd": 43,
+      "focus": 43,
+      "note": "Whoever is patient and forgives — that is of the matters requiring determination"
+    },
+    {
+      "surah": 39,
+      "ayahStart": 10,
+      "ayahEnd": 10,
+      "focus": 10,
+      "note": "The patient will be given their reward without account"
+    },
+    {
+      "surah": 13,
+      "ayahStart": 22,
+      "ayahEnd": 24,
+      "focus": 22,
+      "note": "Those who are patient seeking the countenance of their Lord"
+    },
+    {
+      "surah": 23,
+      "ayahStart": 109,
+      "ayahEnd": 111,
+      "focus": 111,
+      "note": "I have rewarded them this Day for their patient endurance"
+    },
+    {
+      "surah": 25,
+      "ayahStart": 75,
+      "ayahEnd": 76,
+      "focus": 75,
+      "note": "Awarded the Chamber for what they patiently endured"
+    },
+    {
+      "surah": 28,
+      "ayahStart": 54,
+      "ayahEnd": 55,
+      "focus": 54,
+      "note": "Given their reward twice for what they patiently endured"
+    },
+    {
+      "surah": 76,
+      "ayahStart": 12,
+      "ayahEnd": 14,
+      "focus": 12,
+      "note": "Rewarded for what they patiently endured with a garden and silk"
+    },
+    {
+      "surah": 16,
+      "ayahStart": 96,
+      "ayahEnd": 97,
+      "focus": 96,
+      "note": "Reward according to the best of what they used to do"
+    },
+    {
+      "surah": 11,
+      "ayahStart": 9,
+      "ayahEnd": 11,
+      "focus": 11,
+      "note": "Except for those who are patient and do righteous deeds"
+    },
+    {
+      "surah": 41,
+      "ayahStart": 34,
+      "ayahEnd": 35,
+      "focus": 35,
+      "note": "Repel evil by what is better — none is granted it except those who are patient"
+    },
+    {
+      "surah": 32,
+      "ayahStart": 23,
+      "ayahEnd": 24,
+      "focus": 24,
+      "note": "We made from among them leaders guiding by Our command when they were patient"
+    },
+    {
+      "surah": 33,
+      "ayahStart": 35,
+      "ayahEnd": 35,
+      "focus": 35,
+      "note": "The patient men and the patient women, among those Allah has prepared forgiveness for"
+    },
+    {
+      "surah": 22,
+      "ayahStart": 34,
+      "ayahEnd": 35,
+      "focus": 35,
+      "note": "The patient over what has afflicted them, whose hearts are fearful at His mention"
+    },
+    {
+      "surah": 90,
+      "ayahStart": 13,
+      "ayahEnd": 17,
+      "focus": 17,
+      "note": "Advised one another to patience and advised one another to compassion"
+    },
+    {
+      "surah": 103,
+      "ayahStart": 1,
+      "ayahEnd": 3,
+      "focus": 3,
+      "note": "Advised one another to truth and advised one another to patience"
+    },
+    {
+      "surah": 16,
+      "ayahStart": 41,
+      "ayahEnd": 42,
+      "focus": 42,
+      "note": "Those who endured patiently and upon their Lord relied"
+    },
+    {
+      "surah": 29,
+      "ayahStart": 58,
+      "ayahEnd": 59,
+      "focus": 59,
+      "note": "Who have been patient and upon their Lord rely"
+    },
+    {
+      "surah": 8,
+      "ayahStart": 45,
+      "ayahEnd": 46,
+      "focus": 46,
+      "note": "Be patient — indeed, Allah is with the patient"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import { ThemeIconGlyph, themeVar } from "@/components/theme-visual";
 import { SectionHeader, SplitCanvas } from "@/components/canvas";
 import { PassageHero } from "@/components/passage-hero";
 import { JournalTimeline, WeekStrip, type JournalItem } from "@/components/rail-modules";
+import { Prologue } from "@/components/prologue";
 import { startSession } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -112,7 +113,9 @@ export default async function Home() {
   const done = stats.totals?.completed ?? 0;
 
   return (
-    <SplitCanvas
+    <>
+      <Prologue />
+      <SplitCanvas
       rail={
         <div className="space-y-10">
           <WeekStrip days={stats.days} streak={computeStreak(stats.days)} />
@@ -222,7 +225,8 @@ export default async function Home() {
           </ul>
         </section>
       </div>
-    </SplitCanvas>
+      </SplitCanvas>
+    </>
   );
 }
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Amiri, Inter, Instrument_Serif } from "next/font/google";
+import { Amiri, Aref_Ruqaa, Inter, Instrument_Serif } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 import { IconRail } from "@/components/shell";
@@ -22,6 +22,18 @@ const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument-serif",
   display: "swap",
 });
+/**
+ * Ornate calligraphic Arabic (Ruqʿah style) for display use only — the surah name on
+ * the hero and the daily card. Amiri still owns body scripture; this is a headline face.
+ * Self-hosted at build time like the rest, so it works with the network unplugged.
+ * Swap this one line for a licensed Thuluth face if one is added under public/fonts.
+ */
+const arefRuqaa = Aref_Ruqaa({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "700"],
+  variable: "--font-aref-ruqaa",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Ayah Study",
@@ -40,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${amiri.variable} ${instrumentSerif.variable}`}
+      className={`${inter.variable} ${amiri.variable} ${instrumentSerif.variable} ${arefRuqaa.variable}`}
     >
       <body className="min-h-screen font-sans">
         {/*

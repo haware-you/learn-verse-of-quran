@@ -164,6 +164,16 @@ body {
   line-height: 1.9;
 }
 
+/* Ornate calligraphic display, for the surah NAME only — never body scripture, which
+   stays in Amiri for legibility. Ruqʿah face today; drop in a Thuluth face by swapping
+   --font-aref-ruqaa in layout.tsx. */
+.calligraphy {
+  font-family: var(--font-aref-ruqaa), var(--font-amiri), "Amiri", serif;
+  direction: rtl;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
 /* The focus ayah must be unambiguous inside a passage — everything from the root
    quiz onward refers to it. Marked by weight and a left rail, not by colour alone. */
 .ayah-focus {

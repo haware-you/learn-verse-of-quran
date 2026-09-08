@@ -121,10 +121,22 @@ export function DailyRoulette(props: Props) {
               icon={shown.themeIcon}
               size="sm"
             />
+            {shown.surahNameAr && (
+              <p
+                lang="ar"
+                className={`calligraphy text-5xl leading-tight transition-opacity sm:text-6xl ${
+                  settled ? "opacity-100" : "opacity-60"
+                }`}
+                style={{ color: tc }}
+              >
+                {shown.surahNameAr}
+              </p>
+            )}
             <p
-              className={`text-2xl font-semibold tracking-tight tabular-nums transition-opacity sm:text-3xl ${
+              className={`text-sm font-medium tracking-tight tabular-nums transition-opacity ${
                 settled ? "opacity-100" : "opacity-70"
               }`}
+              style={{ color: "var(--fg-muted)" }}
             >
               {ref(shown)}
             </p>

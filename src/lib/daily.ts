@@ -26,6 +26,8 @@ export type DailyCandidate = {
   themeIcon: ThemeIcon;
   surah: number;
   surahName: string;
+  /** The surah name in Arabic script, for the calligraphic display line. */
+  surahNameAr: string;
   ayahStart: number;
   ayahEnd: number;
   focus: number;
@@ -59,6 +61,7 @@ const REEL_LENGTH = 18;
 export async function selectDaily(userId: string, date = localDateKey()): Promise<DailyPick> {
   const [themes, surahs] = await Promise.all([getThemes(), getSurahs()]);
   const surahName = new Map(surahs.map((s) => [s.surah, s.transliteration]));
+  const surahNameAr = new Map(surahs.map((s) => [s.surah, s.name]));
 
   const all: DailyCandidate[] = themes.flatMap((theme) =>
     theme.entries.map((e) => ({
@@ -67,6 +70,7 @@ export async function selectDaily(userId: string, date = localDateKey()): Promis
       themeIcon: theme.icon,
       surah: e.surah,
       surahName: surahName.get(e.surah) ?? `Surah ${e.surah}`,
+      surahNameAr: surahNameAr.get(e.surah) ?? "",
       ayahStart: e.ayahStart,
       ayahEnd: e.ayahEnd,
       focus: e.focus,

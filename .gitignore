@@ -14,3 +14,5 @@ next-env.d.ts
 # .pglite.corrupt-<date>. The pattern above does NOT match those, and each one is ~39MB
 # of binary — they must never reach a commit.
 /data/.pglite.corrupt-*/
+.vercel
+.env*

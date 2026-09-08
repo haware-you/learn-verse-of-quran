@@ -1,6 +1,5 @@
 import { db } from "./db";
 import { users } from "./db/schema";
-import { eq } from "drizzle-orm";
 
 /**
  * THE ONLY PLACE THE CURRENT USER IS HARDCODED.
@@ -19,11 +18,4 @@ export async function getCurrentUserId(): Promise<string> {
     throw new Error("No user exists. Run `npm run db:init` to create your local user.");
   }
   return first.id;
-}
-
-export async function ensureUser(id: string, name: string) {
-  const existing = await db.select().from(users).where(eq(users.id, id)).limit(1);
-  if (existing.length) return existing[0];
-  const [created] = await db.insert(users).values({ id, name }).returning();
-  return created;
 }

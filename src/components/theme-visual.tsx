@@ -14,7 +14,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { ThemeIcon } from "@/lib/theme-tokens";
-import { themeArtImage } from "@/lib/theme-art";
 
 /**
  * Colour is NEVER the sole carrier of theme identity.
@@ -53,36 +52,6 @@ export function ThemeIconGlyph({
 
 /** The CSS custom property holding this theme's colour. */
 export const themeVar = (id: string) => `var(--theme-${id}, var(--accent))`;
-
-/**
- * Fixed hand-painted backdrop for the active theme.
- *
- * Renders nothing when the theme has no art yet, so this is safe to mount everywhere
- * while `public/theme-art/` is still filling up.
- *
- * The layer is `aria-hidden` and non-interactive: it carries no information. Theme
- * identity is still carried by the icon, the name and the colour, exactly as before —
- * a backdrop that were load-bearing would fail the same colour-alone test the rest of
- * this file exists to satisfy.
- */
-export function ThemeBackdrop({ id }: { id: string }) {
-  const image = themeArtImage(id);
-  if (image === "none") return null;
-
-  return (
-    <div
-      aria-hidden="true"
-      className="theme-backdrop"
-      style={
-        {
-          backgroundImage: image,
-          // The single accent the cold base art deliberately leaves out.
-          "--theme-art-accent": `color-mix(in srgb, ${themeVar(id)} 45%, transparent)`,
-        } as React.CSSProperties
-      }
-    />
-  );
-}
 
 export function ThemeBadge({
   id,

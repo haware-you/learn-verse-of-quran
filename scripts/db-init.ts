@@ -12,6 +12,7 @@
 import "dotenv/config";
 import { join } from "node:path";
 import { eq } from "drizzle-orm";
+import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import { users } from "../src/lib/db/schema.ts";
 import * as schema from "../src/lib/db/schema.ts";
 
@@ -21,7 +22,9 @@ const USER_NAME = process.env.LOCAL_USER_NAME ?? "Local";
 
 async function main() {
   const url = process.env.DATABASE_URL;
-  let db: { select: typeof users.$inferSelect extends never ? never : any; insert: any };
+  // Both drivers expose the same query API; typed as the postgres-js flavour, matching
+  // src/lib/db/index.ts.
+  let db: PostgresJsDatabase<typeof schema>;
   let close: () => Promise<void> = async () => {};
 
   if (url) {

@@ -151,16 +151,6 @@ export async function saveAiFeedback(sessionId: string, model: string, feedback:
   await db.insert(aiFeedback).values({ sessionId, model, feedback });
 }
 
-export async function getAiFeedback(sessionId: string) {
-  const [row] = await db
-    .select()
-    .from(aiFeedback)
-    .where(eq(aiFeedback.sessionId, sessionId))
-    .orderBy(desc(aiFeedback.createdAt))
-    .limit(1);
-  return row ?? null;
-}
-
 /* ------------------------------------------------------------ journal/stats */
 
 export async function listSessions(userId: string, opts: { themeId?: string; limit?: number } = {}) {

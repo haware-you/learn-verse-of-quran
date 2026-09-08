@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Monitor, Moon, Sun } from "lucide-react";
 
-export type ThemeChoice = "light" | "dark" | "system";
+type ThemeChoice = "light" | "dark" | "system";
 
 const ORDER: ThemeChoice[] = ["system", "light", "dark"];
 const META = {
@@ -12,7 +12,7 @@ const META = {
   dark: { icon: Moon, label: "Theme: dark" },
 } as const;
 
-export const THEME_STORAGE_KEY = "ayah-study-theme";
+const THEME_STORAGE_KEY = "ayah-study-theme";
 
 /**
  * Writes the choice to the <html> element the same way the pre-hydration script in
@@ -30,41 +30,51 @@ function apply(choice: ThemeChoice) {
   }
 }
 
+/* localStorage as an external store, so the stored choice is read during hydration
+   without a setState-in-effect. The server snapshot is always "system": the server
+   cannot read localStorage, so committing to anything else would guarantee a mismatch. */
+const listeners = new Set<() => void>();
+
+function subscribe(cb: () => void) {
+  listeners.add(cb);
+  return () => {
+    listeners.delete(cb);
+  };
+}
+
+function readChoice(): ThemeChoice {
+  try {
+    const stored = localStorage.getItem(THEME_STORAGE_KEY);
+    if (stored === "light" || stored === "dark" || stored === "system") return stored;
+  } catch {
+    /* private mode / blocked storage — the system default is a fine answer */
+  }
+  return "system";
+}
+
+function writeChoice(next: ThemeChoice) {
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, next);
+  } catch {
+    /* the theme still applies for this page view */
+  }
+  listeners.forEach((cb) => cb());
+}
+
 /**
  * Cycles system → light → dark. Three states rather than two because a plain toggle
  * strands anyone whose OS already switches at dusk — "system" has to stay reachable.
- *
- * Renders the system icon until mounted: the stored choice lives in localStorage, which
- * the server cannot read, so committing to an icon during SSR would guarantee a mismatch.
  */
 export function ThemeToggle({ className = "" }: { className?: string }) {
-  const [choice, setChoice] = useState<ThemeChoice>("system");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    try {
-      const stored = localStorage.getItem(THEME_STORAGE_KEY);
-      if (stored === "light" || stored === "dark" || stored === "system") {
-        setChoice(stored);
-      }
-    } catch {
-      /* private mode / blocked storage — the system default is a fine answer */
-    }
-  }, []);
+  const choice = useSyncExternalStore<ThemeChoice>(subscribe, readChoice, () => "system");
 
   function cycle() {
     const next = ORDER[(ORDER.indexOf(choice) + 1) % ORDER.length];
-    setChoice(next);
     apply(next);
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, next);
-    } catch {
-      /* the theme still applies for this page view */
-    }
+    writeChoice(next);
   }
 
-  const { icon: Icon, label } = META[mounted ? choice : "system"];
+  const { icon: Icon, label } = META[choice];
 
   return (
     <button

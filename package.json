@@ -16,7 +16,6 @@
     "data:tafsir": "tsx scripts/prefetch-tafsir.ts",
     "validate:themes": "tsx scripts/validate-themes.ts",
     "db:generate": "drizzle-kit generate",
-    "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
     "verify": "tsx scripts/verify.ts",
     "db:init": "tsx scripts/db-init.ts"
@@ -33,7 +32,6 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.3.6",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^26.2.0",
     "@types/react": "^19.2.18",

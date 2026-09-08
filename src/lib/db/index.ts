@@ -25,9 +25,7 @@ import * as schema from "./schema";
 type Db = PostgresJsDatabase<typeof schema>;
 
 declare global {
-  // eslint-disable-next-line no-var
   var __db: Db | undefined;
-  // eslint-disable-next-line no-var
   var __pgClient: ReturnType<typeof postgres> | undefined;
 }
 
@@ -53,8 +51,5 @@ async function build(): Promise<Db> {
 
 export const db: Db = globalThis.__db ?? (await build());
 if (process.env.NODE_ENV !== "production") globalThis.__db = db;
-
-/** True when running on the zero-setup embedded database rather than a real server. */
-export const isEmbeddedDb = !process.env.DATABASE_URL;
 
 export { schema };

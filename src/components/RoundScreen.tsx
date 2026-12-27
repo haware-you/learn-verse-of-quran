@@ -1,6 +1,6 @@
 import { Check, Flame, Lightbulb, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { questionById, reference, surahName, verse, type Mode, type Question } from "../lib/content.ts";
+import { questionById, reference, surahName, verse, type Question } from "../lib/content.ts";
 import {
   answer,
   canHint,
@@ -11,38 +11,35 @@ import {
   type Item,
   type Outcome,
   type Result,
+  type Round,
   type Step,
 } from "../lib/game.ts";
 import { HINTS_PER_ROUND } from "../lib/rules.ts";
 import { localDay } from "../lib/storage.ts";
 
-type Shown = { item: Item; question: Question; step: Step; hintsLeft: number; canHint: boolean };
+type Shown = { round: Round; item: Item; question: Question; step: Step };
 
 const TITLES = { surah: "Surah apa ini?", next: "Apa ayat berikutnya?", order: "Susun ayat ini" };
 
-function shownFrom(state: GameState, mode: Mode): Shown | null {
-  const round = state.open[mode];
+function shownFrom(round: Round | null): Shown | null {
   const step = round && currentStep(round);
   if (!round || !step) return null;
   const item = round.items[step.item];
   return {
+    round,
     // A retry is a fresh attempt: hints from the first one do not carry over.
     item: step.attempt === 1 ? item : { ...item, hinted: [] },
     question: questionById.get(item.id)!,
     step,
-    hintsLeft: HINTS_PER_ROUND - round.hints,
-    canHint: canHint(round),
   };
 }
 
 export function RoundScreen({
-  mode,
   state,
   onState,
   onExit,
   onResult,
 }: {
-  mode: Mode;
   state: GameState;
   onState: (s: GameState) => void;
   onExit: () => void;
@@ -50,24 +47,24 @@ export function RoundScreen({
 }) {
   // While feedback is up the state has already moved on, so the answered question is kept.
   const [done, setDone] = useState<{ shown: Shown; choice: number[]; outcome: Outcome } | null>(null);
+  const [placed, setPlaced] = useState<number[]>([]);
   const heading = useRef<HTMLHeadingElement>(null);
   const nextButton = useRef<HTMLButtonElement>(null);
 
-  const shown = done?.shown ?? shownFrom(state, mode);
+  const shown = done?.shown ?? shownFrom(state.open);
 
   useEffect(() => {
-    if (done) {
-      nextButton.current?.focus({ preventScroll: true });
-      nextButton.current?.scrollIntoView({ block: "nearest" });
-    }
+    if (done) nextButton.current?.focus({ preventScroll: true });
   }, [done]);
 
   if (!shown) return null;
-  const { item, question, step } = shown;
+  const { round, item, question, step } = shown;
+  // Hinted words sit first and stay put, whatever was picked before the hint.
+  const order = [...item.hinted, ...placed.filter((i) => !item.hinted.includes(i))];
 
   function submit(choice: number[]) {
     if (done || !shown) return;
-    const outcome = answer(state, mode, choice, localDay());
+    const outcome = answer(state, choice, localDay());
     setDone({ shown, choice, outcome });
     onState(outcome.state);
   }
@@ -76,97 +73,112 @@ export function RoundScreen({
     if (!done) return;
     if (done.outcome.result) return onResult(done.outcome.result);
     setDone(null);
+    setPlaced([]);
     window.scrollTo({ top: 0 });
     heading.current?.focus({ preventScroll: true });
   }
 
   const outcome = done?.outcome ?? null;
   const key = `${step.item}-${step.attempt}`;
-  // What to show after answering: the verse asked about, or the one that follows it.
-  const shownKey = question.type === "next" ? correctOption(question) : question.key;
+  const answerKey = question.type === "next" ? correctOption(question) : question.key;
+  const total = step.total + (outcome && !outcome.correct && step.attempt === 1 ? 1 : 0);
+  const marks = [...round.answers.map((a) => a.correct), ...(outcome ? [outcome.correct] : [])];
 
   return (
-    <div className="stack">
+    <div className="screen with-bar stack">
       <div className="row">
-        <button type="button" className="quiet" aria-label="Keluar. Putaran ini tersimpan." onClick={onExit}>
-          <X size={20} aria-hidden="true" />
+        <button type="button" className="quiet" style={{ padding: "0 0.75rem" }} aria-label="Keluar. Putaran ini tersimpan." onClick={onExit}>
+          <X size={22} aria-hidden="true" />
         </button>
-        <div className="bar grow" aria-hidden="true">
-          <span style={{ width: `${(100 * (step.position - (done ? 0 : 1))) / step.total}%` }} />
+        <div className="grow">
+          <p className="sr-only">
+            Soal {step.position} dari {step.total}
+          </p>
+          <ol className="pips" aria-hidden="true">
+            {Array.from({ length: total }, (_, i) => (
+              <li key={i} data-s={i < marks.length ? (marks[i] ? "ok" : "no") : i === marks.length ? "now" : undefined} />
+            ))}
+          </ol>
         </div>
-        <p className="small nowrap">
-          {step.position} dari {step.total}
-        </p>
+        {step.attempt === 1 ? (
+          <button
+            type="button"
+            className="quiet"
+            style={{ padding: "0 0.75rem" }}
+            aria-label={`Petunjuk, sisa ${HINTS_PER_ROUND - round.hints}`}
+            disabled={!!outcome || !canHint(round)}
+            onClick={() => onState(hint(state, Math.random))}
+          >
+            <Lightbulb size={22} aria-hidden="true" />
+            {HINTS_PER_ROUND - round.hints}
+          </button>
+        ) : null}
       </div>
 
-      <div className="row between end">
-        <div>
-          {step.attempt === 2 ? <p className="small muted">Coba sekali lagi</p> : null}
-          <h1 ref={heading} tabIndex={-1}>
-            {TITLES[question.type]}
-          </h1>
-        </div>
-        <p className="nowrap strong">{state.points} poin</p>
+      <div>
+        {step.attempt === 2 ? <p className="soft">Coba sekali lagi</p> : null}
+        <h1 ref={heading} tabIndex={-1}>
+          {TITLES[question.type]}
+        </h1>
       </div>
 
       {question.type === "order" ? (
-        <OrderQuestion key={key} item={item} question={question} choice={done?.choice ?? null} onSubmit={submit} />
+        <OrderQuestion key={key} item={item} question={question} order={done?.choice ?? order} answered={!!done} onPlace={setPlaced} />
       ) : (
         <ChoiceQuestion key={key} item={item} question={question} choice={done?.choice[0] ?? null} onSubmit={submit} />
       )}
 
-      <div role="status">
-        {outcome ? (
-          <div className="verdict stack" data-ok={outcome.correct} style={{ "--gap": "0.5rem" } as React.CSSProperties}>
-            <div className="row wrap" style={{ gap: "0.5rem" }}>
-              <p className="title">{outcome.correct ? "Benar" : "Belum tepat"}</p>
-              {outcome.points > 0 ? <span className="chip pop">+{outcome.points} poin</span> : null}
-              {outcome.combo >= 2 ? (
-                <span className="chip pop" style={{ animationDelay: "120ms" }}>
-                  <Flame size={16} aria-hidden="true" />
-                  Kombo {outcome.combo}
-                </span>
-              ) : null}
-            </div>
-            {question.type === "order" && !outcome.correct ? (
-              <p className="arabic-sm" lang="ar">
-                {verse(question.key).ar}
-              </p>
-            ) : null}
-            <p className="strong">{reference(shownKey)}</p>
-            {question.type === "order" ? null : <p className="small">{verse(shownKey).id}</p>}
-          </div>
-        ) : null}
-      </div>
-
       {outcome ? (
-        <button ref={nextButton} type="button" className="btn" onClick={next}>
-          {outcome.result ? "Lihat hasil" : "Lanjut"}
-        </button>
-      ) : step.attempt === 1 ? (
-        <button
-          type="button"
-          className="quiet"
-          disabled={!shown.canHint}
-          onClick={() => onState(hint(state, mode, Math.random))}
-        >
-          <Lightbulb size={20} aria-hidden="true" />
-          Petunjuk ({shown.hintsLeft})
-        </button>
+        <div className="actions" data-tone={outcome.correct ? "ok" : "no"}>
+          <div className="stack" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
+            <div role="status">
+              <div className="row wrap" style={{ gap: "0.5rem" }}>
+                <h2>{outcome.correct ? "Benar" : "Belum tepat"}</h2>
+                {outcome.points > 0 ? <span className="chip pop">+{outcome.points} poin</span> : null}
+                {outcome.combo >= 2 ? (
+                  <span className="chip pop" style={{ animationDelay: "120ms" }}>
+                    <Flame size={16} aria-hidden="true" />
+                    Kombo {outcome.combo}
+                  </span>
+                ) : null}
+              </div>
+              {!outcome.correct && question.type !== "surah" ? (
+                <p className="arabic-sm" lang="ar">
+                  {verse(answerKey).ar}
+                </p>
+              ) : null}
+              <p className="strong">{reference(answerKey)}</p>
+              {question.type === "order" ? null : <p className="small">{verse(answerKey).id}</p>}
+            </div>
+            <button ref={nextButton} type="button" className="btn" onClick={next}>
+              {outcome.result ? "Lihat hasil" : "Lanjut"}
+            </button>
+          </div>
+        </div>
+      ) : question.type === "order" ? (
+        <div className="actions" data-tone="plain">
+          <div>
+            <button type="button" className="btn" disabled={order.length < item.options.length} onClick={() => submit(order)}>
+              Periksa
+            </button>
+          </div>
+        </div>
       ) : null}
     </div>
   );
 }
 
-type QuestionProps<Choice> = {
+function ChoiceQuestion({
+  item,
+  question,
+  choice,
+  onSubmit,
+}: {
   item: Item;
   question: Question;
-  /** Set once answered. */
-  choice: Choice | null;
+  choice: number | null;
   onSubmit: (choice: number[]) => void;
-};
-
-function ChoiceQuestion({ item, question, choice, onSubmit }: QuestionProps<number>) {
+}) {
   const answered = choice !== null;
   const right = item.options.indexOf(correctOption(question));
 
@@ -183,12 +195,12 @@ function ChoiceQuestion({ item, question, choice, onSubmit }: QuestionProps<numb
 
   return (
     <>
-      <div className="field">
+      <div className="sheet">
         <p className="arabic" lang="ar">
           {verse(question.key).ar}
         </p>
       </div>
-      <ol className="stack" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
+      <ol className="stack" style={{ "--gap": "0.625rem" } as React.CSSProperties}>
         {item.options.map((o, i) => {
           const removed = item.hinted.includes(i);
           const state = removed
@@ -238,29 +250,36 @@ function ChoiceQuestion({ item, question, choice, onSubmit }: QuestionProps<numb
   );
 }
 
-function OrderQuestion({ item, question, choice, onSubmit }: QuestionProps<number[]>) {
-  const [picked, setPicked] = useState<number[]>([]);
+function OrderQuestion({
+  item,
+  question,
+  order,
+  answered,
+  onPlace,
+}: {
+  item: Item;
+  question: Question;
+  order: number[];
+  answered: boolean;
+  onPlace: (order: number[]) => void;
+}) {
   const target = verse(question.key).words;
-  // Hinted words sit first and stay put. Picking one that a hint then places moves it there.
-  const placed = choice ?? [...item.hinted, ...picked.filter((i) => !item.hinted.includes(i))];
-  const complete = placed.length === item.options.length;
-
   return (
     <>
-      <div className="panel">
-        <p className="strong">{reference(question.key)}</p>
+      <div>
+        <p className="strong sunny">{reference(question.key)}</p>
         <p>{verse(question.key).id}</p>
       </div>
 
-      <ol className="words line" aria-label="Susunanmu, dari kanan ke kiri">
-        {placed.length === 0 ? (
-          <li className="muted small" style={{ direction: "ltr", alignSelf: "center", margin: "auto" }}>
+      <ol className="words line sheet" aria-label="Susunanmu, dari kanan ke kiri">
+        {order.length === 0 ? (
+          <li className="muted" style={{ direction: "ltr", margin: "auto" }}>
             Ketuk kata pertama
           </li>
         ) : null}
-        {placed.map((i, at) => {
+        {order.map((i, at) => {
           const locked = item.hinted.includes(i);
-          const state = choice ? (item.options[i] === target[at] ? "right" : "wrong") : locked ? "locked" : undefined;
+          const state = answered ? (item.options[i] === target[at] ? "right" : "wrong") : locked ? "locked" : undefined;
           return (
             <li key={i}>
               <button
@@ -268,8 +287,8 @@ function OrderQuestion({ item, question, choice, onSubmit }: QuestionProps<numbe
                 className="word"
                 lang="ar"
                 data-state={state}
-                aria-disabled={locked || !!choice}
-                onClick={() => !locked && !choice && setPicked(picked.filter((x) => x !== i))}
+                aria-disabled={locked || answered}
+                onClick={() => !locked && !answered && onPlace(order.filter((x) => x !== i))}
               >
                 {item.options[i]}
                 {state === "wrong" ? <span className="sr-only"> (salah tempat)</span> : null}
@@ -279,29 +298,24 @@ function OrderQuestion({ item, question, choice, onSubmit }: QuestionProps<numbe
         })}
       </ol>
 
-      {choice ? null : (
-        <>
-          <ul className="words" aria-label="Kata yang tersedia">
-            {item.options.map((word, i) => (
-              <li key={i}>
-                {/* Keeps its space when used, so the other words do not move under the thumb. */}
-                <button
-                  type="button"
-                  className="word"
-                  lang="ar"
-                  disabled={placed.includes(i)}
-                  data-state={placed.includes(i) ? "used" : undefined}
-                  onClick={() => setPicked((p) => (p.includes(i) ? p : [...p, i]))}
-                >
-                  {word}
-                </button>
-              </li>
-            ))}
-          </ul>
-          <button type="button" className="btn" disabled={!complete} onClick={() => onSubmit(placed)}>
-            Periksa
-          </button>
-        </>
+      {answered ? null : (
+        <ul className="words middle" aria-label="Kata yang tersedia">
+          {item.options.map((word, i) => (
+            <li key={i}>
+              {/* Keeps its space when used, so the other words do not move under the thumb. */}
+              <button
+                type="button"
+                className="word"
+                lang="ar"
+                disabled={order.includes(i)}
+                data-state={order.includes(i) ? "used" : undefined}
+                onClick={() => onPlace([...order, i])}
+              >
+                {word}
+              </button>
+            </li>
+          ))}
+        </ul>
       )}
     </>
   );

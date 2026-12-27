@@ -1,18 +1,26 @@
 import { App as Phone } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Mode } from "../lib/content.ts";
-import { startRound, type GameState, type Result } from "../lib/game.ts";
+import { startRound, type GameState, type Result, type Scope } from "../lib/game.ts";
 import { loadState, localDay, saveState } from "../lib/storage.ts";
 import { Home } from "./Home.tsx";
+import { Onboarding, type Setup } from "./Onboarding.tsx";
+import { PathScreen } from "./PathScreen.tsx";
+import { ProgressScreen } from "./ProgressScreen.tsx";
 import { ResultScreen } from "./ResultScreen.tsx";
 import { RoundScreen } from "./RoundScreen.tsx";
+import { SettingsScreen } from "./SettingsScreen.tsx";
+import { Tabs, type Tab } from "./Tabs.tsx";
 
-type View = { name: "home" } | { name: "round"; mode: Mode } | { name: "result"; mode: Mode; result: Result };
+type View = { name: "tab"; tab: Tab } | { name: "round" } | { name: "result"; scope: Scope; result: Result };
+const HOME: View = { name: "tab", tab: "home" };
 
 export default function App() {
   const [state, setState] = useState<GameState | null>(null);
-  const [view, setView] = useState<View>({ name: "home" });
+  const [view, setView] = useState<View>(HOME);
+  /** The surah whose sheet is open on the path. */
+  const [sheet, setSheet] = useState<number | null>(null);
+  const [scope, setScope] = useState<Scope>({ mode: "mix", surah: null });
   const [loadFailed, setLoadFailed] = useState(false);
   const [unsaved, setUnsaved] = useState(false);
 
@@ -27,7 +35,6 @@ export default function App() {
       () => setUnsaved(true),
     );
   }, []);
-
   const update = useCallback(
     (next: GameState) => {
       setState(next);
@@ -37,78 +44,119 @@ export default function App() {
   );
 
   const go = useCallback((next: View) => {
+    setSheet(null);
     setView(next);
     window.scrollTo({ top: 0 });
   }, []);
 
-  // Android's back button: leave the round first, and only then the app.
-  const viewName = useRef(view.name);
-  viewName.current = view.name;
+  // Android's back button undoes one step at a time: sheet, screen, tab, app.
+  const back = useRef<() => void>(() => {});
+  back.current = () => {
+    if (sheet !== null) setSheet(null);
+    else if (view.name === "tab" && view.tab === "home") void Phone.exitApp();
+    else go(HOME);
+  };
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
-    const handle = Phone.addListener("backButton", () => {
-      if (viewName.current === "home") void Phone.exitApp();
-      else go({ name: "home" });
-    });
+    const handle = Phone.addListener("backButton", () => back.current());
     return () => void handle.then((h) => h.remove());
-  }, [go]);
+  }, []);
 
   if (loadFailed) {
     return (
-      <div className="panel stack" role="alert">
-        <p className="strong">Kemajuanmu tidak bisa dibaca.</p>
-        <p>Data belum diubah. Coba buka lagi.</p>
-        <button
-          type="button"
-          className="btn"
-          onClick={() => {
-            setLoadFailed(false);
-            load();
-          }}
-        >
-          Coba lagi
-        </button>
-      </div>
-    );
-  }
-  if (!state) return <p className="muted">Memuat…</p>;
-
-  const start = (mode: Mode) => {
-    const next = startRound(state, mode, localDay(), Math.random);
-    if (next !== state) update(next);
-    go({ name: "round", mode });
-  };
-
-  return (
-    <>
-      {unsaved ? (
-        <div className="verdict row between wrap" data-ok="false" role="alert" style={{ marginBottom: "1rem" }}>
-          <p>
-            <strong>Belum tersimpan.</strong> Ruang ponsel mungkin penuh.
-          </p>
-          <button type="button" className="quiet" onClick={() => save(state)}>
+      <div className="screen">
+        <div className="felt stack" role="alert">
+          <h2>Kemajuanmu tidak bisa dibaca</h2>
+          <p>Data belum diubah. Coba buka lagi.</p>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              setLoadFailed(false);
+              load();
+            }}
+          >
             Coba lagi
           </button>
         </div>
-      ) : null}
-      {view.name === "home" ? <Home state={state} onStart={start} /> : null}
-      {view.name === "round" ? (
+      </div>
+    );
+  }
+  if (!state) return <p className="screen soft">Memuat…</p>;
+
+  const start = (next: Scope, from: GameState = state) => {
+    const started = startRound(from, next, localDay(), Math.random);
+    if (started !== state) update(started);
+    setScope(next);
+    go({ name: "round" });
+  };
+
+  if (!state.onboarded) {
+    return (
+      <Onboarding
+        onDone={(setup: Setup, play) => {
+          // Any round dealt before this knew nothing about what is memorised.
+          const next = { ...state, ...setup, onboarded: true, open: null };
+          if (play) start({ mode: "mix", surah: null }, next);
+          else {
+            update(next);
+            go(HOME);
+          }
+        }}
+      />
+    );
+  }
+
+  const alert = unsaved ? (
+    <div className="alert row between wrap" role="alert">
+      <p>
+        <strong>Belum tersimpan.</strong> Ruang ponsel mungkin penuh.
+      </p>
+      <button type="button" className="quiet" onClick={() => save(state)}>
+        Coba lagi
+      </button>
+    </div>
+  ) : null;
+
+  if (view.name === "round") {
+    return (
+      <>
+        {alert}
         <RoundScreen
-          mode={view.mode}
           state={state}
           onState={update}
-          onExit={() => go({ name: "home" })}
-          onResult={(result) => go({ name: "result", mode: view.mode, result })}
+          onExit={() => go(HOME)}
+          onResult={(result) => go({ name: "result", scope, result })}
         />
-      ) : null}
-      {view.name === "result" ? (
-        <ResultScreen
-          result={view.result}
-          points={state.points}
-          onAgain={() => start(view.mode)}
-          onHome={() => go({ name: "home" })}
-        />
-      ) : null}
+      </>
+    );
+  }
+  if (view.name === "result") {
+    return (
+      <>
+        {alert}
+        <ResultScreen result={view.result} state={state} onAgain={() => start(view.scope)} onHome={() => go(HOME)} />
+      </>
+    );
+  }
+  return (
+    <>
+      <div className="screen with-tabs">
+        {alert}
+        {view.tab === "home" ? <Home state={state} onStart={start} /> : null}
+        {view.tab === "path" ? (
+          <PathScreen
+            state={state}
+            onStart={start}
+            onKnown={(known) => update({ ...state, known })}
+            sheet={sheet}
+            onSheet={setSheet}
+          />
+        ) : null}
+        {view.tab === "progress" ? <ProgressScreen state={state} /> : null}
+        {view.tab === "settings" ? <SettingsScreen state={state} onChange={(patch) => update({ ...state, ...patch })} /> : null}
+      </div>
+      <Tabs tab={view.tab} onTab={(tab) => go({ name: "tab", tab })} />
     </>
   );
 }

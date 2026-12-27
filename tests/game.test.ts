@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { nextKey, questionById, questions, verse, verses, type Mode } from "../src/lib/content.ts";
+import { nextKey, PATH, questionById, questions, verse, verses } from "../src/lib/content.ts";
 import {
   answer, canHint, correctOption, currentStep, dealItem, emptyState, hint, mixUps, progress, startRound,
-  type GameState,
+  currentSurah, type GameState, type Scope,
 } from "../src/lib/game.ts";
 import { addDays, levelFor, pointsFor, review, starsFor } from "../src/lib/rules.ts";
 import { parseState } from "../src/lib/storage.ts";
@@ -18,8 +18,8 @@ function seeded(seed = 1) {
 const DAY = "2026-02-27";
 
 /** The right answer for the current question, or a wrong one. */
-function choose(state: GameState, mode: Mode, right: boolean): number[] {
-  const round = state.open[mode]!;
+function choose(state: GameState, right: boolean): number[] {
+  const round = state.open!;
   const step = currentStep(round)!;
   const item = round.items[step.item];
   const q = questionById.get(item.id)!;
@@ -78,40 +78,41 @@ describe("rules", () => {
   });
 });
 
-describe.each(["guess", "puzzle"] as const)("a %s round", (mode) => {
+describe.each(["guess", "puzzle", "mix"] as const)("a %s round", (mode) => {
+  const scope: Scope = { mode, surah: null };
   it("plays a perfect round", () => {
-    let s = startRound(emptyState(), mode, DAY, seeded());
+    let s = startRound(emptyState(), scope, DAY, seeded());
     let last;
-    for (let i = 0; i < 5; i++) s = (last = answer(s, mode, choose(s, mode, true), DAY)).state;
+    for (let i = 0; i < 5; i++) s = (last = answer(s, choose(s, true), DAY)).state;
     expect(last!.result).toMatchObject({ stars: 3, points: 90, correct: 5, bestCombo: 5 }); // 10+12+14+16+18+20
     expect(s.points).toBe(90);
-    expect(s.open[mode]).toBeUndefined();
+    expect(s.open).toBeNull();
     expect(progress(s, DAY).today).toBe(1);
   });
 
   it("brings misses and hinted answers back", () => {
     const rand = seeded(3);
-    let s = startRound(emptyState(), mode, DAY, rand);
-    expect(startRound(s, mode, DAY, rand)).toBe(s); // continues, never deals twice
-    const ids = s.open[mode]!.items.map((i) => i.id);
+    let s = startRound(emptyState(), scope, DAY, rand);
+    expect(startRound(s, scope, DAY, rand)).toBe(s); // continues, never deals twice
+    const ids = s.open!.items.map((i) => i.id);
     const surahs = ids.map((id) => questionById.get(id)!.surah);
     expect(new Set(ids.map((id) => id.split("|")[1])).size).toBe(5);
     for (const n of surahs) expect(surahs.filter((x) => x === n).length).toBeLessThanOrEqual(2);
 
-    const miss = answer(s, mode, choose(s, mode, false), DAY);
+    const miss = answer(s, choose(s, false), DAY);
     expect(miss).toMatchObject({ correct: false, points: 0, combo: 0 });
-    s = hint(miss.state, mode, rand);
-    expect(s.open[mode]!.hints).toBe(1);
-    for (let i = 0; i < 4; i++) s = answer(s, mode, choose(s, mode, true), DAY).state;
-    expect(currentStep(s.open[mode]!)).toMatchObject({ item: 0, attempt: 2, position: 6, total: 6 });
-    expect(canHint(s.open[mode]!)).toBe(false);
-    const end = answer(s, mode, choose(s, mode, true), DAY);
+    s = hint(miss.state, rand);
+    expect(s.open!.hints).toBe(1);
+    for (let i = 0; i < 4; i++) s = answer(s, choose(s, true), DAY).state;
+    expect(currentStep(s.open!)).toMatchObject({ item: 0, attempt: 2, position: 6, total: 6 });
+    expect(canHint(s.open!)).toBe(false);
+    const end = answer(s, choose(s, true), DAY);
     expect(end.result).toMatchObject({ stars: 2, points: 60, correct: 4 }); // 0+5+12+14+16+3+10
     s = end.state;
     expect(ids.map((id) => s.memory[id].box)).toEqual([1, 1, 2, 2, 2]);
-    expect(mixUps(s).length).toBe(mode === "guess" ? 1 : 0);
+    expect(mixUps(s).length).toBe(ids[0].startsWith("order|") ? 0 : 1);
 
-    const tomorrow = startRound(s, mode, addDays(DAY, 1), rand).open[mode]!.items.map((i) => i.id);
+    const tomorrow = startRound(s, scope, addDays(DAY, 1), rand).open!.items.map((i) => i.id);
     expect(tomorrow).toEqual(expect.arrayContaining(ids.slice(0, 2)));
   });
 
@@ -120,12 +121,57 @@ describe.each(["guess", "puzzle"] as const)("a %s round", (mode) => {
     let s = emptyState();
     for (let d = 0; d < 365; d++) {
       const day = addDays("2026-01-01", d);
-      s = startRound(s, mode, day, rand);
-      expect(s.open[mode]!.items.length).toBe(5);
-      while (s.open[mode]) s = answer(s, mode, choose(s, mode, rand() > 0.2), day).state;
+      s = startRound(s, scope, day, rand);
+      expect(s.open!.items.length).toBe(5);
+      while (s.open) s = answer(s, choose(s, rand() > 0.2), day).state;
     }
     expect(s.rounds).toBe(365);
     expect(JSON.stringify(s).length).toBeLessThan(200_000);
+  });
+});
+
+describe("where questions come from", () => {
+  const mix: Scope = { mode: "mix", surah: null };
+  const surahsOf = (s: GameState) => s.open!.items.map((i) => questionById.get(i.id)!.surah);
+  it("follows the path, and moves past what is memorised", () => {
+    expect(PATH.length).toBe(37);
+    expect(currentSurah(emptyState())).toBe(114);
+    expect(currentSurah({ ...emptyState(), known: [114, 113, 112] })).toBe(111);
+    expect(currentSurah({ ...emptyState(), known: [...PATH] })).toBe(114);
+  });
+  it("asks only about memorised surahs and the current one", () => {
+    const known = [93, 97, 103, 108];
+    for (let seed = 0; seed < 40; seed++) {
+      const s = startRound({ ...emptyState(), known }, mix, DAY, seeded(seed));
+      for (const n of surahsOf(s)) expect([...known, 114]).toContain(n);
+    }
+  });
+  it("plays any single surah, without asking which surah it is", () => {
+    for (const surah of PATH) {
+      const s = startRound(emptyState(), { mode: "mix", surah }, DAY, seeded(surah));
+      const items = s.open!.items;
+      expect(new Set(items.map((i) => i.id)).size).toBe(items.length);
+      expect(items.length).toBe(surah === 103 ? 3 : 5);
+      expect(items.every((i) => i.id.includes(`|${surah}:`) && !i.id.startsWith("surah|"))).toBe(true);
+    }
+  });
+  it("replaces an unfinished round only when another is asked for", () => {
+    const s = startRound(emptyState(), mix, DAY, seeded());
+    expect(startRound(s, { ...mix }, DAY, seeded(2))).toBe(s);
+    expect(startRound(s, { mode: "mix", surah: 112 }, DAY, seeded(2)).open!.scope.surah).toBe(112);
+  });
+  it("lights lanterns and reports the goal once", () => {
+    let s: GameState = { ...emptyState(), goal: 1 };
+    const reached: boolean[] = [];
+    for (let r = 0; r < 2; r++) {
+      s = startRound(s, mix, DAY, seeded(r));
+      let last;
+      while (s.open) s = (last = answer(s, choose(s, true), DAY)).state;
+      expect(last!.result!.lanterns.reduce((n, l) => n + l.gained, 0)).toBe(5);
+      reached.push(last!.result!.goalReached);
+    }
+    expect(reached).toEqual([true, false]);
+    expect(progress(s, DAY).surahs.reduce((n, x) => n + x.lit, 0)).toBe(10);
   });
 });
 
@@ -133,23 +179,31 @@ describe("puzzle details", () => {
   it("accepts either copy of a repeated word", () => {
     const q = questions.find((q) => q.type === "order" && new Set(verse(q.key).words).size < verse(q.key).words.length)!;
     const item = dealItem(q, seeded());
-    const s: GameState = { ...emptyState(), open: { puzzle: { mode: "puzzle", items: [item], answers: [], hints: 0 } } };
-    const order = choose(s, "puzzle", true);
+    const s: GameState = { ...emptyState(), open: { scope: { mode: "puzzle", surah: null }, items: [item], answers: [], hints: 0 } };
+    const order = choose(s, true);
     const [a, b] = order.flatMap((i, at) => (order.some((j) => j !== i && item.options[j] === item.options[i]) ? [at] : []));
     [order[a], order[b]] = [order[b], order[a]];
-    expect(answer(s, "puzzle", order, DAY).correct).toBe(true);
+    expect(answer(s, order, DAY).correct).toBe(true);
   });
   it("refuses an unfinished answer", () => {
-    const s = startRound(emptyState(), "puzzle", DAY, seeded());
-    expect(() => answer(s, "puzzle", [0], DAY)).toThrow();
+    const s = startRound(emptyState(), { mode: "puzzle", surah: null }, DAY, seeded());
+    expect(() => answer(s, [0], DAY)).toThrow();
   });
 });
 
 describe("saved state", () => {
   it("round-trips, and rejects damage", () => {
-    const s = startRound(startRound(emptyState(), "guess", DAY, seeded()), "puzzle", DAY, seeded());
+    const s = startRound(emptyState(), { mode: "mix", surah: null }, DAY, seeded());
     expect(parseState(JSON.stringify(s))).toEqual(s);
-    for (const bad of ["", "{", "null", '{"v":2}']) expect(parseState(bad)).toBeNull();
+    for (const bad of ["", "{", "null", '{"v":3}', '{"v":2}']) expect(parseState(bad)).toBeNull();
+  });
+  it("upgrades version 1 without losing progress", () => {
+    const { scope: _s, ...round } = startRound(emptyState(), { mode: "guess", surah: null }, DAY, seeded()).open!;
+    const v1 = { v: 1, points: 77, combo: 2, bestCombo: 4, correct: 9, rounds: 2, perfect: 1, days: { [DAY]: 2 }, memory: {}, open: { guess: { mode: "guess", ...round } } };
+    const s = parseState(JSON.stringify(v1))!;
+    expect(s).toMatchObject({ v: 2, points: 77, rounds: 2, goal: 3, known: [], onboarded: false });
+    expect(s.open!.scope).toEqual({ mode: "guess", surah: null });
+    expect(answer(s, choose(s, true), DAY).correct).toBe(true);
   });
   it("forgets questions that no longer exist", () => {
     const s = { ...emptyState(), points: 50, memory: { "surah|1:1": { box: 1, dueOn: DAY, seen: 1, wrong: 0 } } };

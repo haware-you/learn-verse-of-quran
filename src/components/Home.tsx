@@ -1,143 +1,94 @@
-import { Check, Lock, Play, Sparkles } from "lucide-react";
-import { reference, surahName, verse, type Mode } from "../lib/content.ts";
-import { mixUps, progress, type GameState } from "../lib/game.ts";
-import { DAILY_GOAL } from "../lib/rules.ts";
+import { Check, Flame, Grid2x2, HelpCircle, Play } from "lucide-react";
+import { surahName } from "../lib/content.ts";
+import { currentSurah, currentStep, progress, type GameState, type Scope } from "../lib/game.ts";
 import { localDay } from "../lib/storage.ts";
+import { Lantern } from "./Lantern.tsx";
 
-const MODES: { mode: Mode; name: string; about: string }[] = [
-  { mode: "guess", name: "Tebak", about: "Surah apa ini, dan apa ayat berikutnya?" },
-  { mode: "puzzle", name: "Susun", about: "Urutkan kata menjadi satu ayat." },
-];
+const MIX: Scope = { mode: "mix", surah: null };
 
-export function Home({ state, onStart }: { state: GameState; onStart: (mode: Mode) => void }) {
+/** One thing to do. Everything else has its own tab. */
+export function Home({ state, onStart }: { state: GameState; onStart: (scope: Scope) => void }) {
   const p = progress(state, localDay());
-  const mixed = mixUps(state);
+  const now = currentSurah(state);
+  const lantern = p.surahs.find((s) => s.n === now)!;
+  const step = state.open && currentStep(state.open);
+  const { scope } = state.open ?? { scope: MIX };
+
+  const line = step
+    ? `Lanjut dari soal ${step.position}${scope.surah ? `, ${surahName.get(scope.surah)}` : ""}.`
+    : p.due > 0
+      ? `${p.due} soal siap diulang hari ini.`
+      : state.rounds === 0
+        ? "Putaran pertamamu sudah siap."
+        : "Tidak ada ulangan. Saatnya soal baru.";
 
   return (
-    <div className="stack" style={{ "--gap": "2rem" } as React.CSSProperties}>
-      <header>
-        <h1>Main Ayat</h1>
-        <p className="muted">Juz 30. Satu putaran, 5 soal, tanpa batas waktu.</p>
+    <div className="stack gap-l">
+      <header className="row between">
+        <p className="display" style={{ fontSize: "1.25rem" }}>
+          Level {p.level.level}
+        </p>
+        <p className="row strong" style={{ gap: "1rem" }}>
+          {state.combo >= 2 ? (
+            <span className="row" style={{ gap: "0.25rem" }}>
+              <Flame size={20} aria-hidden="true" />
+              Kombo {state.combo}
+            </span>
+          ) : null}
+          <span>{state.points} poin</span>
+        </p>
       </header>
 
-      <section className="field stack" aria-label="Level dan poin">
-        <div className="row between end">
-          <p className="big">Level {p.level.level}</p>
-          <p>{state.points} poin</p>
+      <section className="center stack" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
+        <div className="row middle">
+          <Lantern fill={lantern.lit / lantern.total} strong={lantern.strong === lantern.total} size={132} sway />
         </div>
-        <div className="bar" aria-hidden="true">
-          <span style={{ width: `${(100 * p.level.into) / p.level.size}%` }} />
+        <div>
+          <p className="soft">Lentera berikutnya</p>
+          <h1 className="sunny">{lantern.name}</h1>
+          <p className="soft small">
+            {lantern.lit} dari {lantern.total} soal menyala
+          </p>
         </div>
-        <p className="small">
-          {p.level.toNext} poin lagi ke level {p.level.level + 1}
-        </p>
       </section>
 
-      <div className="stack">
-        {MODES.map(({ mode, name, about }) => (
-          <section key={mode} className="panel stack" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
-            <div>
-              <h2>{name}</h2>
-              <p className="small muted">{about}</p>
-            </div>
-            <button type="button" className="btn" onClick={() => onStart(mode)}>
-              <Play size={20} aria-hidden="true" />
-              {state.open[mode] ? `Lanjutkan ${name}` : `Mulai ${name}`}
-            </button>
-            {p.due[mode] > 0 ? <p className="small">{p.due[mode]} soal perlu diulang hari ini.</p> : null}
-          </section>
-        ))}
+      <div className="stack center" style={{ "--gap": "1rem" } as React.CSSProperties}>
+        <button type="button" className="btn huge" onClick={() => onStart(state.open ? scope : MIX)}>
+          <Play size={26} aria-hidden="true" />
+          {step ? "Lanjutkan" : "Main"}
+        </button>
+        <p>{line}</p>
+        <div className="grid two">
+          <button type="button" className="quiet" onClick={() => onStart({ mode: "guess", surah: null })}>
+            <HelpCircle size={20} aria-hidden="true" />
+            Tebak saja
+          </button>
+          <button type="button" className="quiet" onClick={() => onStart({ mode: "puzzle", surah: null })}>
+            <Grid2x2 size={20} aria-hidden="true" />
+            Susun saja
+          </button>
+        </div>
       </div>
 
-      <section className="panel stack" aria-labelledby="goal">
-        <h2 id="goal">Target hari ini</h2>
-        <div className="row">
-          <div className="row" style={{ gap: "0.5rem" }} aria-hidden="true">
-            {Array.from({ length: DAILY_GOAL }, (_, i) => (
-              <span key={i} className="dot" data-on={i < p.today}>
-                {i < p.today ? <Check size={20} /> : null}
-              </span>
-            ))}
-          </div>
-          <p>{p.today >= DAILY_GOAL ? `Tercapai: ${p.today} putaran` : `${p.today} dari ${DAILY_GOAL} putaran`}</p>
-        </div>
-        <p className="small muted">Kamu main {p.daysThisMonth} hari bulan ini.</p>
-      </section>
-
-      {mixed.length ? (
-        <section className="stack" aria-labelledby="mixed">
-          <h2 id="mixed">Sering tertukar</h2>
-          <ul className="stack">
-            {mixed.map(({ question, given, times }) => (
-              <li key={question.id + given} className="panel">
-                <p className="arabic-sm" lang="ar">
-                  {verse(question.key).ar}
-                </p>
-                <p className="small">
-                  <strong>{reference(question.key)}</strong>
-                  {question.type === "surah"
-                    ? `, tapi kamu jawab ${surahName.get(Number(given))}`
-                    : `, lanjutannya tertukar dengan ${reference(given)}`}
-                  {times > 1 ? ` (${times} kali)` : ""}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      <section className="stack" aria-labelledby="badges">
-        <h2 id="badges">Lencana</h2>
-        <ul className="grid">
-          {p.badges.map((b) => {
-            const earned = b.now >= b.goal;
-            return (
-              <li key={b.id} className="panel row">
-                <span className="medal" data-on={earned}>
-                  {earned ? <Sparkles size={20} aria-hidden="true" /> : <Lock size={20} aria-hidden="true" />}
-                </span>
-                <div>
-                  <p className="strong">{b.name}</p>
-                  <p className="small muted">
-                    {b.how}. {earned ? "Sudah didapat" : `${b.now} dari ${b.goal}`}
-                  </p>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
-      <section className="stack" aria-labelledby="map">
+      <section className="felt stitched row between" aria-label="Target hari ini">
         <div>
-          <h2 id="map">Peta Juz 30</h2>
-          <p className="small muted">Soal yang sudah kamu jawab benar tanpa bantuan.</p>
+          <h3>Target hari ini</h3>
+          <p className="small muted">
+            {p.today >= state.goal ? `Tercapai: ${p.today} putaran` : `${p.today} dari ${state.goal} putaran`}
+          </p>
         </div>
-        <ul className="grid two">
-          {p.surahs.map((s) => (
-            <li key={s.n} className="panel">
-              <div className="row between small">
-                <span className="cut">{s.name}</span>
-                <span className="muted">
-                  {s.known}/{s.total}
-                </span>
-              </div>
-              <div className="bar thin" aria-hidden="true" style={{ marginTop: "0.5rem" }}>
-                <span style={{ width: `${(100 * s.known) / s.total}%` }} />
-              </div>
-            </li>
+        <div className="row" style={{ gap: "0.375rem" }} aria-hidden="true">
+          {Array.from({ length: state.goal }, (_, i) => (
+            <span
+              key={i}
+              className="tick"
+              style={i < p.today ? { background: "var(--sun)", borderColor: "var(--sun-edge)" } : undefined}
+            >
+              {i < p.today ? <Check size={16} /> : null}
+            </span>
           ))}
-        </ul>
+        </div>
       </section>
-
-      <footer className="row wrap">
-        <a className="quiet" href="/sumber.html">
-          Sumber teks
-        </a>
-        <a className="quiet" href="/privasi.html">
-          Privasi
-        </a>
-      </footer>
     </div>
   );
 }

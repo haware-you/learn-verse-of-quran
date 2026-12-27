@@ -4,6 +4,7 @@
  */
 import {
   modeOf,
+  PATH,
   nextKey,
   questionById,
   questions,
@@ -16,6 +17,7 @@ import {
 } from "./content.ts";
 import {
   badgesFor,
+  DEFAULT_GOAL,
   HINTS_PER_ROUND,
   levelFor,
   pointsFor,
@@ -34,8 +36,18 @@ export type Item = {
   /** Guess: option indexes a hint removed. Puzzle: indexes of the first words, in order. */
   hinted: number[];
 };
-export type Answer = { item: number; attempt: 1 | 2; correct: boolean; combo: number; points: number };
-export type Round = { mode: Mode; items: Item[]; answers: Answer[]; hints: number };
+export type Answer = {
+  item: number;
+  attempt: 1 | 2;
+  correct: boolean;
+  combo: number;
+  points: number;
+  /** This answer added light to the surah's lantern. */
+  lit: boolean;
+};
+/** What a round is dealt from: everything, one game, or one surah. */
+export type Scope = { mode: Mode | "mix"; surah: number | null };
+export type Round = { scope: Scope; items: Item[]; answers: Answer[]; hints: number };
 export type Memory = {
   box: number;
   dueOn: string;
@@ -45,7 +57,12 @@ export type Memory = {
   mixed?: Record<string, number>;
 };
 export type GameState = {
-  v: 1;
+  v: 2;
+  onboarded: boolean;
+  /** Surahs the player says they have memorised. New questions come from these first. */
+  known: number[];
+  /** Rounds a day. */
+  goal: number;
   points: number;
   combo: number;
   bestCombo: number;
@@ -55,11 +72,14 @@ export type GameState = {
   /** Finished rounds per local day. */
   days: Record<string, number>;
   memory: Record<string, Memory>;
-  open: Partial<Record<Mode, Round>>;
+  open: Round | null;
 };
 
 export const emptyState = (): GameState => ({
-  v: 1,
+  v: 2,
+  onboarded: false,
+  known: [],
+  goal: DEFAULT_GOAL,
   points: 0,
   combo: 0,
   bestCombo: 0,
@@ -68,7 +88,7 @@ export const emptyState = (): GameState => ({
   perfect: 0,
   days: {},
   memory: {},
-  open: {},
+  open: null,
 });
 
 type Rand = () => number;
@@ -130,13 +150,43 @@ export function dealItem(q: Question, rand: Rand): Item {
   return { id: q.id, options: shuffle([correctOption(q), ...distractors(q, rand)], rand), hinted: [] };
 }
 
+/** Known at least once without help: the question counts towards its surah's light. */
+const isLit = (m: Memory | undefined) => !!m && m.box >= 2;
+
 /**
- * Due reviews first, then new questions, then free practice. New ones come from a window
- * that starts at An-Nas and moves back. At most two from one surah while that is possible
- * (five in a row from An-Nas would all have the same answer), and never one verse twice.
+ * The surah to work on now: the first one on the path that is not yet memorised and not yet
+ * full of light. Once those run out, the first that is not strong.
  */
-export function pickQuestions(state: GameState, mode: Mode, today: string, rand: Rand): Question[] {
-  const pool = questions.filter((q) => modeOf(q.type) === mode);
+export function currentSurah(state: GameState): number {
+  const open = (n: number) => questions.some((q) => q.surah === n && !isLit(state.memory[q.id]));
+  return (
+    PATH.find((n) => !state.known.includes(n) && open(n)) ??
+    PATH.find(open) ??
+    PATH.find((n) => questions.some((q) => q.surah === n && (state.memory[q.id]?.box ?? 0) < STRONG_BOX)) ??
+    PATH[0]
+  );
+}
+
+/**
+ * Where new questions come from. This game tests memory, so it asks about surahs the player
+ * has memorised, plus the one they are working on. With nothing memorised yet it opens the
+ * first five, because five questions from An-Nas alone would all have the same answer.
+ */
+function window(state: GameState, fresh: Question[]): Set<number> {
+  const left = new Set(fresh.map((q) => q.surah));
+  if (!state.known.length) return new Set(PATH.filter((n) => left.has(n)).slice(0, 5));
+  const next = PATH.find((n) => !state.known.includes(n) && left.has(n));
+  return new Set([...state.known.filter((n) => left.has(n)), ...(next ? [next] : [])]);
+}
+
+/** Due reviews first, then new questions, then free practice. */
+export function pickQuestions(state: GameState, scope: Scope, today: string, rand: Rand): Question[] {
+  const pool = questions.filter(
+    (q) =>
+      (scope.mode === "mix" || modeOf(q.type) === scope.mode) &&
+      // "Which surah is this?" gives itself away when the player has just picked the surah.
+      (scope.surah === null || (q.surah === scope.surah && q.type !== "surah")),
+  );
   const due = pool
     .filter((q) => state.memory[q.id] && state.memory[q.id].dueOn <= today)
     .sort((a, b) => {
@@ -145,30 +195,49 @@ export function pickQuestions(state: GameState, mode: Mode, today: string, rand:
       return x.dueOn.localeCompare(y.dueOn) || x.box - y.box;
     });
   const fresh = pool.filter((q) => !state.memory[q.id]);
-  const open = [...new Set(fresh.map((q) => q.surah))].slice(0, 5);
-  const window = shuffle(fresh.filter((q) => open.includes(q.surah)), rand);
 
   const chosen: Question[] = [];
-  const take = (from: Question[], cap: number) => {
+  const take = (from: Question[], perSurah: number, sameVerse = false) => {
     for (const q of from) {
       if (chosen.length === ROUND_SIZE) return;
-      if (chosen.some((c) => c.key === q.key)) continue;
-      if (chosen.filter((c) => c.surah === q.surah).length >= cap) continue;
+      if (chosen.some((c) => c.id === q.id || (!sameVerse && c.key === q.key))) continue;
+      if (chosen.filter((c) => c.surah === q.surah).length >= perSurah) continue;
       chosen.push(q);
     }
   };
+
+  if (scope.surah !== null) {
+    // A short surah has fewer than five verses, so a verse may be asked about in two ways.
+    // Al-'Asr has only three questions, and its round is that long.
+    const rest = shuffle(pool, rand);
+    take(due, ROUND_SIZE);
+    take(shuffle(fresh, rand), ROUND_SIZE);
+    take(rest, ROUND_SIZE);
+    take(rest, ROUND_SIZE, true);
+    return shuffle(chosen, rand);
+  }
+
+  const from = window(state, fresh);
+  const met = pool.filter((q) => state.memory[q.id] || state.known.includes(q.surah));
+  // At most two from one surah while that is possible.
   take(due, 2);
-  take(window, 2);
+  take(shuffle(fresh.filter((q) => from.has(q.surah)), rand), 2);
   take(due, ROUND_SIZE);
+  take(shuffle(met, rand), 2);
   take(shuffle(pool, rand), 2);
   return shuffle(chosen, rand);
 }
 
-/** Continues the unfinished round of this mode if there is one. */
-export function startRound(state: GameState, mode: Mode, today: string, rand: Rand): GameState {
-  if (state.open[mode]) return state;
-  const items = pickQuestions(state, mode, today, rand).map((q) => dealItem(q, rand));
-  return { ...state, open: { ...state.open, [mode]: { mode, items, answers: [], hints: 0 } } };
+export const sameScope = (a: Scope, b: Scope) => a.mode === b.mode && a.surah === b.surah;
+
+/**
+ * Continues the unfinished round when the scope matches. A different scope replaces it:
+ * every answer was already counted, so only the unasked questions are dropped.
+ */
+export function startRound(state: GameState, scope: Scope, today: string, rand: Rand): GameState {
+  if (state.open && sameScope(state.open.scope, scope)) return state;
+  const items = pickQuestions(state, scope, today, rand).map((q) => dealItem(q, rand));
+  return { ...state, open: { scope, items, answers: [], hints: 0 } };
 }
 
 /* -------------------------------------------------------------- playing */
@@ -195,6 +264,10 @@ export type Result = {
   bestCombo: number;
   hints: number;
   leveledUp: boolean;
+  /** The daily goal was reached with this round, not before it. */
+  goalReached: boolean;
+  /** Surahs in this round, and how many questions gained light. */
+  lanterns: { surah: number; gained: number }[];
   missed: { type: QuestionType; key: string }[];
 };
 export type Outcome = {
@@ -207,8 +280,8 @@ export type Outcome = {
 };
 
 /** `choice` is one option index for Guess, and every index in order for Puzzle. */
-export function answer(state: GameState, mode: Mode, choice: number[], today: string): Outcome {
-  const round = state.open[mode];
+export function answer(state: GameState, choice: number[], today: string): Outcome {
+  const round = state.open;
   const step = round && currentStep(round);
   if (!round || !step) throw new Error("No question to answer");
   const item = round.items[step.item];
@@ -228,9 +301,9 @@ export function answer(state: GameState, mode: Mode, choice: number[], today: st
 
   const combo = correct ? state.combo + 1 : 0;
   const points = pointsFor({ isCorrect: correct, attempt: step.attempt, hinted, combo });
-  const answers = [...round.answers, { item: step.item, attempt: step.attempt, correct, combo, points }];
 
   let memory = state.memory;
+  let lit = false;
   if (step.attempt === 1) {
     // Only an unaided first try says anything about memory, so a hinted one comes back soon.
     const prev = memory[q.id] ?? null;
@@ -245,8 +318,10 @@ export function answer(state: GameState, mode: Mode, choice: number[], today: st
       mixed[given] = (mixed[given] ?? 0) + 1;
     }
     if (Object.keys(mixed).length) next.mixed = mixed;
+    lit = isLit(next) && !isLit(prev ?? undefined);
     memory = { ...memory, [q.id]: next };
   }
+  const answers = [...round.answers, { item: step.item, attempt: step.attempt, correct, combo, points, lit }];
 
   const played: GameState = {
     ...state,
@@ -255,22 +330,22 @@ export function answer(state: GameState, mode: Mode, choice: number[], today: st
     bestCombo: Math.max(state.bestCombo, combo),
     correct: state.correct + (correct && step.attempt === 1 ? 1 : 0),
     memory,
-    open: { ...state.open, [mode]: { ...round, answers } },
+    open: { ...round, answers },
   };
   if (currentStep({ ...round, answers })) return { state: played, correct, points, combo, result: null };
 
   const missed = answers.filter((a) => a.attempt === 1 && !a.correct);
   const stars = starsFor(missed.length, round.hints);
   const total = answers.reduce((sum, a) => sum + a.points, 0) + STAR_BONUS[stars];
-  const { [mode]: _done, ...open } = played.open;
   const finished: GameState = {
     ...played,
     points: played.points + STAR_BONUS[stars],
     rounds: played.rounds + 1,
     perfect: played.perfect + (stars === 3 ? 1 : 0),
     days: { ...played.days, [today]: (played.days[today] ?? 0) + 1 },
-    open,
+    open: null,
   };
+  const surahs = round.items.map((it) => questionById.get(it.id)!.surah);
   return {
     state: finished,
     correct,
@@ -284,6 +359,11 @@ export function answer(state: GameState, mode: Mode, choice: number[], today: st
       bestCombo: Math.max(...answers.map((a) => a.combo)),
       hints: round.hints,
       leveledUp: levelFor(finished.points).level > levelFor(finished.points - total).level,
+      goalReached: finished.days[today] === state.goal,
+      lanterns: [...new Set(surahs)].map((surah) => ({
+        surah,
+        gained: answers.filter((a) => a.lit && surahs[a.item] === surah).length,
+      })),
       missed: missed.map((a) => {
         const { type, key } = questionById.get(round.items[a.item].id)!;
         return { type, key };
@@ -303,8 +383,8 @@ export function canHint(round: Round): boolean {
 }
 
 /** Guess: removes two wrong options. Puzzle: puts the next word in place. */
-export function hint(state: GameState, mode: Mode, rand: Rand): GameState {
-  const round = state.open[mode];
+export function hint(state: GameState, rand: Rand): GameState {
+  const round = state.open;
   if (!round || !canHint(round)) return state;
   const at = currentStep(round)!.item;
   const item = round.items[at];
@@ -319,21 +399,21 @@ export function hint(state: GameState, mode: Mode, rand: Rand): GameState {
     hinted = wrong;
   }
   const items = round.items.map((it, i) => (i === at ? { ...it, hinted } : it));
-  return { ...state, open: { ...state.open, [mode]: { ...round, items, hints: round.hints + 1 } } };
+  return { ...state, open: { ...round, items, hints: round.hints + 1 } };
 }
 
 /* ------------------------------------------------------------- progress */
 
 export function progress(state: GameState, today: string) {
-  const surahs = new Map<number, { total: number; known: number; strong: number }>();
-  const due: Record<Mode, number> = { guess: 0, puzzle: 0 };
+  const surahs = new Map<number, { total: number; lit: number; strong: number }>();
+  let due = 0;
   for (const q of questions) {
-    const row = surahs.get(q.surah) ?? { total: 0, known: 0, strong: 0 };
+    const row = surahs.get(q.surah) ?? { total: 0, lit: 0, strong: 0 };
     const m = state.memory[q.id];
     row.total++;
-    if (m && m.box >= 2) row.known++;
+    if (isLit(m)) row.lit++;
     if (m && m.box >= STRONG_BOX) row.strong++;
-    if (m && m.dueOn <= today) due[modeOf(q.type)]++;
+    if (m && m.dueOn <= today) due++;
     surahs.set(q.surah, row);
   }
   const map = [...surahs].map(([n, row]) => ({ n, name: surahName.get(n)!, ...row }));

@@ -1,6 +1,6 @@
 import { Preferences } from "@capacitor/preferences";
 import { questionById, verses } from "./content.ts";
-import { emptyState, type GameState } from "./game.ts";
+import { emptyState, type GameState, type Round } from "./game.ts";
 
 /**
  * Progress lives on the device only, as one JSON value: SharedPreferences on Android,
@@ -9,24 +9,42 @@ import { emptyState, type GameState } from "./game.ts";
  */
 const KEY = "main-ayat/state";
 
+/** Version 1 kept one open round per game and had no onboarding. */
+function fromV1(s: any): any {
+  const old = s.open?.guess ?? s.open?.puzzle;
+  return {
+    ...s,
+    v: 2,
+    onboarded: false,
+    open: old
+      ? {
+          scope: { mode: old.mode, surah: null },
+          items: old.items,
+          answers: old.answers.map((a: object) => ({ ...a, lit: false })),
+          hints: old.hints,
+        }
+      : null,
+  };
+}
+
+/** A content update may drop or reword a question. Then only the round that used it goes. */
+function playable(round: Round): boolean {
+  return round.items.every((it) => {
+    const q = questionById.get(it.id);
+    if (!q) return false;
+    if (q.type !== "order") return true;
+    return [...it.options].sort().join(" ") === [...verses.get(q.key)!.words].sort().join(" ");
+  });
+}
+
 /** Rejects anything this version cannot play, instead of crashing on it later. */
 export function parseState(raw: string): GameState | null {
   try {
-    const s = JSON.parse(raw) as GameState;
-    if (s?.v !== 1 || typeof s.points !== "number" || !s.memory || !s.days || !s.open) return null;
-    // A content update may drop a question. Forget only the round or memory that used it.
-    const open = Object.fromEntries(
-      Object.entries(s.open).filter(([, r]) =>
-        r!.items.every((it) => {
-          const q = questionById.get(it.id);
-          if (!q) return false;
-          if (q.type === "order") return [...it.options].sort().join(" ") === [...verses.get(q.key)!.words].sort().join(" ");
-          return true;
-        }),
-      ),
-    );
+    let s = JSON.parse(raw);
+    if (s?.v === 1) s = fromV1(s);
+    if (s?.v !== 2 || typeof s.points !== "number" || !s.memory || !s.days) return null;
     const memory = Object.fromEntries(Object.entries(s.memory).filter(([id]) => questionById.has(id)));
-    return { ...emptyState(), ...s, open, memory };
+    return { ...emptyState(), ...s, memory, open: s.open && playable(s.open) ? s.open : null } as GameState;
   } catch {
     return null;
   }

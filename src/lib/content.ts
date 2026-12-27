@@ -6,6 +6,8 @@ export type QuestionType = "surah" | "next" | "order";
 export type Question = { id: string; type: QuestionType; key: string; surah: number };
 export type Verse = { key: string; s: number; a: number; ar: string; id: string; plain: string; words: string[] };
 
+/** From An-Nas backwards, the order in which Juz 30 is usually learned. */
+export const PATH: number[] = raw.surahs.map((s) => s.n).reverse();
 export const surahName = new Map(raw.surahs.map((s) => [s.n, s.name]));
 
 export const verses = new Map<string, Verse>(

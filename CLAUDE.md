@@ -21,7 +21,10 @@ Node 24 is required (Capacitor CLI).
 - `src/lib/rules.ts`: points, stars, levels, review dates, badges.
 - `src/lib/game.ts`: the engine. Pure functions from one `GameState` to the next.
 - `src/lib/storage.ts`: loads and saves that state with Capacitor Preferences.
-- `src/components/`: `App` holds state and moves between Home, Round and Result.
+- `src/components/`: `App` holds state and moves between the onboarding, four tabs, the round
+  and the result. `Tabs` is the floating notch. `Setup` is shared by onboarding and settings.
+- `src/styles/app.css`: all design tokens. One theme for day and night. Never animate, seam or
+  strike through Qur'an text.
 
 ## Rules that are easy to break
 

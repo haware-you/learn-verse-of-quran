@@ -1,0 +1,78 @@
+import { Lock, Sparkles } from "lucide-react";
+import { reference, surahName, verse } from "../lib/content.ts";
+import { mixUps, progress, type GameState } from "../lib/game.ts";
+import { localDay } from "../lib/storage.ts";
+
+export function ProgressScreen({ state }: { state: GameState }) {
+  const p = progress(state, localDay());
+  const mixed = mixUps(state);
+  const badges = [...p.badges].sort((a, b) => Number(b.now >= b.goal) - Number(a.now >= a.goal));
+  const earned = badges.filter((b) => b.now >= b.goal).length;
+
+  return (
+    <div className="stack gap-l">
+      <h1>Kemajuan</h1>
+      <section className="felt stitched stack" aria-label="Level" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
+        <div className="row between">
+          <h2>Level {p.level.level}</h2>
+          <p className="strong">{state.points} poin</p>
+        </div>
+        <div className="bar" aria-hidden="true">
+          <span style={{ width: `${(100 * p.level.into) / p.level.size}%` }} />
+        </div>
+        <p className="small muted">
+          {p.level.toNext} poin lagi ke level {p.level.level + 1}. Kamu main {p.daysThisMonth} hari bulan ini.
+        </p>
+      </section>
+
+      {mixed.length ? (
+        <section className="stack" aria-labelledby="mixed" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
+          <h2 id="mixed">Sering tertukar</h2>
+          <ul className="stack" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
+            {mixed.map(({ question, given, times }) => (
+              <li key={question.id + given} className="sheet">
+                <p className="arabic-sm" lang="ar">
+                  {verse(question.key).ar}
+                </p>
+                <p className="small">
+                  <strong>{reference(question.key)}</strong>
+                  {question.type === "surah"
+                    ? `, tapi kamu jawab ${surahName.get(Number(given))}`
+                    : `, lanjutannya tertukar dengan ${reference(given)}`}
+                  {times > 1 ? ` (${times} kali)` : ""}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      <section className="stack" aria-labelledby="badges" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
+        <div className="row between">
+          <h2 id="badges">Lencana</h2>
+          <p className="soft">
+            {earned} dari {badges.length}
+          </p>
+        </div>
+        <ul className="stack" style={{ "--gap": "0.625rem" } as React.CSSProperties}>
+          {badges.map((b) => {
+            const has = b.now >= b.goal;
+            return (
+              <li key={b.id} className="felt row">
+                <span className="medal" data-on={has}>
+                  {has ? <Sparkles size={22} aria-hidden="true" /> : <Lock size={20} aria-hidden="true" />}
+                </span>
+                <div>
+                  <h3>{b.name}</h3>
+                  <p className="small muted">
+                    {b.how}. {has ? "Sudah didapat" : `${b.now} dari ${b.goal}`}
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    </div>
+  );
+}

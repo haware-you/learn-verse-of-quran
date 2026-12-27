@@ -5,7 +5,9 @@
 
 export const ROUND_SIZE = 5;
 export const HINTS_PER_ROUND = 3;
-export const DAILY_GOAL = 3;
+/** Rounds a day, offered in onboarding. The first one is only a default. */
+export const DEFAULT_GOAL = 3;
+export const GOALS = [1, 3, 5] as const;
 
 /** Days until a question returns, by box. A convention for spacing, not a proven optimum. */
 export const REVIEW_DAYS = [1, 3, 7, 14, 30] as const;
@@ -90,7 +92,7 @@ export function badgesFor(f: BadgeFacts): Badge[] {
     { id: "combo", name: "Kombo 10", how: "10 jawaban benar beruntun", now: f.bestCombo, goal: 10 },
     { id: "recover", name: "Tidak tertukar lagi", how: "Kuasai 5 soal yang pernah salah", now: f.recovered, goal: 5 },
     { id: "hundred", name: "Seratus benar", how: "Jawab 100 soal dengan benar", now: f.correct, goal: 100 },
-    { id: "surah", name: "Satu surah kuat", how: "Kuasai semua soal satu surah", now: f.strongSurahs, goal: 1 },
+    { id: "surah", name: "Lentera penuh", how: "Kuasai semua soal satu surah", now: f.strongSurahs, goal: 1 },
     { id: "days", name: "Sepuluh hari", how: "Main 10 hari dalam sebulan", now: f.daysThisMonth, goal: 10 },
   ];
 }

@@ -20,6 +20,16 @@ bring them back until they hold.
 
 Tebak (which surah, which verse next) and Susun (word order).
 
+- **First launch:** which surahs are memorised, a daily goal, one practice question that is not
+  scored, then the first round.
+- **Main:** one button that continues or deals the best next round from both games.
+- **Jalur:** 37 lanterns from An-Nas backwards. Tapping one plays that surah. No surah is locked.
+- **Kemajuan:** level, mix-ups, badges. **Atur:** the onboarding answers, changeable.
+
+A lantern fills as its questions are answered right without help. New questions come from
+memorised surahs plus the next one on the path. The Qur'an card has no seam, texture or
+movement: play happens around the text.
+
 ## Next
 
 Arti: the meaning of the main words. It needs a word list that a knowledgeable person has

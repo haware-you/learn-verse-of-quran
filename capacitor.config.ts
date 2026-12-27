@@ -5,6 +5,9 @@ const config: CapacitorConfig = {
   appId: "com.hawareyou.mainayat",
   appName: "Main Ayat",
   webDir: "dist",
+  backgroundColor: "#3b4f80",
+  // White clock and battery icons: the app is dark blue in day and night mode.
+  plugins: { SystemBars: { style: "DARK" } },
 };
 
 export default config;

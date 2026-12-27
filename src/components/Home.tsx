@@ -2,6 +2,7 @@ import { Check, Flame, Grid2x2, HelpCircle, Play } from "lucide-react";
 import { surahName } from "../lib/content.ts";
 import { currentSurah, currentStep, progress, type GameState, type Scope } from "../lib/game.ts";
 import { localDay } from "../lib/storage.ts";
+import { GuideSays, type Pose } from "./Guide.tsx";
 import { Lantern } from "./Lantern.tsx";
 
 const MIX: Scope = { mode: "mix", surah: null };
@@ -18,12 +19,16 @@ export function Home({ state, onStart }: { state: GameState; onStart: (scope: Sc
     ? `Lanjut dari soal ${step.position}${scope.surah ? `, ${surahName.get(scope.surah)}` : ""}.`
     : p.due > 0
       ? `${p.due} soal siap diulang hari ini.`
-      : state.rounds === 0
+      : p.today >= state.goal
+        ? "Target hari ini tercapai. Mau lanjut juga boleh."
+        : state.rounds === 0
         ? "Putaran pertamamu sudah siap."
         : "Tidak ada ulangan. Saatnya soal baru.";
 
+  const pose: Pose = !step && p.today >= state.goal ? "calm" : !step && p.due > 0 ? "think" : "explain";
+
   return (
-    <div className="stack gap-l">
+    <div className="stack" style={{ "--gap": "1.25rem" } as React.CSSProperties}>
       <header className="row between">
         <p className="display" style={{ fontSize: "1.25rem" }}>
           Level {p.level.level}
@@ -41,7 +46,7 @@ export function Home({ state, onStart }: { state: GameState; onStart: (scope: Sc
 
       <section className="center stack" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
         <div className="row middle">
-          <Lantern fill={lantern.lit / lantern.total} strong={lantern.strong === lantern.total} size={132} sway />
+          <Lantern fill={lantern.lit / lantern.total} strong={lantern.strong === lantern.total} size={104} sway />
         </div>
         <div>
           <p className="soft">Lentera berikutnya</p>
@@ -52,12 +57,13 @@ export function Home({ state, onStart }: { state: GameState; onStart: (scope: Sc
         </div>
       </section>
 
+      <GuideSays pose={pose}>{line}</GuideSays>
+
       <div className="stack center" style={{ "--gap": "1rem" } as React.CSSProperties}>
         <button type="button" className="btn huge" onClick={() => onStart(state.open ? scope : MIX)}>
           <Play size={26} aria-hidden="true" />
           {step ? "Lanjutkan" : "Main"}
         </button>
-        <p>{line}</p>
         <div className="grid two">
           <button type="button" className="quiet" onClick={() => onStart({ mode: "guess", surah: null })}>
             <HelpCircle size={20} aria-hidden="true" />

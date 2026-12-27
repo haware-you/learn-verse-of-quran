@@ -2,7 +2,7 @@ import { Check, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { surahName, verse } from "../lib/content.ts";
 import { DEFAULT_GOAL } from "../lib/rules.ts";
-import { Lantern } from "./Lantern.tsx";
+import { Guide, GuideSays } from "./Guide.tsx";
 import { GoalPicker, KnownPicker } from "./Setup.tsx";
 
 export type Setup = { known: number[]; goal: number };
@@ -44,15 +44,15 @@ export function Onboarding({ onDone }: { onDone: (setup: Setup, play: boolean) =
         </button>
       </div>
       {step === 0 ? (
-        <div className="row">
-          <Lantern fill={0.65} size={56} sway />
-          <div>
-            <p className="display sunny" style={{ fontSize: "1.75rem" }}>
-              Main Ayat
-            </p>
-            <p className="soft">Nyalakan 37 lentera Juz 30.</p>
-          </div>
-        </div>
+        <GuideSays pose="explain" size={104}>
+          <span className="display" style={{ display: "block", fontSize: "1.25rem" }}>
+            Selamat datang di Main Ayat
+          </span>
+          Ayo nyalakan 37 lentera Juz 30.
+        </GuideSays>
+      ) : null}
+      {step === 1 ? (
+        <GuideSays pose={goal === 1 ? "calm" : goal === 5 ? "focus" : "think"}>Pilih yang sanggup kamu jalani setiap hari.</GuideSays>
       ) : null}
       <div>
         <h1 ref={heading} tabIndex={-1}>
@@ -108,13 +108,16 @@ export function Onboarding({ onDone }: { onDone: (setup: Setup, play: boolean) =
       ) : choice !== null ? (
         <div className="actions" data-tone={correct ? "ok" : "no"}>
           <div className="stack">
-            <div role="status">
+            <div role="status" className="row">
+              <Guide pose={correct ? "happy" : "surprised"} />
+              <div>
               <h2>{correct ? "Benar" : "Belum tepat"}</h2>
               <p>
                 {correct
                   ? "Setiap jawaban benar menambah cahaya di lentera surahnya."
                   : "Ini An-Nas 114:1. Soal yang salah akan muncul lagi, dan poinmu tidak berkurang."}
               </p>
+              </div>
             </div>
             <button type="button" className="btn" autoFocus onClick={() => onDone(setup, true)}>
               Mulai putaran pertama

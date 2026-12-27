@@ -2,6 +2,7 @@ import { Star } from "lucide-react";
 import { nextKey, reference, surahName, verse } from "../lib/content.ts";
 import { progress, type GameState, type Result } from "../lib/game.ts";
 import { localDay } from "../lib/storage.ts";
+import { Guide } from "./Guide.tsx";
 import { Lantern } from "./Lantern.tsx";
 
 const COLOURS = ["var(--sun)", "var(--patch)", "var(--felt)"];
@@ -50,6 +51,9 @@ export function ResultScreen({
               />
             </span>
           ))}
+        </div>
+        <div className="row middle">
+          <Guide pose={result.stars === 3 ? "happy" : "calm"} size={132} />
         </div>
         <h1>{title}</h1>
         <p className="display sunny" style={{ fontSize: "1.5rem" }}>

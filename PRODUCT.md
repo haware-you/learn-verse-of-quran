@@ -30,6 +30,10 @@ A lantern fills as its questions are answered right without help. New questions 
 memorised surahs plus the next one on the path. The Qur'an card has no seam, texture or
 movement: play happens around the text.
 
+A character guides the player with six expressions. It speaks about the game, never about a
+verse, and a miss makes it surprised, never angry. Changing it means replacing the six
+pictures in `public/guide/`.
+
 ## Next
 
 Arti: the meaning of the main words. It needs a word list that a knowledgeable person has

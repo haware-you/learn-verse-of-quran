@@ -259,6 +259,11 @@ summary::-webkit-details-marker { display: none; }
 summary svg { transition: transform 160ms; }
 details[open] > summary svg { transform: rotate(180deg); }
 
+/* The guide --------------------------------------------------------------- */
+.guide { flex: none; object-fit: contain; }
+.bubble { position: relative; border-radius: 18px; padding: 0.75rem 1rem; background: var(--felt); color: var(--ink); font-weight: 500; text-align: start; }
+.bubble::before { content: ""; position: absolute; left: -9px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 4px; background: inherit; transform: rotate(45deg); }
+
 /* Bottom sheet */
 .drawer { position: fixed; inset: auto 0 0; width: 100%; max-width: 520px; margin-inline: auto; border-radius: 28px 28px 0 0; background: var(--felt); color: var(--ink); padding: 1.5rem 1.25rem calc(1.5rem + var(--bottom)); }
 .drawer::backdrop { background: rgb(16 24 50 / 0.6); }

@@ -16,6 +16,7 @@ import {
 } from "../lib/game.ts";
 import { HINTS_PER_ROUND } from "../lib/rules.ts";
 import { localDay } from "../lib/storage.ts";
+import { Guide, GuideSays } from "./Guide.tsx";
 
 type Shown = { round: Round; item: Item; question: Question; step: Step };
 
@@ -116,7 +117,13 @@ export function RoundScreen({
       </div>
 
       <div>
-        {step.attempt === 2 ? <p className="soft">Coba sekali lagi</p> : null}
+        {step.attempt === 2 ? (
+          <div style={{ marginBottom: "0.75rem" }}>
+            <GuideSays pose="think" size={64}>
+              Soal ini tadi terlewat. Coba sekali lagi.
+            </GuideSays>
+          </div>
+        ) : null}
         <h1 ref={heading} tabIndex={-1}>
           {TITLES[question.type]}
         </h1>
@@ -133,6 +140,7 @@ export function RoundScreen({
           <div className="stack" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
             <div role="status">
               <div className="row wrap" style={{ gap: "0.5rem" }}>
+                <Guide pose={outcome.correct ? "happy" : "surprised"} size={60} />
                 <h2>{outcome.correct ? "Benar" : "Belum tepat"}</h2>
                 {outcome.points > 0 ? <span className="chip pop">+{outcome.points} poin</span> : null}
                 {outcome.combo >= 2 ? (

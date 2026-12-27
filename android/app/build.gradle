@@ -16,13 +16,13 @@ if (keystoreFile.exists()) {
 }
 
 android {
-    namespace = "com.hawareyou.mainayat"
+    namespace = "com.hawareyou.murajaahku"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.hawareyou.mainayat"
+        applicationId "com.hawareyou.murajaahku"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 8
-        versionName "0.8.0"
+        versionCode 9
+        versionName "0.9.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

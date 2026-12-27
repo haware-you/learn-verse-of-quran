@@ -52,7 +52,7 @@ export function Onboarding({ onDone }: { onDone: (setup: Setup, play: boolean) =
       {step === 0 ? (
         <GuideSays pose="explain" size={104}>
           <span className="display" style={{ display: "block", fontSize: "1rem" }}>
-            Halo! Ini Main Ayat.
+            Halo! Ini MurajaahKu.
           </span>
           Aku yang bakal nemenin kamu.
         </GuideSays>

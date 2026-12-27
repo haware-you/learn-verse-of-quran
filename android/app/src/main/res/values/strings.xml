@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Main Ayat</string>
-    <string name="title_activity_main">Main Ayat</string>
-    <string name="package_name">com.hawareyou.mainayat</string>
-    <string name="custom_url_scheme">com.hawareyou.mainayat</string>
+    <string name="app_name">MurajaahKu</string>
+    <string name="title_activity_main">MurajaahKu</string>
+    <string name="package_name">com.hawareyou.murajaahku</string>
+    <string name="custom_url_scheme">com.hawareyou.murajaahku</string>
 </resources>

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Main Ayat: an offline game for Juz 29 and 30. Astro 7 shell, one React island, Capacitor for Android.
+MurajaahKu: an offline game for Juz 29 and 30. Astro 7 shell, one React island, Capacitor for Android.
 There is no server and no database.
 
 ## Commands

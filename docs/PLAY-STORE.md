@@ -4,8 +4,7 @@ Checked 27 December 2026. Google changes these rules, so confirm them in Play Co
 
 ## Before the first upload
 
-1. **Settle the name and the app ID.** Now `Main Ayat` and `com.hawareyou.mainayat`. The ID
-   can never change after the first upload. To change it, edit `capacitor.config.ts`, delete
+1. **The app ID is `com.hawareyou.murajaahku`.** It can never change after the first upload. To change it, edit `capacitor.config.ts`, delete
    `android/`, run `npx cap add android`, then restore the icon, splash and signing changes
    from git.
 2. **Have someone who knows the Qur'an review it** on a real phone: the text, the word
@@ -39,6 +38,8 @@ For every later upload, raise `versionCode` in `android/app/build.gradle` by one
 
 ## Store listing
 
+- **Title:** `MurajaahKu: Game Ayat & Puzzle`, exactly the 30 characters Google allows. The phone shows `MurajaahKu`.
+  [Source](https://support.google.com/googleplay/android-developer/answer/9898842)
 - Icon, banner and screenshots are in `store/`.
 - Privacy policy: the public address of `/privasi.html` on the deployed site.
 - Data safety form: the app collects and shares no data. Progress stays on the device.

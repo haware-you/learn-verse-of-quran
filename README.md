@@ -1,4 +1,4 @@
-# Main Ayat
+# MurajaahKu
 
 An offline game for practising Juz 29 and 30: guess the surah, guess the next verse, and put the
 words of a verse in order. In Indonesian. No account, no ads, no server.

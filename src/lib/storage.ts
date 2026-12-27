@@ -7,6 +7,7 @@ import { emptyState, type GameState, type Round } from "./game.ts";
  * UserDefaults on iOS, localStorage in a browser. Not plain localStorage everywhere,
  * because a phone may clear a web view's storage when it runs low on space.
  */
+// The app's first name. Kept on purpose: renaming it would lose the progress already saved.
 const KEY = "main-ayat/state";
 
 /** Version 1 kept one open round per game and had no onboarding. */

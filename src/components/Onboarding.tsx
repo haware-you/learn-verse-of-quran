@@ -46,7 +46,7 @@ export function Onboarding({ onDone }: { onDone: (setup: Setup, play: boolean) =
       </div>
       {step === 0 ? (
         <GuideSays pose="explain" size={104}>
-          <span className="display" style={{ display: "block", fontSize: "1.25rem" }}>
+          <span className="display" style={{ display: "block", fontSize: "1rem" }}>
             Halo! Ini Main Ayat.
           </span>
           Yuk, nyalain 37 lentera Juz 30.

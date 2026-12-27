@@ -57,7 +57,7 @@ export function ResultScreen({
           <Guide pose={result.stars === 3 ? "happy" : "calm"} size={132} />
         </div>
         <h1>{title}</h1>
-        <p className="display sunny" style={{ fontSize: "1.5rem" }}>
+        <p className="display sunny" style={{ fontSize: "1.25rem" }}>
           +<CountUp to={result.points} delay={500} /> poin
         </p>
         <p className="soft">

@@ -26,4 +26,4 @@ branch.
 
 Code: MIT. Qur'an text and translation: [quran-json](https://github.com/risan/quran-json)
 3.1.2, CC BY-SA 4.0, with Arabic from The Noble Qur'an Encyclopedia and the Indonesian
-translation from Kemenag. Fonts: Amiri and Rubik, SIL OFL 1.1.
+translation from Kemenag. Fonts: Amiri, Unbounded and Albert Sans, SIL OFL 1.1.

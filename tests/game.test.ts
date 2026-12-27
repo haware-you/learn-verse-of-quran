@@ -205,6 +205,10 @@ describe("saved state", () => {
     expect(s.open!.scope).toEqual({ mode: "guess", surah: null });
     expect(answer(s, choose(s, true), DAY).correct).toBe(true);
   });
+  it("fills in settings an older save does not have", () => {
+    const { haptics: _h, ...older } = { ...emptyState(), points: 50 };
+    expect(parseState(JSON.stringify(older))).toMatchObject({ points: 50, haptics: true });
+  });
   it("forgets questions that no longer exist", () => {
     const s = { ...emptyState(), points: 50, memory: { "surah|1:1": { box: 1, dueOn: DAY, seen: 1, wrong: 0 } } };
     expect(parseState(JSON.stringify(s))).toMatchObject({ points: 50, memory: {} });

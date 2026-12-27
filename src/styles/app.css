@@ -38,7 +38,7 @@ html { color-scheme: light; -webkit-text-size-adjust: 100%; background: var(--de
 body {
   min-height: 100vh;
   color: var(--on-denim);
-  font-family: "Rubik Variable", system-ui, sans-serif;
+  font-family: "Albert Sans Variable", system-ui, sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
@@ -63,10 +63,12 @@ dialog { border: 0; padding: 0; color: inherit; }
 .with-bar > .actions { margin: auto -1.25rem 0; }
 
 /* Type ------------------------------------------------------------------- */
-h1, h2, h3, .display { font-family: "Baloo 2 Variable", "Rubik Variable", sans-serif; font-weight: 800; line-height: 1.15; }
-h1 { font-size: 2rem; }
-h2 { font-size: 1.375rem; }
-h3 { font-size: 1.125rem; }
+h1, h2, h3, .display { font-family: "Unbounded Variable", "Albert Sans Variable", sans-serif; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+/* Unbounded is about a third wider than most faces, so headings run small and stay bold. */
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.0625rem; }
+h3 { font-size: 0.9375rem; }
+@media (max-width: 359px) { h1 { font-size: 1.3125rem; } }
 .sunny { color: var(--sun); }
 .soft { color: var(--on-denim-soft); }
 .muted { color: var(--muted); }
@@ -131,9 +133,10 @@ h1:focus { outline: none; }
   border-radius: 20px;
   background: var(--sun);
   color: var(--ink);
-  font-family: "Baloo 2 Variable", sans-serif;
-  font-size: 1.25rem;
-  font-weight: 800;
+  font-family: "Unbounded Variable", sans-serif;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  font-weight: 700;
   text-decoration: none;
   box-shadow: 0 5px 0 var(--sun-edge);
   transition: transform 120ms ease-out, box-shadow 120ms ease-out;
@@ -150,7 +153,7 @@ h1:focus { outline: none; }
 .btn:active:not(:disabled) { transform: translateY(5px); box-shadow: none; }
 .btn:disabled { background: var(--unlit); box-shadow: none; color: var(--on-denim); cursor: default; }
 .btn:disabled::after { border-color: currentColor; }
-.btn.huge { min-height: 76px; font-size: 1.5rem; border-radius: 26px; }
+.btn.huge { min-height: 76px; font-size: 1.25rem; border-radius: 26px; }
 .btn.huge::after { border-radius: 21px; }
 
 .quiet {
@@ -269,6 +272,8 @@ h1:focus { outline: none; }
 .stop-label { position: absolute; top: 22px; pointer-events: none; }
 .here { display: inline-block; border-radius: 999px; padding: 0 0.625rem; background: var(--patch); font-size: 0.8125rem; font-weight: 700; }
 .tag { border-radius: 14px; padding: 0.25rem 0.75rem; background: var(--felt); color: var(--ink); }
+/* Al-Ghashiyah has to fit beside its lantern on the narrowest phones. */
+@media (max-width: 359px) { .tag { padding-inline: 0.5rem; } .tag .display { font-size: 0.75rem; } }
 .tag .here { color: #fff; margin: 0.125rem 0 0.25rem; }
 summary { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 0.5rem 1rem; border-radius: 18px; background: var(--felt); color: var(--ink); cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }

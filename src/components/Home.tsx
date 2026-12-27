@@ -30,7 +30,7 @@ export function Home({ state, onStart }: { state: GameState; onStart: (scope: Sc
   return (
     <div className="stack" style={{ "--gap": "1.25rem" } as React.CSSProperties}>
       <header className="row between">
-        <p className="display" style={{ fontSize: "1.25rem" }}>
+        <p className="display" style={{ fontSize: "1rem" }}>
           Level {p.level.level}
         </p>
         <p className="row strong" style={{ gap: "1rem" }}>

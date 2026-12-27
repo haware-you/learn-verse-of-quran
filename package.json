@@ -1,6 +1,6 @@
 {
   "name": "main-ayat",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -22,8 +22,8 @@
     "@capacitor/core": "^9.2.1",
     "@capacitor/haptics": "^9.0.0",
     "@capacitor/preferences": "^9.0.3",
-    "@fontsource-variable/baloo-2": "^6.0.1",
-    "@fontsource-variable/rubik": "^6.0.0",
+    "@fontsource-variable/albert-sans": "^6.0.0",
+    "@fontsource-variable/unbounded": "^6.0.1",
     "@fontsource/amiri": "^6.0.0",
     "astro": "^7.5.3",
     "lucide-react": "^1.96.0",

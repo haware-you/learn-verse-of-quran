@@ -87,7 +87,7 @@ function Part({
     <details open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary>
         <span>
-          <span className="display">
+          <span className="display small">
             {surahName.get(part[0])} sampai {surahName.get(part.at(-1)!)}
           </span>
           <span className="small muted" style={{ display: "block" }}>
@@ -131,7 +131,7 @@ function Part({
                   aria-hidden="true"
                   style={left ? { right: side, textAlign: "right" } : { left: side }}
                 >
-                  <p className="display nowrap">{s.name}</p>
+                  <p className="display nowrap small">{s.name}</p>
                   <p className="small muted nowrap">
                     {s.lit}/{s.total}
                     {known.includes(n) ? " · hafal" : ""}

@@ -24,3 +24,16 @@ Tebak (which surah, which verse next) and Susun (word order).
 
 Arti: the meaning of the main words. It needs a word list that a knowledgeable person has
 checked. The word-by-word Indonesian data found so far is all rights reserved.
+
+Then try Juz 29. Measured against Juz 30, by the same rules:
+
+| | Juz 30 | Juz 29 |
+| --- | --- | --- |
+| Verses | 564 | 431 |
+| Excluded from "which surah" | 13 | 33 |
+| Excluded from "what comes next" | 21 | 28 |
+| Fit Susun (3 to 8 words) | 448 | 302 |
+| Longest verse, in words | 21 | 78 |
+
+So the filter carries over, but Tebak also needs a length limit, and the counts pinned in the
+tests must be set per juz.

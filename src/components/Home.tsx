@@ -25,6 +25,8 @@ export function Home({ state, onStart }: { state: GameState; onStart: (scope: Sc
         ? "Ronde pertamamu udah siap."
         : "Nggak ada ulangan. Main soal baru, yuk.";
 
+  // Used here and in the onboarding only. A name after every answer would wear thin.
+  const greeting = state.name ? `Hai, ${state.name}! ` : "";
   const pose: Pose = !step && p.today >= state.goal ? "calm" : !step && p.due > 0 ? "think" : "explain";
 
   return (
@@ -57,7 +59,10 @@ export function Home({ state, onStart }: { state: GameState; onStart: (scope: Sc
         </div>
       </section>
 
-      <GuideSays pose={pose}>{line}</GuideSays>
+      <GuideSays pose={pose}>
+        {greeting}
+        {line}
+      </GuideSays>
 
       <div className="stack center" style={{ "--gap": "1rem" } as React.CSSProperties}>
         <button type="button" className="btn huge" onClick={() => onStart(state.open ? scope : MIX)}>

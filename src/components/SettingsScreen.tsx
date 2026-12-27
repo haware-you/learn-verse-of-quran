@@ -1,4 +1,7 @@
+import { useState } from "react";
 import type { GameState } from "../lib/game.ts";
+import { cleanName } from "../lib/storage.ts";
+import { NameField } from "./NameField.tsx";
 import { GoalPicker, KnownPicker } from "./Setup.tsx";
 
 export function SettingsScreen({
@@ -6,14 +9,36 @@ export function SettingsScreen({
   onChange,
 }: {
   state: GameState;
-  onChange: (patch: Partial<Pick<GameState, "known" | "goal" | "haptics">>) => void;
+  onChange: (patch: Partial<Pick<GameState, "name" | "known" | "goal" | "haptics">>) => void;
 }) {
+  const [name, setName] = useState(state.name);
   return (
     <div className="stack gap-l">
       <div>
         <h1>Atur</h1>
         <p className="soft">Begitu diganti, langsung kesimpan.</p>
       </div>
+      <section className="stack">
+        <h2>
+          <label htmlFor="name">Nama panggilan</label>
+        </h2>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            (document.activeElement as HTMLElement | null)?.blur();
+          }}
+        >
+          <NameField
+            id="name"
+            name={name}
+            onName={(typed) => {
+              setName(typed);
+              onChange({ name: cleanName(typed) });
+            }}
+            onBlur={() => setName(cleanName(name))}
+          />
+        </form>
+      </section>
       <section className="stack" aria-labelledby="goal-title">
         <h2 id="goal-title">Target harian</h2>
         <GoalPicker goal={state.goal} onGoal={(goal) => onChange({ goal })} />

@@ -60,6 +60,8 @@ export type Memory = {
 export type GameState = {
   v: 2;
   onboarded: boolean;
+  /** What the guide calls the player. Empty when they would rather not say. */
+  name: string;
   /** Surahs the player says they have memorised. New questions come from these first. */
   known: number[];
   /** Rounds a day. */
@@ -81,6 +83,7 @@ export type GameState = {
 export const emptyState = (): GameState => ({
   v: 2,
   onboarded: false,
+  name: "",
   known: [],
   goal: DEFAULT_GOAL,
   haptics: true,

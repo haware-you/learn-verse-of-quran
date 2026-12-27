@@ -5,7 +5,7 @@ import {
   currentSurah, type GameState, type Scope,
 } from "../src/lib/game.ts";
 import { addDays, levelFor, pointsFor, review, starsFor } from "../src/lib/rules.ts";
-import { parseState } from "../src/lib/storage.ts";
+import { cleanName, parseState } from "../src/lib/storage.ts";
 
 function seeded(seed = 1) {
   return () => {
@@ -234,6 +234,13 @@ describe("saved state", () => {
   it("fills in settings an older save does not have", () => {
     const { haptics: _h, ...older } = { ...emptyState(), points: 50 };
     expect(parseState(JSON.stringify(older))).toMatchObject({ points: 50, haptics: true });
+  });
+  it("keeps a nickname tidy, and copes without one", () => {
+    expect(cleanName("  Abu   Bakar ")).toBe("Abu Bakar");
+    expect(cleanName("x".repeat(50)).length).toBe(20);
+    expect(cleanName(undefined)).toBe("");
+    const { name: _n, ...older } = { ...emptyState(), points: 50 };
+    expect(parseState(JSON.stringify(older))).toMatchObject({ points: 50, name: "" });
   });
   it("forgets questions that no longer exist", () => {
     const s = { ...emptyState(), points: 50, memory: { "surah|1:1": { box: 1, dueOn: DAY, seen: 1, wrong: 0 } } };

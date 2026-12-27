@@ -88,6 +88,23 @@ h3 { font-size: 0.9375rem; }
 .arabic-sm[data-length="long"] { font-size: 1.3rem; line-height: 1.85; }
 .arabic-sm[data-length="longest"] { font-size: 1.2rem; line-height: 1.8; }
 
+/* 1rem or more, or iPhones zoom the page when the field is focused. */
+.field {
+  width: 100%;
+  min-height: 60px;
+  padding: 0.75rem 1rem;
+  border: 3px solid var(--felt-edge);
+  border-radius: 18px;
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.field::placeholder { color: var(--muted); opacity: 1; font-weight: 400; }
+.field:focus { border-color: var(--sun); outline: none; }
+.bubble { overflow-wrap: anywhere; }
+
 /* Layout ----------------------------------------------------------------- */
 .stack > * + * { margin-top: var(--gap, 1rem); }
 .gap-s { --gap: 0.5rem; }

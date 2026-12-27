@@ -105,6 +105,22 @@ Theme colour lives as a **token**, never a hex in a component — values are CSS
 properties in `globals.css`. Twelve hues is past the point colour alone reads reliably, so
 a theme is always rendered with its icon and name alongside the colour.
 
+## Play (`/play`)
+
+A game over Juz 30, separate from the study flow and written in Indonesian. Only Guess
+("Tebak") exists: which surah is this verse from, and which verse comes next.
+
+- **[guess.ts](src/lib/play/guess.ts) decides what may be asked.** Verses worded identically
+  in two surahs, or followed by different verses in different places, are excluded by
+  comparing against the whole Qur'an. Without this a right answer is marked wrong. Verify
+  checks the counts (13 and 21).
+- **[rules.ts](src/lib/play/rules.ts) is pure**: points, stars, levels, review dates, badges.
+- **[queries.ts](src/lib/play/queries.ts) grades in one transaction** with the round locked,
+  so a double tap cannot score twice. `play_rounds.items` gives the answers away; only
+  `viewStep` output may reach the client.
+- Points are stored per answer. Levels and badges are derived, never stored.
+- Styles and `--play-*` tokens live in `src/app/play/play.css`, scoped under `.play`.
+
 ## The AI call
 
 There is exactly one, in [src/lib/feedback.ts](src/lib/feedback.ts), via the AI SDK

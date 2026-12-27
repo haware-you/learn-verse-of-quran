@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, BookMarked, Dices, Library, NotebookPen } from "lucide-react";
+import { BarChart3, BookMarked, Dices, Gamepad2, Library, NotebookPen } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const NAV = [
   { href: "/daily", label: "Today", icon: Dices },
   { href: "/", label: "Study", icon: BookMarked },
+  { href: "/play", label: "Play", icon: Gamepad2 },
   { href: "/journal", label: "Journal", icon: NotebookPen },
   { href: "/stats", label: "Progress", icon: BarChart3 },
   { href: "/sources", label: "Sources", icon: Library },
@@ -76,9 +77,12 @@ export function IconRail() {
       </nav>
 
       {/* On mobile the tab bar is destinations only, so the toggle floats clear of it
-          rather than reading as a sixth place to go. */}
+          rather than reading as one more place to go. Hidden during a round of /play,
+          where it would sit on top of the Arabic options. */}
       <div
-        className="fixed right-3 top-3 z-40 rounded-full md:hidden"
+        className={`fixed right-3 top-3 z-40 rounded-full md:hidden ${
+          pathname.startsWith("/play/") ? "hidden" : ""
+        }`}
         style={{ background: "var(--bg-raised)" }}
       >
         <ThemeToggle />

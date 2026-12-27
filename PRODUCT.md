@@ -55,8 +55,11 @@ migration. See [Roadmap](#roadmap).
 - **Not a fatwa engine.** The AI is explicitly forbidden from issuing rulings or resolving
   legal questions; it defers to a scholar in a dedicated field. This matters most in the
   `ahkam` theme, where a plausible-sounding generated ruling would be actively harmful.
-- **Not gamified.** There is a streak strip and a passage count because they answer "where am
-  I", not because they are meant to be maximised. Nothing is unlocked, ranked, or shared.
+- **Study is not gamified.** There is a streak strip and a passage count because they answer
+  "where am I", not because they are meant to be maximised. Nothing is unlocked, ranked, or
+  shared. The one exception is `/play`, a separate practice game with points, combos, levels
+  and badges. Three limits keep it honest: nothing earned is ever taken away, there are no
+  lives or timers that stop practice, and points never appear on a study page.
 - **Not social.** No feed, no comparison, no audience for what you write.
 - **Not AI-first.** The model is one optional call at the very end. With no API key
   configured it returns nothing and every session still completes with the tafsir intact.

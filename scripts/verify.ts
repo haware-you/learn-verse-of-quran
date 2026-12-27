@@ -10,6 +10,9 @@ import { eq, sql } from "drizzle-orm";
 import { db } from "../src/lib/db/index.ts";
 import {
   aiFeedback,
+  playAnswers,
+  playMastery,
+  playRounds,
   reflections,
   rootAnswers,
   seenAyahs,
@@ -35,6 +38,20 @@ import {
   saveRootAnswer,
   computeStreak,
 } from "../src/lib/queries.ts";
+import { correctOption, dealItem, getPool, nextRef } from "../src/lib/play/guess.ts";
+import {
+  answerStep,
+  currentStep,
+  getMixUps,
+  getProgress,
+  getResult,
+  getRound,
+  hintStep,
+  startGuessRound,
+  viewStep,
+} from "../src/lib/play/queries.ts";
+import { addDays, levelFor, pointsFor, review, starsFor } from "../src/lib/play/rules.ts";
+import { seededRandom } from "../src/lib/quiz.ts";
 
 const USER = process.env.LOCAL_USER_ID ?? "00000000-0000-0000-0000-000000000001";
 let failures = 0;
@@ -46,6 +63,9 @@ function check(label: string, cond: boolean, detail = "") {
 
 async function reset() {
   // Fresh slate so the no-repeat test is meaningful.
+  await db.delete(playAnswers);
+  await db.delete(playRounds);
+  await db.delete(playMastery);
   await db.delete(aiFeedback);
   await db.delete(reflections);
   await db.delete(rootAnswers);
@@ -202,6 +222,93 @@ async function main() {
   check("root answers recorded", stats.roots.answered > 0);
   check("accuracy is roughly half (one right, rest wrong by design)", acc > 20 && acc < 80, `${acc}%`);
   check("per-theme breakdown present", stats.perTheme.length === themes.length);
+
+  console.log("\n=== 7. Guess: the question pool ===");
+  const pool = await getPool();
+  const surahQs = pool.questions.filter((q) => q.type === "surah");
+  const nextQs = pool.questions.filter((q) => q.type === "next_ayah");
+  check("Juz 30 has 564 verses", pool.ayahs.size === 564, `${pool.ayahs.size}`);
+  check("13 verses that occur in two surahs are left out", surahQs.length === 564 - 13);
+  check("21 prompts with more than one next verse are left out", nextQs.length === 527 - 21);
+  check("a repeated verse is never asked (83:10)", !pool.questions.some((q) => q.key === "83:10"));
+
+  const rand = seededRandom("verify");
+  let badItems = 0;
+  for (const q of pool.questions) {
+    const item = dealItem(pool, q, rand);
+    const right = correctOption(pool, q);
+    const texts = item.options.map((o) => (q.type === "surah" ? o : pool.ayahs.get(o)!.plain));
+    const ok =
+      item.options.length === 4 &&
+      new Set(texts).size === 4 &&
+      item.options.filter((o) => o === right).length === 1 &&
+      (q.type === "surah" || nextRef(pool, q.key) === right);
+    if (!ok) badItems++;
+  }
+  check(`all ${pool.questions.length} questions have 4 different options, one right`, badItems === 0, `${badItems} bad`);
+
+  console.log("\n=== 8. Guess: rules ===");
+  check("combo raises points, up to a cap", pointsFor({ isCorrect: true, attempt: 1, hinted: false, combo: 1 }) === 10 && pointsFor({ isCorrect: true, attempt: 1, hinted: false, combo: 50 }) === 20);
+  check("a miss earns 0, never less", pointsFor({ isCorrect: false, attempt: 1, hinted: false, combo: 0 }) === 0);
+  check("stars: 0 / 2 / 3 slips", starsFor(0, 0) === 3 && starsFor(1, 1) === 2 && starsFor(3, 0) === 1);
+  check("levels start at 0, 100, 300", levelFor(99).level === 1 && levelFor(100).level === 2 && levelFor(300).level === 3);
+  const day = "2026-02-27";
+  check("dates roll over months", addDays(day, 3) === "2026-03-02");
+  check("early practice does not promote", review({ box: 2, dueOn: "2026-03-01" }, true, day).box === 2);
+  check("a due answer promotes", review({ box: 2, dueOn: day }, true, day).box === 3);
+  check("a miss returns tomorrow", review({ box: 5, dueOn: day }, false, day).dueOn === "2026-02-28");
+
+  console.log("\n=== 9. Guess: one round, start to finish ===");
+  const roundId = await startGuessRound(USER, day, rand);
+  check("starting twice continues the same round", (await startGuessRound(USER, day, rand)) === roundId);
+  const load = async () => (await getRound(USER, roundId))!;
+  const first = await load();
+  const surahsInRound = first.round.items.map((it) => it.key.split(":")[0]);
+  check("five different verses", new Set(first.round.items.map((it) => it.key)).size === 5);
+  check("at most two from one surah", surahsInRound.every((s) => surahsInRound.filter((x) => x === s).length <= 2));
+  const view = JSON.stringify(viewStep(pool, first.round, []));
+  check("the question sent to the browser has no reference", !view.includes(first.round.items[0].key));
+
+  const rightIndex = (i: number) => {
+    const item = first.round.items[i];
+    return item.options.indexOf(correctOption(pool, item));
+  };
+  // Question 1 wrong, question 2 right after a hint, the rest right, then the retry.
+  const wrong = await answerStep(USER, roundId, { itemIndex: 0, attempt: 1 }, (rightIndex(0) + 1) % 4, day);
+  check("a wrong answer names the right one", wrong?.reveal.isCorrect === false && wrong.reveal.correctIndex === rightIndex(0));
+  check("answering the same question twice is refused", (await answerStep(USER, roundId, { itemIndex: 0, attempt: 1 }, rightIndex(0), day)) === null);
+  const removed = await hintStep(USER, roundId, 1, rand);
+  check("a hint removes two wrong options", removed?.length === 2 && !removed.includes(rightIndex(1)));
+  await hintStep(USER, roundId, 1, rand);
+  check("asking again on the same question is free", (await load()).round.hintsUsed === 1);
+  let refused = false;
+  await answerStep(USER, roundId, { itemIndex: 1, attempt: 1 }, removed![0], day).catch(() => (refused = true));
+  check("a removed option cannot be chosen", refused);
+  for (let i = 1; i < 5; i++) await answerStep(USER, roundId, { itemIndex: i, attempt: 1 }, rightIndex(i), day);
+  const mid = await load();
+  const retry = currentStep(mid.round.items, mid.answers);
+  check("the missed question comes back once", retry?.itemIndex === 0 && retry.attempt === 2);
+  const lastAnswer = await answerStep(USER, roundId, { itemIndex: 0, attempt: 2 }, rightIndex(0), day);
+  check("the round ends after the retry", lastAnswer !== null && lastAnswer.next === null);
+
+  const end = await load();
+  const result = await getResult(USER, end.round, end.answers);
+  // 0 + hinted at combo 1 (5) + 12 + 14 + 16 + retry 3, plus 10 for two stars.
+  check("two stars and 60 points", result?.stars === 2 && result.points === 60, `${result?.stars} stars, ${result?.points} points`);
+  const progress = await getProgress(USER, day);
+  check("progress agrees with the round", progress.points === 60, `${progress.points}`);
+  const boxes = await db.select().from(playMastery).where(eq(playMastery.userId, USER));
+  const boxOf = (i: number) => boxes.find((b) => b.itemKey === first.round.items[i].key && b.itemType === first.round.items[i].type)?.box;
+  check("the miss and the hinted answer return tomorrow", boxOf(0) === 1 && boxOf(1) === 1 && boxOf(2) === 2);
+  check("the mix-up is listed", (await getMixUps(USER)).length === 1);
+
+  const secondId = await startGuessRound(USER, addDays(day, 1), rand);
+  const second = (await getRound(USER, secondId))!;
+  const dealt = second.round.items.map((it) => `${it.type}|${it.key}`);
+  check("both come back in the next day's round", [0, 1].every((i) => dealt.includes(`${first.round.items[i].type}|${first.round.items[i].key}`)));
+
+  const other = "00000000-0000-0000-0000-0000000000ff";
+  check("another user cannot read the round", (await getRound(other, roundId)) === null);
 
   console.log(`\n${failures === 0 ? "ALL CHECKS PASSED" : `${failures} CHECK(S) FAILED`}\n`);
   process.exit(failures === 0 ? 0 : 1);

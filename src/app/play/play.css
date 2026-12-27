@@ -1,0 +1,224 @@
+/*
+  The /play look: a teal field with raised tiles. Everything is scoped under `.play`, and
+  the tokens are named --play-*, so nothing here can reach the study pages.
+
+  As in globals.css, the dark values appear twice (system preference and explicit choice)
+  and must be changed together.
+*/
+
+:root {
+  --play-ground: #ffffff;
+  --play-field: #0b6e75;
+  --play-field-ink: #ffffff;
+  --play-soft: #dff1ee;
+  --play-tile: #ffffff;
+  --play-edge: #a9cfcc;
+  --play-ink: #10292c;
+  --play-muted: #47646a;
+  --play-act: #c23b34;
+  --play-act-edge: #8f2722;
+  --play-act-ink: #ffffff;
+  --play-ok: #14693a;
+  --play-ok-soft: #ddf3e4;
+  --play-no: #a92a24;
+  --play-no-soft: #fde6e3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --play-ground: #08282c;
+    --play-field: #0b5a61;
+    --play-field-ink: #ffffff;
+    --play-soft: #0f353b;
+    --play-tile: #15424a;
+    --play-edge: #052024;
+    --play-ink: #eaf6f5;
+    --play-muted: #a3c3c4;
+    --play-act: #ff8f84;
+    --play-act-edge: #b8564d;
+    --play-act-ink: #08282c;
+    --play-ok: #8fe3ae;
+    --play-ok-soft: #12402d;
+    --play-no: #ffb3ab;
+    --play-no-soft: #532420;
+  }
+}
+
+:root[data-theme="dark"] {
+  --play-ground: #08282c;
+  --play-field: #0b5a61;
+  --play-field-ink: #ffffff;
+  --play-soft: #0f353b;
+  --play-tile: #15424a;
+  --play-edge: #052024;
+  --play-ink: #eaf6f5;
+  --play-muted: #a3c3c4;
+  --play-act: #ff8f84;
+  --play-act-edge: #b8564d;
+  --play-act-ink: #08282c;
+  --play-ok: #8fe3ae;
+  --play-ok-soft: #12402d;
+  --play-no: #ffb3ab;
+  --play-no-soft: #532420;
+}
+
+.play {
+  min-height: 100vh;
+  background: var(--play-ground);
+  color: var(--play-ink);
+  font-family: var(--font-rubik), system-ui, sans-serif;
+}
+.play h1,
+.play h2 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.play h1 { font-size: 1.75rem; }
+.play h2 { font-size: 1.125rem; }
+.play .muted { color: var(--play-muted); }
+
+.play :is(a, button, summary):focus-visible {
+  outline: 3px solid var(--play-ink);
+  outline-offset: 3px;
+}
+
+/* The verse being asked about, and the level panel: the only large blocks of colour. */
+.play-field {
+  background: var(--play-field);
+  color: var(--play-field-ink);
+  border-radius: 20px;
+  padding: 1.25rem;
+}
+.play-field .arabic { text-align: center; }
+
+.play-panel {
+  background: var(--play-soft);
+  border-radius: 16px;
+  padding: 1rem;
+}
+
+.play-btn {
+  display: flex;
+  width: 100%;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 14px;
+  background: var(--play-act);
+  color: var(--play-act-ink);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  box-shadow: 0 4px 0 var(--play-act-edge);
+  transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+  /* Clears the mobile tab bar when focus scrolls the button into view. */
+  scroll-margin-bottom: 96px;
+}
+.play-btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+.play-btn:disabled { opacity: 0.6; }
+
+.play-quiet {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 14px;
+  padding: 0 1rem;
+  background: var(--play-soft);
+  color: var(--play-ink);
+  font-weight: 500;
+}
+.play-quiet:disabled { opacity: 0.55; }
+
+.play-tile {
+  display: flex;
+  width: 100%;
+  min-height: 60px;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid var(--play-edge);
+  border-bottom-width: 4px;
+  border-radius: 14px;
+  background: var(--play-tile);
+  color: var(--play-ink);
+  padding: 0.5rem 0.875rem;
+  font-weight: 500;
+  text-align: start;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.play-tile:active:not([aria-disabled="true"]) { transform: translateY(3px); }
+.play-tile[data-state="right"] {
+  background: var(--play-ok-soft);
+  border-color: var(--play-ok);
+  color: var(--play-ok);
+}
+.play-tile[data-state="wrong"] {
+  background: var(--play-no-soft);
+  border-color: var(--play-no);
+  color: var(--play-no);
+}
+.play-tile[data-state="idle"] { opacity: 0.6; }
+.play-tile[data-state="removed"] {
+  background: transparent;
+  border-style: dashed;
+  border-bottom-width: 1px;
+  color: var(--play-muted);
+}
+/* Removed options are dimmed and labelled, never struck through: they are scripture. */
+.play-tile[aria-disabled="true"] { cursor: default; }
+.play-tile .arabic-sm { font-size: 1.5rem; padding-top: 0.75rem; }
+
+.play-key {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--play-soft);
+  color: var(--play-muted);
+  font-size: 0.8125rem;
+}
+
+.play-bar {
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--play-soft);
+}
+.play-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--play-field);
+  transition: width 300ms ease-out;
+}
+.play-field .play-bar { background: rgb(0 0 0 / 0.25); }
+.play-field .play-bar > span { background: var(--play-field-ink); }
+
+.play-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  background: var(--play-field);
+  color: var(--play-field-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+@keyframes play-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.play-pop { animation: play-pop 320ms ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .play-pop { animation-delay: 0s !important; }
+}

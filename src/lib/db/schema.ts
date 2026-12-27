@@ -3,13 +3,17 @@ import {
   uuid,
   text,
   integer,
+  smallint,
   boolean,
+  date,
   timestamp,
   jsonb,
   primaryKey,
   index,
   uniqueIndex,
+  check,
 } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 
 /**
  * Every user-owned table carries `user_id` from day one.
@@ -136,6 +140,107 @@ export const seenAyahs = pgTable(
   (t) => [primaryKey({ columns: [t.userId, t.surah, t.ayah] })],
 );
 
+/* ------------------------------------------------------------------- /play */
+
+/**
+ * One question as it was dealt. Stored rather than re-derived from a seed, because which
+ * questions are dealt depends on what was due at that moment — which changes with every
+ * answer. SERVER ONLY: `key` gives the answer away, so it never goes to the client as is.
+ */
+export type PlayItem = {
+  type: "surah" | "next_ayah";
+  /** `surah:ayah` of the verse shown. */
+  key: string;
+  /** Surah numbers for `surah`, `surah:ayah` references for `next_ayah`. */
+  options: string[];
+  /** Option indexes a hint has removed. */
+  removed: number[];
+};
+
+export const playRounds = pgTable(
+  "play_rounds",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    /** guess today; puzzle and meaning are planned. */
+    mode: text("mode").notNull(),
+    items: jsonb("items").$type<PlayItem[]>().notNull(),
+    /** in_progress | completed */
+    status: text("status").notNull().default("in_progress"),
+    hintsUsed: smallint("hints_used").notNull().default(0),
+    stars: smallint("stars"),
+    /** Points for finishing, on top of the points on each answer. */
+    bonus: integer("bonus").notNull().default(0),
+    startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+  },
+  (t) => [
+    index("play_rounds_user_started_idx").on(t.userId, t.startedAt),
+    // One unfinished round per mode, so "Lanjutkan" is never ambiguous and a double tap
+    // on "Mulai" cannot deal two rounds.
+    uniqueIndex("play_rounds_one_open_idx")
+      .on(t.userId, t.mode)
+      .where(sql`${t.status} = 'in_progress'`),
+    check("play_rounds_hints_check", sql`${t.hintsUsed} between 0 and 3`),
+    check("play_rounds_stars_check", sql`${t.stars} between 1 and 3`),
+    check(
+      "play_rounds_finished_check",
+      sql`(${t.status} = 'completed') = (${t.stars} is not null and ${t.finishedAt} is not null)`,
+    ),
+  ],
+);
+
+export const playAnswers = pgTable(
+  "play_answers",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    roundId: uuid("round_id")
+      .notNull()
+      .references(() => playRounds.id, { onDelete: "cascade" }),
+    itemIndex: smallint("item_index").notNull(),
+    /** 1, or 2 when a missed question came back at the end of the round. */
+    attempt: smallint("attempt").notNull(),
+    itemType: text("item_type").notNull(),
+    itemKey: text("item_key").notNull(),
+    given: text("given").notNull(),
+    isCorrect: boolean("is_correct").notNull(),
+    /** Correct answers in a row up to and including this one. Carries across rounds. */
+    combo: integer("combo").notNull(),
+    /** Stored, so changing the points formula never rewrites what was already earned. */
+    points: integer("points").notNull(),
+    answeredAt: timestamp("answered_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("play_answers_round_item_idx").on(t.roundId, t.itemIndex, t.attempt)],
+);
+
+/** What is known, and when it should come back. One row per question, not per verse. */
+export const playMastery = pgTable(
+  "play_mastery",
+  {
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    itemType: text("item_type").notNull(),
+    itemKey: text("item_key").notNull(),
+    /** 1 to 5. See REVIEW_DAYS in lib/play/rules.ts. */
+    box: smallint("box").notNull(),
+    dueOn: date("due_on", { mode: "string" }).notNull(),
+    timesSeen: integer("times_seen").notNull().default(1),
+    timesWrong: integer("times_wrong").notNull().default(0),
+    lastSeenAt: timestamp("last_seen_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.userId, t.itemType, t.itemKey] }),
+    index("play_mastery_due_idx").on(t.userId, t.dueOn),
+    check("play_mastery_box_check", sql`${t.box} between 1 and 5`),
+  ],
+);
+
+export type PlayRound = typeof playRounds.$inferSelect;
+export type PlayAnswer = typeof playAnswers.$inferSelect;
+export type PlayMastery = typeof playMastery.$inferSelect;
 export type StudySession = typeof studySessions.$inferSelect;
 export type RootAnswer = typeof rootAnswers.$inferSelect;
 export type Reflection = typeof reflections.$inferSelect;

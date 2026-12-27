@@ -27,7 +27,7 @@ export function ProgressScreen({ state }: { state: GameState }) {
 
       {mixed.length ? (
         <section className="stack" aria-labelledby="mixed" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
-          <h2 id="mixed">Sering ketuker</h2>
+          <h2 id="mixed">Sering ketuker nih</h2>
           <ul className="stack" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
             {mixed.map(({ question, given, times }) => (
               <li key={question.id + given} className="sheet">
@@ -38,7 +38,7 @@ export function ProgressScreen({ state }: { state: GameState }) {
                   <strong>{reference(question.key)}</strong>
                   {question.type === "surah"
                     ? `, tapi kamu jawabnya ${surahName.get(Number(given))}`
-                    : `, lanjutannya ketuker sama ${reference(given)}`}
+                    : `, lanjutannya tertukar dengan ${reference(given)}`}
                   {times > 1 ? ` (${times} kali)` : ""}
                 </p>
               </li>

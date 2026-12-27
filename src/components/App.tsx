@@ -82,7 +82,7 @@ export default function App() {
       </div>
     );
   }
-  if (!state) return <p className="screen soft">Bentar…</p>;
+  if (!state) return <p className="screen soft">Sebentar…</p>;
 
   const start = (next: Scope, from: GameState = state) => {
     const started = startRound(from, next, localDay(), Math.random);
@@ -110,7 +110,7 @@ export default function App() {
   const alert = unsaved ? (
     <div className="alert row between wrap" role="alert">
       <p>
-        <strong>Belum kesimpan.</strong> Mungkin memori HP kamu penuh.
+        <strong>Belum tersimpan.</strong> Mungkin memori HP kamu penuh.
       </p>
       <button type="button" className="quiet" onClick={() => save(state)}>
         Coba lagi

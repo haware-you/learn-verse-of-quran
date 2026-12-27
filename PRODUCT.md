@@ -34,6 +34,12 @@ A character guides the player with six expressions. It speaks about the game, ne
 verse, and a miss makes it surprised, never angry. Changing it means replacing the six
 pictures in `public/guide/`.
 
+## Colour and movement
+
+Colour runs 60:30:10: denim, felt, then sun and patch. The third share goes to the main action,
+what is chosen and what is earned. Every movement or vibration reports something that happened,
+and no verse ever moves; only the loose words in Susun react to a tap. Vibration can be switched off, and reduced motion is respected.
+
 ## Voice
 
 Casual spoken Indonesian: kamu, udah, nggak, aja. A set of questions is a "ronde". Short, plain

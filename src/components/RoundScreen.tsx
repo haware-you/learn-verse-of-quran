@@ -15,6 +15,7 @@ import {
   type Step,
 } from "../lib/game.ts";
 import { HINTS_PER_ROUND } from "../lib/rules.ts";
+import { feel } from "../lib/feel.ts";
 import { localDay } from "../lib/storage.ts";
 import { Guide, GuideSays } from "./Guide.tsx";
 
@@ -66,13 +67,18 @@ export function RoundScreen({
   function submit(choice: number[]) {
     if (done || !shown) return;
     const outcome = answer(state, choice, localDay());
+    if (outcome.correct) feel.right();
+    else feel.wrong();
     setDone({ shown, choice, outcome });
     onState(outcome.state);
   }
 
   function next() {
     if (!done) return;
-    if (done.outcome.result) return onResult(done.outcome.result);
+    if (done.outcome.result) {
+      feel.win();
+      return onResult(done.outcome.result);
+    }
     setDone(null);
     setPlaced([]);
     window.scrollTo({ top: 0 });
@@ -97,7 +103,7 @@ export function RoundScreen({
           </p>
           <ol className="pips" aria-hidden="true">
             {Array.from({ length: total }, (_, i) => (
-              <li key={i} data-s={i < marks.length ? (marks[i] ? "ok" : "no") : i === marks.length ? "now" : undefined} />
+              <li key={i} data-s={i < marks.length ? (marks[i] ? "ok" : "no") : i === marks.length ? "now" : undefined} data-new={!!outcome && i === marks.length - 1} />
             ))}
           </ol>
         </div>
@@ -144,7 +150,7 @@ export function RoundScreen({
                 <h2>{outcome.correct ? "Betul!" : "Belum pas"}</h2>
                 {outcome.points > 0 ? <span className="chip pop">+{outcome.points} poin</span> : null}
                 {outcome.combo >= 2 ? (
-                  <span className="chip pop" style={{ animationDelay: "120ms" }}>
+                  <span className="chip pop flame" data-hot={outcome.combo >= 5} style={{ animationDelay: "120ms" }}>
                     <Flame size={16} aria-hidden="true" />
                     Kombo {outcome.combo}
                   </span>
@@ -226,6 +232,8 @@ function ChoiceQuestion({
                 type="button"
                 className="tile"
                 data-state={state}
+                // Only a surah name may move. A verse in an option stays still and its frame glows.
+                data-moves={question.type === "surah"}
                 aria-disabled={removed || answered}
                 onClick={() => !removed && !answered && onSubmit([i])}
               >
@@ -317,7 +325,10 @@ function OrderQuestion({
                 lang="ar"
                 disabled={order.includes(i)}
                 data-state={order.includes(i) ? "used" : undefined}
-                onClick={() => onPlace([...order, i])}
+                onClick={() => {
+                  feel.tap();
+                  onPlace([...order, i]);
+                }}
               >
                 {word}
               </button>

@@ -12,7 +12,7 @@ export function ProgressScreen({ state }: { state: GameState }) {
   return (
     <div className="stack gap-l">
       <h1>Progres</h1>
-      <section className="felt stitched stack" aria-label="Level" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
+      <section className="felt sun stitched stack" aria-label="Level" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
         <div className="row between">
           <h2>Level {p.level.level}</h2>
           <p className="strong">{state.points} poin</p>
@@ -20,7 +20,7 @@ export function ProgressScreen({ state }: { state: GameState }) {
         <div className="bar" aria-hidden="true">
           <span style={{ width: `${(100 * p.level.into) / p.level.size}%` }} />
         </div>
-        <p className="small muted">
+        <p className="small">
           {p.level.toNext} poin lagi buat naik ke level {p.level.level + 1}. Bulan ini kamu udah main {p.daysThisMonth} hari.
         </p>
       </section>
@@ -58,13 +58,13 @@ export function ProgressScreen({ state }: { state: GameState }) {
           {badges.map((b) => {
             const has = b.now >= b.goal;
             return (
-              <li key={b.id} className="felt row">
+              <li key={b.id} className={has ? "felt row" : "tonal row"}>
                 <span className="medal" data-on={has}>
                   {has ? <Sparkles size={22} aria-hidden="true" /> : <Lock size={20} aria-hidden="true" />}
                 </span>
                 <div>
                   <h3>{b.name}</h3>
-                  <p className="small muted">
+                  <p className={has ? "small muted" : "small soft"}>
                     {b.how}. {has ? "Udah dapat" : `${b.now} dari ${b.goal}`}
                   </p>
                 </div>

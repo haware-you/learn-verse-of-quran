@@ -2,6 +2,7 @@ import { App as Phone } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { startRound, type GameState, type Result, type Scope } from "../lib/game.ts";
+import { setHaptics } from "../lib/feel.ts";
 import { loadState, localDay, saveState } from "../lib/storage.ts";
 import { Home } from "./Home.tsx";
 import { Onboarding, type Setup } from "./Onboarding.tsx";
@@ -28,6 +29,8 @@ export default function App() {
     loadState().then(setState, () => setLoadFailed(true));
   }, []);
   useEffect(load, [load]);
+
+  useEffect(() => setHaptics(state?.haptics ?? true), [state?.haptics]);
 
   const save = useCallback((next: GameState) => {
     saveState(next).then(

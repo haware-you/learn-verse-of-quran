@@ -6,7 +6,7 @@ export function SettingsScreen({
   onChange,
 }: {
   state: GameState;
-  onChange: (patch: Partial<Pick<GameState, "known" | "goal">>) => void;
+  onChange: (patch: Partial<Pick<GameState, "known" | "goal" | "haptics">>) => void;
 }) {
   return (
     <div className="stack gap-l">
@@ -24,6 +24,23 @@ export function SettingsScreen({
           <p className="soft small">Kepakai mulai ronde berikutnya.</p>
         </div>
         <KnownPicker known={state.known} onKnown={(known) => onChange({ known })} />
+      </section>
+      <section>
+        <button
+          type="button"
+          role="switch"
+          className="tonal row between full switch"
+          aria-checked={state.haptics}
+          onClick={() => onChange({ haptics: !state.haptics })}
+        >
+          <span>
+            <span className="strong">Getar</span>
+            <span className="small soft" style={{ display: "block" }}>
+              HP bergetar dikit pas kamu jawab.
+            </span>
+          </span>
+          <span className="knob" aria-hidden="true" />
+        </button>
       </section>
       <footer className="grid two">
         <a className="quiet" href="/sumber.html">

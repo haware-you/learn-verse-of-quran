@@ -63,6 +63,8 @@ export type GameState = {
   known: number[];
   /** Rounds a day. */
   goal: number;
+  /** Small vibrations. */
+  haptics: boolean;
   points: number;
   combo: number;
   bestCombo: number;
@@ -80,6 +82,7 @@ export const emptyState = (): GameState => ({
   onboarded: false,
   known: [],
   goal: DEFAULT_GOAL,
+  haptics: true,
   points: 0,
   combo: 0,
   bestCombo: 0,

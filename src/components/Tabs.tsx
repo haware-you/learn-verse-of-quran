@@ -1,4 +1,5 @@
 import { ChartNoAxesColumn, Lamp, Route, Settings2 } from "lucide-react";
+import { feel } from "../lib/feel.ts";
 
 export type Tab = "home" | "path" | "progress" | "settings";
 
@@ -35,7 +36,10 @@ export function Tabs({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
       <ul>
         {TABS.map(({ id, label, Icon }) => (
           <li key={id}>
-            <button type="button" className="tab" aria-current={id === tab ? "page" : undefined} onClick={() => onTab(id)}>
+            <button type="button" className="tab" aria-current={id === tab ? "page" : undefined} onClick={() => {
+                if (id !== tab) feel.tap();
+                onTab(id);
+              }}>
               <Icon size={22} aria-hidden="true" />
               {label}
             </button>

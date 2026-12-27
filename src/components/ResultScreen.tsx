@@ -2,6 +2,7 @@ import { Star } from "lucide-react";
 import { nextKey, reference, surahName, verse } from "../lib/content.ts";
 import { progress, type GameState, type Result } from "../lib/game.ts";
 import { localDay } from "../lib/storage.ts";
+import { CountUp } from "./CountUp.tsx";
 import { Guide } from "./Guide.tsx";
 import { Lantern } from "./Lantern.tsx";
 
@@ -57,7 +58,7 @@ export function ResultScreen({
         </div>
         <h1>{title}</h1>
         <p className="display sunny" style={{ fontSize: "1.5rem" }}>
-          +{result.points} poin
+          +<CountUp to={result.points} delay={500} /> poin
         </p>
         <p className="soft">
           {result.correct} dari {result.total} benar, kombo {result.bestCombo}, {result.hints ? `pakai ${result.hints} petunjuk` : "tanpa petunjuk"}
@@ -72,7 +73,7 @@ export function ResultScreen({
             return (
               <li key={surah} className="small">
                 <div className="row middle" style={{ background: "var(--denim)", borderRadius: 16, padding: "0.5rem" }}>
-                  <Lantern fill={s.lit / s.total} strong={s.strong === s.total} size={44} />
+                  <Lantern from={(s.lit - gained) / s.total} fill={s.lit / s.total} strong={s.strong === s.total} size={44} />
                 </div>
                 <p className="strong">{surahName.get(surah)}</p>
                 <p className="muted">{gained > 0 ? `+${gained}, ` : ""}{s.lit}/{s.total}</p>

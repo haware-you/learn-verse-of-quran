@@ -2,6 +2,7 @@ import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { PATH, questions, surahName } from "../lib/content.ts";
 import { currentSurah, progress, type GameState, type Scope } from "../lib/game.ts";
+import { feel } from "../lib/feel.ts";
 import { localDay } from "../lib/storage.ts";
 import { Lantern } from "./Lantern.tsx";
 
@@ -89,7 +90,7 @@ function Part({
           <span className="display">
             {surahName.get(part[0])} sampai {surahName.get(part.at(-1)!)}
           </span>
-          <span className="small soft" style={{ display: "block" }}>
+          <span className="small muted" style={{ display: "block" }}>
             {full} dari {part.length} lentera udah penuh
           </span>
         </span>
@@ -118,17 +119,20 @@ function Part({
                   type="button"
                   style={{ left: `${x(i)}%` }}
                   aria-label={`${s.name}, ${s.lit} dari ${s.total} soal udah nyala${known.includes(n) ? ", udah hafal" : ""}${n === now ? ", kamu di sini" : ""}`}
-                  onClick={() => onPick(n)}
+                  onClick={() => {
+                    feel.tap();
+                    onPick(n);
+                  }}
                 >
                   <Lantern fill={s.lit / s.total} strong={s.strong === s.total} size={62} sway={n === now} />
                 </button>
                 <div
-                  className="stop-label"
+                  className="stop-label tag"
                   aria-hidden="true"
                   style={left ? { right: side, textAlign: "right" } : { left: side }}
                 >
                   <p className="display nowrap">{s.name}</p>
-                  <p className="small soft nowrap">
+                  <p className="small muted nowrap">
                     {s.lit}/{s.total}
                     {known.includes(n) ? " · hafal" : ""}
                   </p>

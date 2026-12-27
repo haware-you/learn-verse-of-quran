@@ -7,7 +7,7 @@ export type Pose = "think" | "explain" | "calm" | "surprised" | "happy" | "focus
 
 export function Guide({ pose, size = 72 }: { pose: Pose; size?: number }) {
   // Always beside text that says the same thing, so it is decoration to a screen reader.
-  return <img key={pose} className="guide pop" src={`/guide/${pose}.webp`} alt="" width={size} height={size} />;
+  return <img key={pose} className="guide" data-pose={pose} src={`/guide/${pose}.webp`} alt="" width={size} height={size} />;
 }
 
 /** The guide with something to say. */

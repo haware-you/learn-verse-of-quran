@@ -1,6 +1,7 @@
 import { Check, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { surahName, verse } from "../lib/content.ts";
+import { feel } from "../lib/feel.ts";
 import { DEFAULT_GOAL } from "../lib/rules.ts";
 import { Guide, GuideSays } from "./Guide.tsx";
 import { GoalPicker, KnownPicker } from "./Setup.tsx";
@@ -82,8 +83,14 @@ export function Onboarding({ onDone }: { onDone: (setup: Setup, play: boolean) =
                     type="button"
                     className="tile"
                     data-state={state}
+                    data-moves
                     aria-disabled={choice !== null}
-                    onClick={() => choice === null && setChoice(n)}
+                    onClick={() => {
+                      if (choice !== null) return;
+                      if (n === PRACTICE.right) feel.right();
+                      else feel.wrong();
+                      setChoice(n);
+                    }}
                   >
                     <span className="key" aria-hidden="true">
                       {state === "right" ? <Check size={16} /> : state === "wrong" ? <X size={16} /> : i + 1}

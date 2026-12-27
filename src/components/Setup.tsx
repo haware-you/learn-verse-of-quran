@@ -80,11 +80,11 @@ const GOAL_NAMES: Record<number, string> = { 1: "Santai", 3: "Rutin", 5: "Semang
 
 export function GoalPicker({ goal, onGoal }: { goal: number; onGoal: (g: number) => void }) {
   return (
-    <div className="stack" style={{ "--gap": "0.625rem" } as React.CSSProperties}>
+    <div className="grid three">
       {GOALS.map((g) => (
-        <button key={g} type="button" className="option" aria-pressed={g === goal} onClick={() => onGoal(g)}>
+        <button key={g} type="button" className="option goal" aria-pressed={g === goal} onClick={() => onGoal(g)}>
           <span className="tick">{g === goal ? <Check size={16} /> : null}</span>
-          <span className="grow">{GOAL_NAMES[g]}</span>
+          <span>{GOAL_NAMES[g]}</span>
           <span className="small muted">{g} ronde sehari</span>
         </button>
       ))}

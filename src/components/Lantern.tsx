@@ -1,24 +1,32 @@
-import { useId } from "react";
+import { useEffect, useId, useState } from "react";
 
 /** A surah's lantern. `fill` is 0 to 1; `strong` means every question held over time. */
 export function Lantern({
   fill,
+  from,
   strong = false,
   size = 64,
   sway = false,
 }: {
   fill: number;
+  /** Start here and rise to `fill`, to show light being added. */
+  from?: number;
   strong?: boolean;
   size?: number;
   sway?: boolean;
 }) {
   const id = useId();
   // The first light has to be visible, or the first correct answer looks like nothing.
-  const h = fill > 0 ? 6 + 38 * fill : 0;
+  const [shown, setShown] = useState(from ?? fill);
+  useEffect(() => {
+    const t = setTimeout(() => setShown(fill), from === undefined ? 0 : 700);
+    return () => clearTimeout(t);
+  }, [fill, from]);
+  const h = shown > 0 ? 6 + 38 * shown : 0;
   const body = "M14 24 Q8 42 18 66 H46 Q56 42 50 24 Z";
   return (
     <svg
-      className={`lantern${sway ? " sway" : ""}`}
+      className={`lantern${sway ? " sway" : ""}${from !== undefined && from < fill ? " glowing" : ""}`}
       width={size}
       height={size * 1.32}
       viewBox="0 0 64 84"

@@ -49,7 +49,7 @@ export function Onboarding({ onDone }: { onDone: (setup: Setup, play: boolean) =
           <span className="display" style={{ display: "block", fontSize: "1rem" }}>
             Halo! Ini Main Ayat.
           </span>
-          Yuk, nyalain 37 lentera Juz 30.
+          Yuk, nyalain 48 lentera Juz 29 dan 30.
         </GuideSays>
       ) : null}
       {step === 1 ? (

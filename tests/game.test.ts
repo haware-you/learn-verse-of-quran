@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nextKey, PATH, questionById, questions, verse, verses } from "../src/lib/content.ts";
+import { juzOf, lengthOf, nextKey, PATH, questionById, questions, verse, verses } from "../src/lib/content.ts";
 import {
   answer, canHint, correctOption, currentStep, dealItem, emptyState, hint, mixUps, progress, startRound,
   currentSurah, type GameState, type Scope,
@@ -34,10 +34,14 @@ function choose(state: GameState, right: boolean): number[] {
 
 describe("question pool", () => {
   const of = (t: string) => questions.filter((q) => q.type === t);
-  it("covers Juz 30 and leaves out ambiguous verses", () => {
-    expect(verses.size).toBe(564);
-    expect(of("surah").length).toBe(564 - 13); // also found in another surah
-    expect(of("next").length).toBe(527 - 21); // more than one possible next verse
+  it("covers both juz and leaves out ambiguous verses", () => {
+    const count = (juz: number, t: string) => of(t).filter((q) => juzOf(q.surah) === juz).length;
+    expect([...verses.values()].filter((v) => juzOf(v.s) === 30).length).toBe(564);
+    expect(count(30, "surah")).toBe(564 - 13); // also found in another surah
+    expect(count(30, "next")).toBe(527 - 21); // more than one possible next verse
+    expect(verses.size).toBe(564 + 431);
+    // Juz 29 also loses the verses that are too long to fit.
+    expect([count(29, "surah"), count(29, "next"), count(29, "order")]).toEqual([396, 381, 302]);
     expect(questions.some((q) => q.type !== "order" && q.key === "83:10")).toBe(false);
   });
   it("deals four different options, exactly one right", () => {
@@ -49,6 +53,19 @@ describe("question pool", () => {
       expect(options.filter((o) => o === correctOption(q)).length).toBe(1);
       if (q.type === "next") expect(correctOption(q)).toBe(nextKey(q.key));
     }
+  });
+  it("keeps options inside the juz, and short enough for a phone", () => {
+    const rand = seeded(3);
+    for (const q of questions.filter((q) => q.type !== "order")) {
+      expect(verse(q.key).words.length).toBeLessThanOrEqual(21);
+      for (const o of dealItem(q, rand).options) {
+        expect(juzOf(q.type === "surah" ? Number(o) : verse(o).s)).toBe(juzOf(q.surah));
+        if (q.type === "next") expect(verse(o).words.length).toBeLessThanOrEqual(juzOf(q.surah) === 29 ? 14 : 21);
+      }
+    }
+  });
+  it("sizes verses by the longest one shown", () => {
+    expect([lengthOf("112:1"), lengthOf("67:19"), lengthOf("112:1", "67:19")]).toEqual(["short", "longest", "longest"]);
   });
   it("never deals a puzzle that is already solved, or loses a word", () => {
     for (let seed = 0; seed < 5; seed++) {
@@ -134,7 +151,7 @@ describe("where questions come from", () => {
   const mix: Scope = { mode: "mix", surah: null };
   const surahsOf = (s: GameState) => s.open!.items.map((i) => questionById.get(i.id)!.surah);
   it("follows the path, and moves past what is memorised", () => {
-    expect(PATH.length).toBe(37);
+    expect(PATH.length).toBe(48);
     expect(currentSurah(emptyState())).toBe(114);
     expect(currentSurah({ ...emptyState(), known: [114, 113, 112] })).toBe(111);
     expect(currentSurah({ ...emptyState(), known: [...PATH] })).toBe(114);
@@ -145,6 +162,15 @@ describe("where questions come from", () => {
       const s = startRound({ ...emptyState(), known }, mix, DAY, seeded(seed));
       for (const n of surahsOf(s)) expect([...known, 114]).toContain(n);
     }
+  });
+  it("never asks a Juz 30 player about Juz 29", () => {
+    for (const known of [[], [114], [103, 108], PATH.slice(0, 20)])
+      for (const mode of ["mix", "guess", "puzzle"] as const)
+        for (let seed = 0; seed < 15; seed++) {
+          const s = startRound({ ...emptyState(), known }, { mode, surah: null }, DAY, seeded(seed));
+          expect(s.open!.items.length).toBe(5);
+          for (const n of surahsOf(s)) expect(juzOf(n)).toBe(30);
+        }
   });
   it("plays any single surah, without asking which surah it is", () => {
     for (const surah of PATH) {

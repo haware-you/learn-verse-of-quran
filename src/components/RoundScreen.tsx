@@ -1,6 +1,6 @@
 import { Check, Flame, Lightbulb, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { questionById, reference, surahName, verse, type Question } from "../lib/content.ts";
+import { lengthOf, questionById, reference, surahName, verse, type Question } from "../lib/content.ts";
 import {
   answer,
   canHint,
@@ -157,7 +157,7 @@ export function RoundScreen({
                 ) : null}
               </div>
               {!outcome.correct && question.type !== "surah" ? (
-                <p className="arabic-sm" lang="ar">
+                <p className="arabic-sm" lang="ar" data-length={lengthOf(answerKey)}>
                   {verse(answerKey).ar}
                 </p>
               ) : null}
@@ -207,10 +207,12 @@ function ChoiceQuestion({
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  const optionLength = question.type === "next" ? lengthOf(...item.options) : undefined;
+
   return (
     <>
       <div className="sheet">
-        <p className="arabic" lang="ar">
+        <p className="arabic" lang="ar" data-length={lengthOf(question.key)}>
           {verse(question.key).ar}
         </p>
       </div>
@@ -242,7 +244,7 @@ function ChoiceQuestion({
                 </span>
                 <span className="grow">
                   {question.type === "next" ? (
-                    <span className="arabic-sm" lang="ar" style={{ display: "block" }}>
+                    <span className="arabic-sm" lang="ar" data-length={optionLength} style={{ display: "block" }}>
                       {verse(o).ar}
                     </span>
                   ) : (

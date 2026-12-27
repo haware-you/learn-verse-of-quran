@@ -1,6 +1,6 @@
 # Main Ayat
 
-An offline game for practising Juz 30: guess the surah, guess the next verse, and put the
+An offline game for practising Juz 29 and 30: guess the surah, guess the next verse, and put the
 words of a verse in order. In Indonesian. No account, no ads, no server.
 
 Built with Astro and React, packaged for Android with Capacitor. iOS is planned.

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Main Ayat: an offline Juz 30 game. Astro 7 shell, one React island, Capacitor for Android.
+Main Ayat: an offline game for Juz 29 and 30. Astro 7 shell, one React island, Capacitor for Android.
 There is no server and no database.
 
 ## Commands
@@ -9,7 +9,7 @@ There is no server and no database.
 npm run dev        # http://localhost:4321
 npm test           # vitest: question pool, scoring, reviews, saved state
 npm run check      # astro check (types)
-npm run content    # rebuild src/data/juz30.json after touching scripts/build-content.ts
+npm run content    # rebuild src/data/content.json after touching scripts/build-content.ts
 npm run android    # astro build + cap sync, then build in android/ with Gradle
 ```
 
@@ -17,7 +17,7 @@ Node 24 is required (Capacitor CLI).
 
 ## Layout
 
-- `scripts/build-content.ts` decides what may be asked and writes `src/data/juz30.json`.
+- `scripts/build-content.ts` decides what may be asked and writes `src/data/content.json`.
 - `src/lib/rules.ts`: points, stars, levels, review dates, badges.
 - `src/lib/game.ts`: the engine. Pure functions from one `GameState` to the next.
 - `src/lib/storage.ts`: loads and saves that state with Capacitor Preferences.
@@ -28,9 +28,9 @@ Node 24 is required (Capacitor CLI).
 
 ## Rules that are easy to break
 
-- **Ambiguous verses are excluded by comparing against all 114 surahs**, not only Juz 30.
-  That is why `data/quran` is complete although 37 files ship. Tests pin the counts (13 and
-  21). Without this, a right answer is marked wrong.
+- **Ambiguous verses are excluded by comparing against all 114 surahs**, not only these two.
+  That is why `data/quran` is complete although 48 files ship. Tests pin the counts per juz (13 and
+  21 for Juz 30). Without this, a right answer is marked wrong.
 - **Never alter the Arabic or the translation.** QuranEnc's terms forbid it. No
   strike-through on scripture either.
 - **Puzzle answers are compared as text**, so either copy of a repeated word fits.

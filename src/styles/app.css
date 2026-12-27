@@ -82,6 +82,11 @@ h3 { font-size: 0.9375rem; }
 .arabic, .arabic-sm { font-family: "Amiri", "Traditional Arabic", serif; font-weight: 400; direction: rtl; word-spacing: 0.08em; }
 .arabic { font-size: 1.95rem; line-height: 2.15; text-align: center; }
 .arabic-sm { font-size: 1.5rem; line-height: 1.9; text-align: right; }
+/* Longer verses are set smaller. 1.2rem is the floor: below it the vowel marks blur together. */
+.arabic[data-length="long"] { font-size: 1.7rem; line-height: 2.05; }
+.arabic[data-length="longest"] { font-size: 1.5rem; line-height: 1.95; }
+.arabic-sm[data-length="long"] { font-size: 1.3rem; line-height: 1.85; }
+.arabic-sm[data-length="longest"] { font-size: 1.2rem; line-height: 1.8; }
 
 /* Layout ----------------------------------------------------------------- */
 .stack > * + * { margin-top: var(--gap, 1rem); }

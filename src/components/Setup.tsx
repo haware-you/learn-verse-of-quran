@@ -10,7 +10,8 @@ const PRESETS = [
   { label: "Belum ada", detail: "Kita mulai dari An-Nas", surahs: [] as number[] },
   { label: "An-Nas sampai Al-Fil", detail: "10 surah terakhir", surahs: upTo(105) },
   { label: "An-Nas sampai Ad-Duhaa", detail: "22 surah", surahs: upTo(93) },
-  { label: "Semua Juz 30", detail: "37 surah", surahs: PATH },
+  { label: "Semua Juz 30", detail: "37 surah", surahs: upTo(78) },
+  { label: "Juz 29 dan 30", detail: "48 surah", surahs: PATH },
 ];
 const same = (a: number[], b: number[]) => a.length === b.length && a.every((n) => b.includes(n));
 

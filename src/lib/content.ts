@@ -1,4 +1,4 @@
-import raw from "../data/juz30.json";
+import raw from "../data/content.json";
 import { plainArabic } from "./arabic.ts";
 
 export type Mode = "guess" | "puzzle";
@@ -6,8 +6,9 @@ export type QuestionType = "surah" | "next" | "order";
 export type Question = { id: string; type: QuestionType; key: string; surah: number };
 export type Verse = { key: string; s: number; a: number; ar: string; id: string; plain: string; words: string[] };
 
-/** From An-Nas backwards, the order in which Juz 30 is usually learned. */
+/** From An-Nas backwards, the order in which these surahs are usually learned. */
 export const PATH: number[] = raw.surahs.map((s) => s.n).reverse();
+export const juzOf = (surah: number): 29 | 30 => (surah >= 78 ? 30 : 29);
 export const surahName = new Map(raw.surahs.map((s) => [s.n, s.name]));
 
 export const verses = new Map<string, Verse>(
@@ -29,6 +30,12 @@ export function verse(key: string): Verse {
   const v = verses.get(key);
   if (!v) throw new Error(`No verse ${key}`);
   return v;
+}
+
+/** How long the longest of these verses is. Options share one size, so size never hints at the answer. */
+export function lengthOf(...keys: string[]): "short" | "long" | "longest" {
+  const words = Math.max(...keys.map((k) => verse(k).words.length));
+  return words > 11 ? "longest" : words > 7 ? "long" : "short";
 }
 
 export function reference(key: string): string {

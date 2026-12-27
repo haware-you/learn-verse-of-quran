@@ -6,12 +6,14 @@ import { feel } from "../lib/feel.ts";
 import { localDay } from "../lib/storage.ts";
 import { Lantern } from "./Lantern.tsx";
 
-/** Short groups, so the path never shows 37 things at once. */
+/** Short groups, so the path never shows 48 things at once. */
 const PARTS = [
   [114, 105],
   [104, 97],
   [96, 87],
   [86, 78],
+  [77, 72],
+  [71, 67],
 ].map(([from, to]) => PATH.filter((n) => n <= from && n >= to));
 
 const STEP = 116;
@@ -41,7 +43,7 @@ export function PathScreen({
   return (
     <div className="stack">
       <header>
-        <h1>Jalur Juz 30</h1>
+        <h1>Jalur Juz 29 dan 30</h1>
         <p className="soft">Ketuk lentera buat pilih surah.</p>
       </header>
       {PARTS.map((part) => (

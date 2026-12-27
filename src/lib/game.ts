@@ -3,6 +3,7 @@
  * and no React, so every rule here is covered by `npm test`.
  */
 import {
+  juzOf,
   modeOf,
   PATH,
   nextKey,
@@ -110,11 +111,14 @@ function shuffle<T>(xs: T[], rand: Rand): T[] {
 export const correctOption = (q: Question): string =>
   q.type === "surah" ? String(q.surah) : nextKey(q.key);
 
-/** Three wrong options that are plausible: near by, similar in length, same ending. */
+/**
+ * Three wrong options that are plausible: near by, similar in length, same ending. They stay
+ * in the same juz, or a player who has only learned one of them could rule them out.
+ */
 function distractors(q: Question, rand: Rand): string[] {
   if (q.type === "surah") {
     return [...surahName.keys()]
-      .filter((s) => s !== q.surah)
+      .filter((s) => s !== q.surah && juzOf(s) === juzOf(q.surah))
       .map((s) => ({ s, rank: Math.abs(s - q.surah) + rand() * 8 }))
       .sort((a, b) => a.rank - b.rank)
       .slice(0, 3)
@@ -122,7 +126,10 @@ function distractors(q: Question, rand: Rand): string[] {
   }
   const target = verse(correctOption(q));
   const used = new Set([target.plain, verse(q.key).plain]);
+  // Options stay about as long as the answer: four long verses mean endless scrolling.
+  const longest = Math.max(14, target.words.length);
   const ranked = [...verses.values()]
+    .filter((v) => juzOf(v.s) === juzOf(target.s) && v.words.length <= longest)
     .map((v) => ({
       v,
       rank:
@@ -227,7 +234,8 @@ export function pickQuestions(state: GameState, scope: Scope, today: string, ran
   take(shuffle(fresh.filter((q) => from.has(q.surah)), rand), 2);
   take(due, ROUND_SIZE);
   take(shuffle(met, rand), 2);
-  take(shuffle(pool, rand), 2);
+  const juz = juzOf(currentSurah(state));
+  take(shuffle(pool.filter((q) => juzOf(q.surah) === juz), rand), 2);
   return shuffle(chosen, rand);
 }
 

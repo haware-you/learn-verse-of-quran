@@ -1,6 +1,6 @@
 # Product
 
-**For:** someone memorising or revising Juz 30 who has a few minutes and a phone.
+**For:** someone memorising or revising Juz 29 or 30 who has a few minutes and a phone.
 
 **Job:** find the weak spots in memory (mixed-up surahs, lost sequence, lost word order) and
 bring them back until they hold.
@@ -23,7 +23,7 @@ Tebak (which surah, which verse next) and Susun (word order).
 - **First launch:** which surahs are memorised, a daily goal, one practice question that is not
   scored, then the first round.
 - **Main:** one button that continues or deals the best next round from both games.
-- **Jalur:** 37 lanterns from An-Nas backwards. Tapping one plays that surah. No surah is locked.
+- **Jalur:** 48 lanterns from An-Nas backwards. Tapping one plays that surah. No surah is locked.
 - **Progres:** level, mix-ups, badges. **Atur:** the onboarding answers, changeable.
 
 A lantern fills as its questions are answered right without help. New questions come from
@@ -50,16 +50,3 @@ and source pages stay formal.
 
 Arti: the meaning of the main words. It needs a word list that a knowledgeable person has
 checked. The word-by-word Indonesian data found so far is all rights reserved.
-
-Then try Juz 29. Measured against Juz 30, by the same rules:
-
-| | Juz 30 | Juz 29 |
-| --- | --- | --- |
-| Verses | 564 | 431 |
-| Excluded from "which surah" | 13 | 33 |
-| Excluded from "what comes next" | 21 | 28 |
-| Fit Susun (3 to 8 words) | 448 | 302 |
-| Longest verse, in words | 21 | 78 |
-
-So the filter carries over, but Tebak also needs a length limit, and the counts pinned in the
-tests must be set per juz.

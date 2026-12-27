@@ -1,2 +1,29 @@
-# learn-verse-of-quran
-generate and track progress of learning random ayah as a challenge to anyone who wants understand Quran
+# Main Ayat
+
+An offline game for practising Juz 30: guess the surah, guess the next verse, and put the
+words of a verse in order. In Indonesian. No account, no ads, no server.
+
+Built with Astro and React, packaged for Android with Capacitor. iOS is planned.
+
+```bash
+npm install
+npm run dev       # http://localhost:4321
+npm test          # the game rules
+npm run check     # types
+npm run android   # builds the site and copies it into android/
+```
+
+Needs Node 24. Building the Android app also needs Android Studio. Publishing steps are in
+[docs/PLAY-STORE.md](docs/PLAY-STORE.md).
+
+## The earlier app
+
+The Next.js study app (themes, roots, asbab, tafsir, reflections) is complete on the
+[`archive/nextjs-study-app`](https://github.com/haware-you/learn-verse-of-quran/tree/archive/nextjs-study-app)
+branch.
+
+## Sources and licences
+
+Code: MIT. Qur'an text and translation: [quran-json](https://github.com/risan/quran-json)
+3.1.2, CC BY-SA 4.0, with Arabic from The Noble Qur'an Encyclopedia and the Indonesian
+translation from Kemenag. Fonts: Amiri and Rubik, SIL OFL 1.1.

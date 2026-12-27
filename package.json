@@ -1,47 +1,45 @@
 {
-  "name": "quran-ayah-study",
+  "name": "main-ayat",
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "typecheck": "tsc --noEmit",
-    "build:data": "npm run data:quran && npm run data:morphology && npm run data:roots && npm run validate:themes && npm run data:tafsir",
-    "data:quran": "tsx scripts/build-quran.ts",
-    "data:morphology": "tsx scripts/build-morphology.ts",
-    "data:roots": "tsx scripts/build-roots.ts",
-    "data:tafsir": "tsx scripts/prefetch-tafsir.ts",
-    "validate:themes": "tsx scripts/validate-themes.ts",
-    "db:generate": "drizzle-kit generate",
-    "db:studio": "drizzle-kit studio",
-    "verify": "tsx scripts/verify.ts",
-    "db:init": "tsx scripts/db-init.ts"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "content": "node scripts/build-content.ts",
+    "android": "astro build && cap sync android"
   },
   "dependencies": {
-    "@electric-sql/pglite": "^0.5.7",
-    "ai": "^7.0.73",
-    "drizzle-orm": "^0.45.2",
-    "lucide-react": "^1.33.0",
-    "next": "^16.3.1",
-    "postgres": "^3.4.9",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "zod": "^4.4.3"
+    "@astrojs/react": "^7.1.11",
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/preferences": "^9.0.3",
+    "@fontsource-variable/rubik": "^6.0.0",
+    "@fontsource/amiri": "^6.0.0",
+    "astro": "^7.5.3",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.3",
-    "@types/node": "^26.2.0",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.4",
-    "dotenv": "^17.4.2",
-    "drizzle-kit": "^0.31.10",
-    "eslint": "^9.39.5",
-    "eslint-config-next": "^16.3.1",
-    "tailwindcss": "^4.3.3",
-    "tsx": "^4.23.12",
-    "typescript": "^5.9.3"
+    "@astrojs/check": "^0.9.12",
+    "@capacitor/cli": "^9.2.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "unstorage": {
+      "@capacitor/preferences": "$@capacitor/preferences"
+    }
   }
 }

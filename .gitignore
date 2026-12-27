@@ -1,18 +1,18 @@
 node_modules/
-.next/
-out/
-build/
-.env
-.env.local
-*.tsbuildinfo
-next-env.d.ts
+dist/
+.astro/
+.vercel
+.env*
 .DS_Store
+*.tsbuildinfo
+# Signing keys must never be committed. Losing or leaking one is hard to undo.
+*.jks
+*.keystore
+*.p12
 /data/tafsir/
 /data/.cache/
 /data/.pglite/
-# PGlite corrupts on abrupt shutdown and the datadir gets set aside as
-# .pglite.corrupt-<date>. The pattern above does NOT match those, and each one is ~39MB
-# of binary — they must never reach a commit.
 /data/.pglite.corrupt-*/
-.vercel
-.env*
+
+# Passwords for the upload key.
+keystore.properties

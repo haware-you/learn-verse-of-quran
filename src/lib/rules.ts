@@ -87,12 +87,12 @@ export type Badge = { id: string; name: string; how: string; now: number; goal: 
  */
 export function badgesFor(f: BadgeFacts): Badge[] {
   return [
-    { id: "first", name: "Langkah pertama", how: "Selesaikan 1 putaran", now: f.rounds, goal: 1 },
-    { id: "perfect", name: "Tanpa salah", how: "Raih 3 bintang", now: f.perfectRounds, goal: 1 },
-    { id: "combo", name: "Kombo 10", how: "10 jawaban benar beruntun", now: f.bestCombo, goal: 10 },
-    { id: "recover", name: "Tidak tertukar lagi", how: "Kuasai 5 soal yang pernah salah", now: f.recovered, goal: 5 },
-    { id: "hundred", name: "Seratus benar", how: "Jawab 100 soal dengan benar", now: f.correct, goal: 100 },
-    { id: "surah", name: "Lentera penuh", how: "Kuasai semua soal satu surah", now: f.strongSurahs, goal: 1 },
+    { id: "first", name: "Langkah pertama", how: "Selesaiin 1 ronde", now: f.rounds, goal: 1 },
+    { id: "perfect", name: "Mulus", how: "Dapat 3 bintang", now: f.perfectRounds, goal: 1 },
+    { id: "combo", name: "Kombo 10", how: "Benar 10 kali berturut-turut", now: f.bestCombo, goal: 10 },
+    { id: "recover", name: "Nggak ketuker lagi", how: "Kuasai 5 soal yang dulu pernah salah", now: f.recovered, goal: 5 },
+    { id: "hundred", name: "Seratus benar", how: "Jawab benar 100 kali", now: f.correct, goal: 100 },
+    { id: "surah", name: "Lentera penuh", how: "Kuasai semua soal di satu surah", now: f.strongSurahs, goal: 1 },
     { id: "days", name: "Sepuluh hari", how: "Main 10 hari dalam sebulan", now: f.daysThisMonth, goal: 10 },
   ];
 }

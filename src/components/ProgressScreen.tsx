@@ -11,7 +11,7 @@ export function ProgressScreen({ state }: { state: GameState }) {
 
   return (
     <div className="stack gap-l">
-      <h1>Kemajuan</h1>
+      <h1>Progres</h1>
       <section className="felt stitched stack" aria-label="Level" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
         <div className="row between">
           <h2>Level {p.level.level}</h2>
@@ -21,13 +21,13 @@ export function ProgressScreen({ state }: { state: GameState }) {
           <span style={{ width: `${(100 * p.level.into) / p.level.size}%` }} />
         </div>
         <p className="small muted">
-          {p.level.toNext} poin lagi ke level {p.level.level + 1}. Kamu main {p.daysThisMonth} hari bulan ini.
+          {p.level.toNext} poin lagi buat naik ke level {p.level.level + 1}. Bulan ini kamu udah main {p.daysThisMonth} hari.
         </p>
       </section>
 
       {mixed.length ? (
         <section className="stack" aria-labelledby="mixed" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
-          <h2 id="mixed">Sering tertukar</h2>
+          <h2 id="mixed">Sering ketuker</h2>
           <ul className="stack" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
             {mixed.map(({ question, given, times }) => (
               <li key={question.id + given} className="sheet">
@@ -37,8 +37,8 @@ export function ProgressScreen({ state }: { state: GameState }) {
                 <p className="small">
                   <strong>{reference(question.key)}</strong>
                   {question.type === "surah"
-                    ? `, tapi kamu jawab ${surahName.get(Number(given))}`
-                    : `, lanjutannya tertukar dengan ${reference(given)}`}
+                    ? `, tapi kamu jawabnya ${surahName.get(Number(given))}`
+                    : `, lanjutannya ketuker sama ${reference(given)}`}
                   {times > 1 ? ` (${times} kali)` : ""}
                 </p>
               </li>
@@ -65,7 +65,7 @@ export function ProgressScreen({ state }: { state: GameState }) {
                 <div>
                   <h3>{b.name}</h3>
                   <p className="small muted">
-                    {b.how}. {has ? "Sudah didapat" : `${b.now} dari ${b.goal}`}
+                    {b.how}. {has ? "Udah dapat" : `${b.now} dari ${b.goal}`}
                   </p>
                 </div>
               </li>

@@ -20,7 +20,7 @@ import { Guide, GuideSays } from "./Guide.tsx";
 
 type Shown = { round: Round; item: Item; question: Question; step: Step };
 
-const TITLES = { surah: "Surah apa ini?", next: "Apa ayat berikutnya?", order: "Susun ayat ini" };
+const TITLES = { surah: "Ini surah apa?", next: "Ayat berikutnya yang mana?", order: "Susun ayatnya" };
 
 function shownFrom(round: Round | null): Shown | null {
   const step = round && currentStep(round);
@@ -88,7 +88,7 @@ export function RoundScreen({
   return (
     <div className="screen with-bar stack">
       <div className="row">
-        <button type="button" className="quiet" style={{ padding: "0 0.75rem" }} aria-label="Keluar. Putaran ini tersimpan." onClick={onExit}>
+        <button type="button" className="quiet" style={{ padding: "0 0.75rem" }} aria-label="Keluar. Ronde ini tersimpan." onClick={onExit}>
           <X size={22} aria-hidden="true" />
         </button>
         <div className="grow">
@@ -120,7 +120,7 @@ export function RoundScreen({
         {step.attempt === 2 ? (
           <div style={{ marginBottom: "0.75rem" }}>
             <GuideSays pose="think" size={64}>
-              Soal ini tadi terlewat. Coba sekali lagi.
+              Yang ini tadi belum pas. Coba lagi, yuk.
             </GuideSays>
           </div>
         ) : null}
@@ -141,7 +141,7 @@ export function RoundScreen({
             <div role="status">
               <div className="row wrap" style={{ gap: "0.5rem" }}>
                 <Guide pose={outcome.correct ? "happy" : "surprised"} size={60} />
-                <h2>{outcome.correct ? "Benar" : "Belum tepat"}</h2>
+                <h2>{outcome.correct ? "Betul!" : "Belum pas"}</h2>
                 {outcome.points > 0 ? <span className="chip pop">+{outcome.points} poin</span> : null}
                 {outcome.combo >= 2 ? (
                   <span className="chip pop" style={{ animationDelay: "120ms" }}>
@@ -159,7 +159,7 @@ export function RoundScreen({
               {question.type === "order" ? null : <p className="small">{verse(answerKey).id}</p>}
             </div>
             <button ref={nextButton} type="button" className="btn" onClick={next}>
-              {outcome.result ? "Lihat hasil" : "Lanjut"}
+              {outcome.result ? "Lihat hasilnya" : "Lanjut"}
             </button>
           </div>
         </div>
@@ -167,7 +167,7 @@ export function RoundScreen({
         <div className="actions" data-tone="plain">
           <div>
             <button type="button" className="btn" disabled={order.length < item.options.length} onClick={() => submit(order)}>
-              Periksa
+              Cek
             </button>
           </div>
         </div>
@@ -248,7 +248,7 @@ function ChoiceQuestion({
                 </span>
                 {state === "right" ? <span className="small strong">Benar</span> : null}
                 {state === "wrong" ? <span className="small strong">Pilihanmu</span> : null}
-                {state === "removed" ? <span className="small">Bukan ini</span> : null}
+                {state === "removed" ? <span className="small">Bukan yang ini</span> : null}
               </button>
             </li>
           );
@@ -282,7 +282,7 @@ function OrderQuestion({
       <ol className="words line sheet" aria-label="Susunanmu, dari kanan ke kiri">
         {order.length === 0 ? (
           <li className="muted" style={{ direction: "ltr", margin: "auto" }}>
-            Ketuk kata pertama
+            Ketuk kata pertamanya
           </li>
         ) : null}
         {order.map((i, at) => {

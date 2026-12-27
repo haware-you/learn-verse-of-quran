@@ -7,7 +7,7 @@ import { GOALS } from "../lib/rules.ts";
 
 const upTo = (n: number) => PATH.slice(0, PATH.indexOf(n) + 1);
 const PRESETS = [
-  { label: "Belum ada", detail: "Mulai dari An-Nas", surahs: [] as number[] },
+  { label: "Belum ada", detail: "Kita mulai dari An-Nas", surahs: [] as number[] },
   { label: "An-Nas sampai Al-Fil", detail: "10 surah terakhir", surahs: upTo(105) },
   { label: "An-Nas sampai Ad-Duhaa", detail: "22 surah", surahs: upTo(93) },
   { label: "Semua Juz 30", detail: "37 surah", surahs: PATH },
@@ -52,7 +52,7 @@ export function KnownPicker({ known, onKnown }: { known: number[] | null; onKnow
         <span className="grow">Pilih sendiri</span>
       </button>
       {custom ? (
-        <ul className="grid two" aria-label="Surah yang sudah hafal">
+        <ul className="grid two" aria-label="Surah yang udah hafal">
           {PATH.map((n) => {
             const on = known?.includes(n) ?? false;
             return (
@@ -85,7 +85,7 @@ export function GoalPicker({ goal, onGoal }: { goal: number; onGoal: (g: number)
         <button key={g} type="button" className="option" aria-pressed={g === goal} onClick={() => onGoal(g)}>
           <span className="tick">{g === goal ? <Check size={16} /> : null}</span>
           <span className="grow">{GOAL_NAMES[g]}</span>
-          <span className="small muted">{g} putaran sehari</span>
+          <span className="small muted">{g} ronde sehari</span>
         </button>
       ))}
     </div>

@@ -12,7 +12,7 @@ export function SettingsScreen({
     <div className="stack gap-l">
       <div>
         <h1>Atur</h1>
-        <p className="soft">Perubahan langsung tersimpan.</p>
+        <p className="soft">Begitu diganti, langsung kesimpan.</p>
       </div>
       <section className="stack" aria-labelledby="goal-title">
         <h2 id="goal-title">Target harian</h2>
@@ -20,8 +20,8 @@ export function SettingsScreen({
       </section>
       <section className="stack" aria-labelledby="known-title">
         <div>
-          <h2 id="known-title">Surah yang sudah hafal</h2>
-          <p className="soft small">Berlaku mulai putaran berikutnya.</p>
+          <h2 id="known-title">Surah yang udah hafal</h2>
+          <p className="soft small">Kepakai mulai ronde berikutnya.</p>
         </div>
         <KnownPicker known={state.known} onKnown={(known) => onChange({ known })} />
       </section>

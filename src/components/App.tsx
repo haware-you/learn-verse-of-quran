@@ -66,8 +66,8 @@ export default function App() {
     return (
       <div className="screen">
         <div className="felt stack" role="alert">
-          <h2>Kemajuanmu tidak bisa dibaca</h2>
-          <p>Data belum diubah. Coba buka lagi.</p>
+          <h2>Progresmu nggak bisa dibuka</h2>
+          <p>Datanya nggak diubah sama sekali. Coba buka lagi.</p>
           <button
             type="button"
             className="btn"
@@ -82,7 +82,7 @@ export default function App() {
       </div>
     );
   }
-  if (!state) return <p className="screen soft">Memuat…</p>;
+  if (!state) return <p className="screen soft">Bentar…</p>;
 
   const start = (next: Scope, from: GameState = state) => {
     const started = startRound(from, next, localDay(), Math.random);
@@ -110,7 +110,7 @@ export default function App() {
   const alert = unsaved ? (
     <div className="alert row between wrap" role="alert">
       <p>
-        <strong>Belum tersimpan.</strong> Ruang ponsel mungkin penuh.
+        <strong>Belum kesimpan.</strong> Mungkin memori HP kamu penuh.
       </p>
       <button type="button" className="quiet" onClick={() => save(state)}>
         Coba lagi

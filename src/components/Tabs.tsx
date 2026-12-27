@@ -5,7 +5,7 @@ export type Tab = "home" | "path" | "progress" | "settings";
 const TABS = [
   { id: "home", label: "Main", Icon: Lamp },
   { id: "path", label: "Jalur", Icon: Route },
-  { id: "progress", label: "Kemajuan", Icon: ChartNoAxesColumn },
+  { id: "progress", label: "Progres", Icon: ChartNoAxesColumn },
   { id: "settings", label: "Atur", Icon: Settings2 },
 ] as const;
 

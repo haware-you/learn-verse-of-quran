@@ -24,7 +24,7 @@ Tebak (which surah, which verse next) and Susun (word order).
   scored, then the first round.
 - **Main:** one button that continues or deals the best next round from both games.
 - **Jalur:** 37 lanterns from An-Nas backwards. Tapping one plays that surah. No surah is locked.
-- **Kemajuan:** level, mix-ups, badges. **Atur:** the onboarding answers, changeable.
+- **Progres:** level, mix-ups, badges. **Atur:** the onboarding answers, changeable.
 
 A lantern fills as its questions are answered right without help. New questions come from
 memorised surahs plus the next one on the path. The Qur'an card has no seam, texture or
@@ -33,6 +33,12 @@ movement: play happens around the text.
 A character guides the player with six expressions. It speaks about the game, never about a
 verse, and a miss makes it surprised, never angry. Changing it means replacing the six
 pictures in `public/guide/`.
+
+## Voice
+
+Casual spoken Indonesian: kamu, udah, nggak, aja. A set of questions is a "ronde". Short, plain
+sentences, no slogans. The Qur'an text and its translation are never reworded, and the privacy
+and source pages stay formal.
 
 ## Next
 

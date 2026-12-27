@@ -21,10 +21,10 @@ export function ResultScreen({
   const p = progress(state, localDay());
   const party = result.stars === 3 || result.leveledUp || result.goalReached;
   const title = result.leveledUp
-    ? `Naik ke level ${p.level.level}`
+    ? `Naik ke level ${p.level.level}!`
     : result.goalReached
-      ? "Target hari ini tercapai"
-      : "Putaran selesai";
+      ? "Target hari ini beres!"
+      : "Ronde selesai";
 
   return (
     <div className="screen with-bar stack gap-l">
@@ -60,12 +60,12 @@ export function ResultScreen({
           +{result.points} poin
         </p>
         <p className="soft">
-          {result.correct} dari {result.total} benar, kombo {result.bestCombo}, {result.hints} petunjuk
+          {result.correct} dari {result.total} benar, kombo {result.bestCombo}, {result.hints ? `pakai ${result.hints} petunjuk` : "tanpa petunjuk"}
         </p>
       </section>
 
       <section className="felt stitched stack" aria-labelledby="light">
-        <h2 id="light">Cahaya bertambah</h2>
+        <h2 id="light">Lentera di ronde ini</h2>
         <ul className="grid three center">
           {result.lanterns.map(({ surah, gained }) => {
             const s = p.surahs.find((x) => x.n === surah)!;
@@ -85,8 +85,8 @@ export function ResultScreen({
       {result.missed.length ? (
         <section className="stack" aria-labelledby="missed" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
           <div>
-            <h2 id="missed">Baca sekali lagi</h2>
-            <p className="soft small">Soal ini kembali besok.</p>
+            <h2 id="missed">Baca lagi, yuk</h2>
+            <p className="soft small">Besok soal ini muncul lagi.</p>
           </div>
           <ul className="stack" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
             {result.missed.map(({ type, key }) => (
@@ -118,7 +118,7 @@ export function ResultScreen({
             Main lagi
           </button>
           <button type="button" className="quiet full" onClick={onHome}>
-            Selesai
+            Udahan dulu
           </button>
         </div>
       </div>

@@ -28,11 +28,11 @@ export function Onboarding({ onDone }: { onDone: (setup: Setup, play: boolean) =
 
   const setup = { known: known ?? [], goal };
   const correct = choice === PRACTICE.right;
-  const title = ["Surah mana yang sudah kamu hafal?", "Berapa putaran sehari?", "Coba satu soal"][step];
+  const title = ["Udah hafal surah apa aja?", "Mau main berapa ronde sehari?", "Coba satu soal dulu"][step];
   const about = [
-    "Soal diambil dari surah ini, ditambah satu surah berikutnya. Bisa diubah kapan saja.",
-    "Satu putaran berisi 5 soal, tanpa batas waktu.",
-    "Ini latihan, jadi belum dihitung.",
+    "Nanti soalnya dari sini, plus satu surah berikutnya. Bisa diganti kapan aja.",
+    "Satu ronde isinya 5 soal, nggak pakai timer.",
+    "Cuma pemanasan, belum dihitung.",
   ][step];
 
   return (
@@ -46,13 +46,13 @@ export function Onboarding({ onDone }: { onDone: (setup: Setup, play: boolean) =
       {step === 0 ? (
         <GuideSays pose="explain" size={104}>
           <span className="display" style={{ display: "block", fontSize: "1.25rem" }}>
-            Selamat datang di Main Ayat
+            Halo! Ini Main Ayat.
           </span>
-          Ayo nyalakan 37 lentera Juz 30.
+          Yuk, nyalain 37 lentera Juz 30.
         </GuideSays>
       ) : null}
       {step === 1 ? (
-        <GuideSays pose={goal === 1 ? "calm" : goal === 5 ? "focus" : "think"}>Pilih yang sanggup kamu jalani setiap hari.</GuideSays>
+        <GuideSays pose={goal === 1 ? "calm" : goal === 5 ? "focus" : "think"}>Pilih yang kira-kira kuat kamu jalanin tiap hari.</GuideSays>
       ) : null}
       <div>
         <h1 ref={heading} tabIndex={-1}>
@@ -67,7 +67,7 @@ export function Onboarding({ onDone }: { onDone: (setup: Setup, play: boolean) =
       {step === 1 ? <GoalPicker goal={goal} onGoal={setGoal} /> : null}
       {step === 2 ? (
         <>
-          <h2>Surah apa ini?</h2>
+          <h2>Ini surah apa?</h2>
           <div className="sheet">
             <p className="arabic" lang="ar">
               {verse(PRACTICE.key).ar}
@@ -111,16 +111,16 @@ export function Onboarding({ onDone }: { onDone: (setup: Setup, play: boolean) =
             <div role="status" className="row">
               <Guide pose={correct ? "happy" : "surprised"} />
               <div>
-              <h2>{correct ? "Benar" : "Belum tepat"}</h2>
+              <h2>{correct ? "Betul!" : "Belum pas"}</h2>
               <p>
                 {correct
-                  ? "Setiap jawaban benar menambah cahaya di lentera surahnya."
-                  : "Ini An-Nas 114:1. Soal yang salah akan muncul lagi, dan poinmu tidak berkurang."}
+                  ? "Tiap jawaban benar bikin lentera surahnya makin terang."
+                  : "Ini An-Nas ayat 1. Santai, poinmu nggak berkurang. Soal yang salah nanti muncul lagi."}
               </p>
               </div>
             </div>
             <button type="button" className="btn" autoFocus onClick={() => onDone(setup, true)}>
-              Mulai putaran pertama
+              Mulai ronde pertama
             </button>
           </div>
         </div>

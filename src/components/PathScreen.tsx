@@ -41,7 +41,7 @@ export function PathScreen({
     <div className="stack">
       <header>
         <h1>Jalur Juz 30</h1>
-        <p className="soft">Ketuk lentera untuk memilih surah.</p>
+        <p className="soft">Ketuk lentera buat pilih surah.</p>
       </header>
       {PARTS.map((part) => (
         <Part key={part[0]} part={part} rows={rows} now={now} known={state.known} onPick={onSheet} />
@@ -90,7 +90,7 @@ function Part({
             {surahName.get(part[0])} sampai {surahName.get(part.at(-1)!)}
           </span>
           <span className="small soft" style={{ display: "block" }}>
-            {full} dari {part.length} lentera penuh
+            {full} dari {part.length} lentera udah penuh
           </span>
         </span>
         <ChevronDown size={22} aria-hidden="true" />
@@ -117,7 +117,7 @@ function Part({
                 <button
                   type="button"
                   style={{ left: `${x(i)}%` }}
-                  aria-label={`${s.name}, ${s.lit} dari ${s.total} soal menyala${known.includes(n) ? ", sudah hafal" : ""}${n === now ? ", kamu di sini" : ""}`}
+                  aria-label={`${s.name}, ${s.lit} dari ${s.total} soal udah nyala${known.includes(n) ? ", udah hafal" : ""}${n === now ? ", kamu di sini" : ""}`}
                   onClick={() => onPick(n)}
                 >
                   <Lantern fill={s.lit / s.total} strong={s.strong === s.total} size={62} sway={n === now} />
@@ -132,7 +132,7 @@ function Part({
                     {s.lit}/{s.total}
                     {known.includes(n) ? " · hafal" : ""}
                   </p>
-                  {n === now ? <span className="here">Di sini</span> : null}
+                  {n === now ? <span className="here">Kamu di sini</span> : null}
                 </div>
               </li>
             );
@@ -179,16 +179,16 @@ function SurahSheet({
           <div>
             <h2 id="surah-title">{row.name}</h2>
             <p className="muted">
-              {row.lit} dari {row.total} soal menyala
+              {row.lit} dari {row.total} soal udah nyala
             </p>
           </div>
         </div>
         <button type="button" className="btn" onClick={onPlay}>
           Main {size} soal
         </button>
-        {replaces ? <p className="small muted">Putaran yang belum selesai akan ditutup. Poinnya tetap ada.</p> : null}
+        {replaces ? <p className="small muted">Ronde yang belum kelar bakal ditutup. Poinnya tetap ada.</p> : null}
         <button type="button" className="quiet full" aria-pressed={known} onClick={() => onKnown(!known)}>
-          {known ? "Hapus tanda hafal" : "Tandai sudah hafal"}
+          {known ? "Batal, belum hafal" : "Tandai udah hafal"}
         </button>
         <button type="button" className="quiet full" onClick={() => ref.current?.close()}>
           Tutup

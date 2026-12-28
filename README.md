@@ -1,7 +1,7 @@
 # MurajaahKu
 
-An offline game for practising Juz 29 and 30: guess the surah, guess the next verse, and put the
-words of a verse in order. In Indonesian. No ads, and no account needed: Google sign-in is only for an optional backup.
+A game for practising Juz 29 and 30: guess the surah, guess the next verse, put the words of a
+verse in order, and learn key words of Juz 30. Play it at [murajaahku.vercel.app](https://murajaahku.vercel.app). In Indonesian. No ads, and no account needed: Google sign-in is only for an optional backup.
 
 Built with Astro and React, packaged for Android with Capacitor. iOS is planned.
 
@@ -15,6 +15,9 @@ npm run android   # builds the site and copies it into android/
 
 Needs Node 24. Building the Android app also needs Android Studio. Publishing steps are in
 [docs/PLAY-STORE.md](docs/PLAY-STORE.md).
+
+How it works: [requirements](docs/PRD.md), [UX flow](docs/UX-FLOW.md), [data](docs/DATA.md),
+[design system](docs/DESIGN-SYSTEM.md).
 
 ## The earlier app
 

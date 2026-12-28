@@ -11,20 +11,20 @@ bring them back until they hold.
   not asked. This matters more than having more questions.
 - **Gamified, without punishment.** Points, combos, stars, levels and badges. Nothing earned
   is taken away. No lives, no timers, no streak to lose.
-- **Offline and private.** Everything is on the device.
+- **Private.** Everything is on the device, unless an adult turns on the backup. The Android app works offline.
 - **The text is not decoration.** Never struck through, truncated, altered, or used in an
   icon. Rewards describe practice and never comment on faith.
 - **A practice tool, not a teacher.** No rulings, no tafsir, no judgement of recitation.
 
 ## Built
 
-Tebak (which surah, which verse next) and Susun (word order).
+Tebak (which surah, which verse next), Susun (word order) and Arti (meaning of key words).
 
 - **First launch:** which surahs are memorised, a daily goal, one practice question that is not
   scored, then the first round.
 - **Main:** one button that continues or deals the best next round from both games.
 - **Jalur:** 48 lanterns from An-Nas backwards. Tapping one plays that surah. No surah is locked.
-- **Arti:** all surahs of Juz 30, or one chosen surah. A surah with fewer than five words gets a shorter round.
+- **Arti:** all surahs of Juz 30, or one chosen surah. A surah with fewer than five words gets a shorter session.
 - **Main web address:** opens the parents' page. Anyone who already plays on that device goes straight to the game at `/index.html`. The Android app always opens the game.
 - **Backup:** optional Google sign-in for adults (18+), behind a neutral age question, on Android and the web, in Atur and on the first onboarding step.
 - **Onboarding:** nickname (optional), known surahs, daily goal, one practice question. The guide uses the name on Home only.
@@ -52,5 +52,9 @@ and source pages stay formal.
 
 ## Next
 
-Arti: the meaning of the main words. It needs a word list that a knowledgeable person has
-checked. The word-by-word Indonesian data found so far is all rights reserved.
+A teacher's check of the 553 Arti words, then the first families' answers. See [docs/PRD.md](docs/PRD.md).
+
+## More detail
+
+[Requirements](docs/PRD.md), [UX flow](docs/UX-FLOW.md), [data](docs/DATA.md),
+[design system](docs/DESIGN-SYSTEM.md), [Play Store](docs/PLAY-STORE.md). Update them with the change that makes them untrue.

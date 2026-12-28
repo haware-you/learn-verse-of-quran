@@ -15,7 +15,7 @@ MurajaahKu bantu kamu mengulang hafalan Juz 29 dan 30 lewat ronde pendek. Satu r
 CARA MAINNYA
 • Tebak: baca ayatnya, lalu pilih nama surahnya atau ayat berikutnya.
 • Susun: urutkan kata-kata sampai jadi ayat yang utuh.
-• Arti: pilih arti kata yang disorot. Ada 175 kata, dari Ad-Duhaa sampai An-Nas.
+• Arti: pilih arti kata yang disorot. Ada 553 kata dari semua surah di Juz 30.
 
 YANG BIKIN BEDA
 • 48 surah jadi 48 lentera. Makin banyak jawaban benar, makin terang.

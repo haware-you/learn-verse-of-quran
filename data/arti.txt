@@ -1,13 +1,13 @@
 # Key words for the Arti game: surah:ayah:word (from 0) | kind | meaning | group
 # The meaning is copied from the Kemenag translation of the same verse; the build refuses anything else.
 # Kinds: n noun, v verb, a description, p people, s attribute of Allah. Wrong options share the kind.
-# Words in one group are too close in meaning to be offered against each other.
+# Words that share a group are too close in meaning to be offered against each other. Commas separate groups.
 114:1:1|v|aku berlindung|lindung
 114:1:3|n|manusia|makhluk
 114:2:0|n|raja|tuhan
 114:3:0|n|sembahan|tuhan
-114:4:1|n|kejahatan
-114:4:3|a|yang bersembunyi
+114:4:1|n|kejahatan|dosa
+114:4:3|a|yang bersembunyi|sembunyi
 114:5:1|v|membisikkan
 114:5:3|n|dada|dada
 114:6:1|n|jin|makhluk
@@ -19,12 +19,12 @@
 112:2:1|s|tempat meminta segala sesuatu
 112:3:1|v|beranak|anak
 112:3:3|v|diperanakkan|anak
-112:4:3|a|setara
-111:1:0|v|binasalah
-111:1:1|n|kedua tangan
+112:4:3|a|setara|setara
+111:1:0|v|binasalah|binasa
+111:1:1|n|kedua tangan|tangan
 111:2:5|v|dia usahakan|usaha
-111:3:1|n|api
-111:4:0|n|istrinya
+111:3:1|n|api|azab
+111:4:0|n|istrinya|makhluk
 111:4:2|n|kayu bakar
 111:5:1|n|lehernya
 111:5:2|n|tali|tali
@@ -34,11 +34,11 @@
 110:2:0|v|engkau melihat|lihat
 110:2:2|v|masuk|datang
 110:2:4|n|agama
-110:2:6|a|berbondong-bondong
+110:2:6|a|berbondong-bondong|baris
 110:3:0|v|bertasbihlah|ibadah
 110:3:3|v|mohonlah ampunan|ibadah
-110:3:6|s|Maha Penerima tobat
-109:1:2|p|orang-orang kafir
+110:3:6|s|Maha Penerima tobat|ampun
+109:1:2|p|orang-orang kafir|dosa
 109:3:4|v|aku sembah|ibadah
 108:1:1|v|Kami telah memberimu|beri
 108:1:2|n|nikmat yang banyak|nikmat
@@ -46,11 +46,11 @@
 108:2:2|v|berkurbanlah|ibadah
 108:3:1|p|orang-orang yang membencimu|benci
 108:3:3|a|yang terputus
-107:1:2|v|mendustakan
+107:1:2|v|mendustakan|dusta
 107:2:2|v|menghardik
 107:2:3|p|anak yatim|lemah
 107:3:4|p|orang miskin|lemah
-107:4:1|p|orang yang salat
+107:4:1|p|orang yang salat|bakti
 107:5:4|a|yang lalai
 107:6:2|v|berbuat riya
 107:7:0|v|enggan|larang
@@ -58,8 +58,8 @@
 106:2:2|n|musim dingin
 106:2:3|n|musim panas
 106:3:1|n|Tuhan|tuhan
-106:3:3|n|rumah
-106:4:3|n|lapar
+106:3:3|n|rumah|rumah
+106:4:3|n|lapar|lapar
 106:4:6|n|rasa ketakutan
 105:2:2|n|tipu daya
 105:2:4|a|sia-sia
@@ -70,7 +70,7 @@
 105:5:2|a|yang dimakan
 104:1:2|p|pengumpat|cela
 104:1:3|p|pencela|cela
-104:2:1|v|mengumpulkan
+104:2:1|v|mengumpulkan|kumpul
 104:2:2|n|harta
 104:2:3|v|menghitung-hitungnya
 104:3:0|v|mengira|tahu
@@ -78,70 +78,70 @@
 104:6:2|a|yang dinyalakan|panas
 104:7:3|n|hati|dada
 104:8:2|a|ditutup rapat
-104:9:1|n|tiang-tiang
+104:9:1|n|tiang-tiang|pasak
 104:9:2|a|yang panjang
 103:1:0|n|masa|waktu
 103:2:1|n|manusia|makhluk
-103:2:3|n|kerugian
-103:3:2|v|beriman
+103:2:3|n|kerugian|rugi
+103:3:2|v|beriman|ibadah
 103:3:4|n|kebajikan|baik
 103:3:5|v|saling menasihati
 103:3:6|n|kebenaran|baik
 103:3:8|n|kesabaran|baik
-102:1:0|v|telah melalaikan kamu
+102:1:0|v|telah melalaikan kamu|lupa
 102:1:1|n|bermegah-megahan
-102:2:2|n|kubur
+102:2:2|n|kubur|kubur
 102:3:2|v|kamu akan mengetahui|tahu
-102:8:1|v|kamu benar-benar akan ditanya
+102:8:1|v|kamu benar-benar akan ditanya|tanya
 102:8:4|n|kenikmatan|nikmat
-101:1:0|n|hari Kiamat
+101:1:0|n|hari Kiamat|kiamat
 101:4:3|n|laron
-101:4:4|a|yang beterbangan
+101:4:4|a|yang beterbangan|hampar
 101:5:1|n|gunung-gunung|gunung
 101:5:2|n|bulu
 101:6:2|a|berat
 101:6:3|n|timbangan
-101:7:2|n|kehidupan
-101:7:3|a|yang memuaskan
+101:7:2|n|kehidupan|hidup
+101:7:3|a|yang memuaskan|senang
 101:8:2|a|ringan
 101:11:1|a|sangat panas|panas
 100:3:1|n|waktu pagi|waktu
-100:4:2|n|debu
-100:6:3|a|sangat ingkar
+100:4:2|n|debu|debu
+100:6:3|a|sangat ingkar|durhaka
 100:8:1|n|cintanya
 100:11:4|s|Mahateliti
 99:1:2|n|bumi|bumi
-99:1:3|n|guncangan
-99:2:0|v|telah mengeluarkan
-99:4:2|n|beritanya
+99:1:3|n|guncangan|azab
+99:2:0|v|telah mengeluarkan|keluar
+99:4:2|n|beritanya|berita
 99:6:5|n|amal perbuatannya|baik
 99:7:4|n|kebaikan|baik
 98:1:11|n|bukti yang nyata
-98:2:0|p|seorang Rasul
+98:2:0|p|seorang Rasul|rasul
 98:2:4|n|lembaran-lembaran|kitab
-98:2:5|a|yang suci
+98:2:5|a|yang suci|suci
 98:3:1|n|kitab-kitab|kitab
 98:6:15|n|makhluk|makhluk
 98:8:0|n|balasan|pahala
-98:8:3|n|surga
-98:8:8|n|sungai-sungai
+98:8:3|n|surga|kebun
+98:8:8|n|sungai-sungai|air
 97:1:1|v|Kami telah menurunkannya|turun
 97:1:3|n|malam|waktu
 97:3:2|a|lebih baik
 97:3:5|n|bulan|waktu
 97:4:0|v|turun|turun
-97:4:1|p|para malaikat
+97:4:1|p|para malaikat|makhluk
 97:4:4|n|izin
 97:4:8|n|urusan
 97:5:4|n|fajar|waktu
-96:1:0|v|bacalah
+96:1:0|v|bacalah|baca
 96:1:1|n|nama
-96:1:4|v|menciptakan
+96:1:4|v|menciptakan|buat
 96:2:3|n|segumpal darah
 96:3:2|s|Yang Mahamulia
 96:4:1|v|mengajar
 96:4:2|n|pena
-96:6:3|v|benar-benar melampaui batas
+96:6:3|v|benar-benar melampaui batas|zalim
 96:9:2|v|melarang|larang
 96:10:0|p|seorang hamba
 96:12:1|v|menyuruh
@@ -149,27 +149,27 @@
 96:14:4|v|melihat|lihat
 96:15:5|n|ubun-ubunnya
 96:19:3|v|sujudlah|ibadah
-96:19:4|v|dekatkanlah
+96:19:4|v|dekatkanlah|dekat
 95:2:0|n|gunung|gunung
 95:3:1|n|negeri|bumi
-95:3:2|a|yang aman
+95:3:2|a|yang aman|aman
 95:6:6|n|pahala|pahala
 94:1:1|v|kami telah melapangkan
 94:2:2|n|beban
-94:3:2|n|punggungmu
-94:4:0|v|kami tinggikan
-94:5:2|n|kesulitan
+94:3:2|n|punggungmu|tulang
+94:4:0|v|kami tinggikan|mulia
+94:5:2|n|kesulitan|sulit
 94:5:3|n|kemudahan
 94:7:1|v|engkau telah selesai
 94:7:2|v|bekerja keras|usaha
-94:8:2|v|engkau berharap
+94:8:2|v|engkau berharap|mau
 93:1:0|n|waktu duha|waktu
 93:2:2|v|telah sunyi|malam
 93:3:1|v|meninggalkan engkau|tinggal
 93:3:4|v|membencimu
 93:4:0|a|yang kemudian
-93:4:4|a|yang permulaan
-93:5:3|v|engkau menjadi puas
+93:4:4|a|yang permulaan|dulu
+93:5:3|v|engkau menjadi puas|puas
 93:6:3|v|Dia melindungi|lindung
 93:7:1|a|bingung
 93:8:1|a|kekurangan
@@ -177,3 +177,381 @@
 93:10:1|p|orang yang meminta-minta|lemah
 93:11:1|n|nikmat|nikmat
 93:11:3|v|nyatakan
+92:1:2|v|menutupi|tutup
+92:2:0|n|siang|waktu
+92:2:2|a|terang benderang|terang
+92:3:2|n|laki-laki|makhluk
+92:3:3|n|perempuan|makhluk
+92:4:1|n|usahamu|baik
+92:4:2|a|beraneka macam
+92:5:2|v|memberikan|beri
+92:5:3|v|bertakwa|ibadah
+92:6:0|v|membenarkan
+92:8:2|a|kikir
+92:11:5|v|telah binasa|binasa
+92:12:2|n|petunjuk|baik
+92:13:2|n|akhirat|kiamat
+92:15:3|p|orang yang paling celaka|celaka,dosa
+92:18:3|v|membersihkan|suci
+92:20:4|s|Yang Mahatinggi
+92:21:1|v|mendapat kesenangan|puas
+91:1:0|n|matahari|langit
+91:2:0|n|bulan|langit
+91:2:2|v|mengiringinya|iring
+91:3:2|v|menampakkannya|tampak
+91:5:0|n|langit|langit
+91:7:0|n|jiwa|dada
+91:8:0|v|Dia mengilhamkan|beri
+91:9:1|v|beruntung
+91:9:3|v|menyucikannya|suci
+91:10:1|v|rugi
+91:10:3|v|mengotorinya
+91:12:1|v|bangkit|bangkit
+91:13:4|n|unta betina|hewan
+91:14:1|v|menyembelihnya|ibadah,binasa
+91:14:5|n|dosanya|dosa
+91:15:1|v|takut
+91:15:2|n|akibatnya|pahala
+90:1:1|v|aku bersumpah
+90:3:0|n|bapak|makhluk
+90:4:4|n|susah payah|sulit
+90:6:1|v|telah menghabiskan|binasa
+90:6:3|a|banyak
+90:8:3|n|sepasang mata
+90:9:0|n|lidah
+90:9:1|n|sepasang bibir
+90:10:1|n|dua jalan|jalan
+90:13:0|v|membebaskan
+90:13:1|n|budak|makhluk
+90:14:1|v|memberi makan|beri
+90:14:5|n|kelaparan|lapar
+90:17:8|v|berkasih sayang|suka
+90:18:1|n|golongan|makhluk
+90:18:2|n|kanan
+90:19:2|n|ayat-ayat Kami|kitab
+90:19:5|n|kiri
+89:2:1|a|sepuluh|angka
+89:3:0|a|yang genap|angka
+89:3:1|a|yang ganjil|angka
+89:4:2|v|berlalu|tinggal,pergi
+89:5:3|n|sumpah
+89:9:3|n|batu-batu besar|batu
+89:9:4|n|lembah|bumi
+89:10:2|n|pasak-pasak|pasak
+89:11:1|v|berbuat sewenang-wenang|zalim
+89:12:2|n|kerusakan|rugi
+89:13:3|n|cemeti
+89:13:4|n|azab|azab
+89:15:4|v|mengujinya
+89:15:6|v|memuliakannya|mulia
+89:16:4|v|membatasi
+89:16:6|n|rezekinya|nikmat,hidup
+89:16:9|v|telah menghinaku
+89:19:1|n|harta warisan
+89:20:0|v|mencintai|suka
+89:21:2|v|diguncangkan|guncang
+89:22:3|a|berbaris-baris|baris
+89:27:2|a|yang tenang|aman
+89:28:0|v|kembalilah|kembali
+89:29:0|v|masuklah|datang
+89:29:2|n|hamba-hamba-Ku|makhluk
+88:1:2|n|berita|berita
+88:2:0|n|wajah
+88:2:2|a|tertunduk hina|tunduk
+88:3:1|a|kepayahan
+88:4:0|v|memasuki|datang
+88:5:0|v|diberi minum|beri
+88:5:2|n|mata air|air
+88:6:2|n|makanan
+88:7:1|v|menggemukkan
+88:8:2|a|berseri-seri|senang,terang
+88:10:2|a|yang tinggi|tinggi
+88:11:1|v|mendengar
+88:12:2|a|yang mengalir|alir
+88:13:1|n|dipan-dipan
+88:13:2|a|yang ditinggikan|tinggi
+88:14:0|n|gelas-gelas
+88:14:1|a|yang tersedia
+88:15:0|n|bantal-bantal
+88:15:1|a|yang tersusun|baris
+88:16:0|n|permadani-permadani|hampar
+88:16:1|a|yang terhampar|hampar
+88:17:1|v|memperhatikan|lihat
+88:17:3|n|unta|hewan
+88:18:3|v|ditinggikan|mulia
+88:19:3|v|ditegakkan|mulia,bangkit
+88:20:3|v|dihamparkan|hampar
+88:21:0|v|berilah peringatan|ingat
+88:21:3|p|pemberi peringatan|rasul
+88:22:2|p|orang yang berkuasa
+88:24:3|a|yang besar|besar
+88:25:2|v|kembali|kembali
+88:26:3|n|perhitungan
+87:1:0|v|sucikanlah|ibadah,suci
+87:2:2|v|menyempurnakan
+87:3:1|v|menentukan kadar
+87:3:2|v|memberi petunjuk|beri,tunjuk
+87:4:2|n|rerumputan|tumbuh
+87:5:2|a|kehitam-hitaman
+87:6:0|v|Kami akan membacakan|baca
+87:6:2|v|lupa|lupa
+87:7:2|v|menghendaki|mau
+87:7:6|a|yang terang|terang
+87:7:8|a|yang tersembunyi|sembunyi
+87:8:0|v|Kami akan memudahkan
+87:9:2|v|bermanfaat
+87:9:3|n|peringatan|ingat
+87:11:1|p|orang yang celaka|celaka,dosa
+87:13:2|v|mati|binasa
+87:13:5|v|hidup
+87:15:0|v|mengingat|ingat
+87:16:1|v|memilih|pilih
+87:16:3|n|dunia|bumi
+87:17:2|a|lebih kekal
+87:18:4|a|yang dahulu|dulu
+86:3:0|n|bintang|langit
+86:3:1|a|yang bersinar tajam|terang
+86:4:5|p|penjaganya|jaga
+86:6:2|n|air|air
+86:6:3|a|yang terpancar|alir
+86:7:0|v|keluar|keluar
+86:7:3|n|tulang punggung|tulang
+86:7:4|n|tulang dada|dada,tulang
+86:9:1|v|ditampakkan|tampak
+86:9:2|n|rahasia|rahasia
+86:10:3|n|kekuatan
+86:10:5|p|penolong|jaga
+86:11:2|n|hujan|air
+86:13:2|n|pemisah
+86:14:2|n|senda gurauan
+86:17:0|v|berilah penangguhan|beri
+85:1:2|n|gugusan bintang|langit
+85:2:0|n|hari|waktu
+85:2:1|a|yang dijanjikan
+85:3:0|a|yang menyaksikan|saksi
+85:3:1|a|yang disaksikan|saksi
+85:4:2|n|parit|air
+85:6:3|v|duduk
+85:8:7|s|Yang Mahaperkasa
+85:8:8|s|Maha Terpuji
+85:9:2|n|kerajaan
+85:10:7|v|bertobat|ibadah
+85:10:13|a|yang membakar|panas
+85:11:12|n|kemenangan|tolong
+85:12:3|a|sangat keras
+85:13:2|v|memulai penciptaan|buat
+85:14:1|s|Yang Maha Pengampun|ampun
+85:14:2|s|Maha Pengasih|ampun
+85:15:1|n|Arasy|rumah
+85:15:2|s|Mahamulia
+85:17:3|n|bala tentara|makhluk
+85:20:3|v|mengepung
+85:21:2|n|Alquran|kitab
+85:21:3|a|yang mulia|mulia
+85:22:2|a|yang terjaga|aman
+84:1:2|v|terbelah|belah
+84:2:0|v|patuh|ibadah
+84:3:2|v|diratakan|hampar
+84:4:0|v|memuntahkan|keluar
+84:4:3|v|menjadi kosong
+84:6:7|v|menemui-Nya|lihat
+84:8:1|v|diperiksa|tanya
+84:8:3|a|yang mudah
+84:9:2|n|keluarganya|makhluk
+84:9:3|a|gembira|senang
+84:11:1|v|berteriak|panggil
+84:14:1|v|mengira|tahu
+84:16:2|n|cahaya merah|waktu
+84:17:2|v|diselubunginya|tutup
+84:18:2|v|jadi purnama
+84:19:1|n|tingkat
+84:21:1|v|dibacakan|baca
+84:21:5|v|bersujud|ibadah
+84:23:3|v|sembunyikan|tutup
+84:24:2|a|yang pedih
+83:1:1|p|orang-orang yang curang|dosa
+83:2:2|v|menerima takaran|takar
+83:2:5|v|minta dicukupkan
+83:3:1|v|menakar|takar
+83:3:3|v|menimbang|takar
+83:3:4|v|mengurangi
+83:4:4|v|akan dibangkitkan|bangkit
+83:5:1|a|yang besar|besar
+83:6:4|n|seluruh alam|bumi
+83:7:3|p|orang yang durhaka|dosa
+83:12:5|p|orang yang melampaui batas|dosa
+83:12:6|a|berdosa|durhaka
+83:13:5|n|dongeng|berita
+83:14:2|v|telah menutupi|tutup
+83:15:5|a|terhalang
+83:18:3|p|orang-orang yang berbakti|bakti
+83:25:2|n|khamar murni|air
+83:26:1|n|kasturi
+83:26:4|v|berlomba-lomba
+83:27:0|n|campurannya
+83:28:1|v|diminum
+83:29:7|v|menertawakan|tertawa
+83:30:1|v|melintas|tinggal,pergi
+83:30:3|v|saling mengedip-ngedipkan matanya
+83:31:5|a|gembira ria|senang
+83:32:5|p|orang-orang sesat|dosa
+83:33:3|p|penjaga|jaga
+82:2:1|n|bintang-bintang|langit
+82:2:2|v|jatuh berserakan|jatuh
+82:3:1|n|lautan|air
+82:3:2|v|dijadikan meluap
+82:4:1|n|kuburan-kuburan|kubur
+82:4:2|v|dibongkar|buka,binasa
+82:5:4|v|dilalaikan|lupa,tinggal
+82:6:3|v|memperdayakan
+82:8:2|n|bentuk
+82:11:1|a|yang mencatat
+81:1:2|v|digulung
+81:2:2|v|berjatuhan|jatuh
+81:4:1|n|unta-unta yang bunting|hewan
+81:4:2|v|ditinggalkan|tinggal
+81:5:1|n|binatang-binatang liar|hewan
+81:5:2|v|dikumpulkan|kumpul
+81:6:2|v|dipanaskan|panas
+81:7:1|n|roh-roh|dada
+81:7:2|v|dipertemukan|kumpul
+81:8:2|v|ditanya|tanya
+81:9:1|n|dosa|dosa
+81:9:2|v|dibunuh|binasa
+81:10:2|v|dibuka lebar-lebar|buka
+81:11:2|v|dilenyapkan|binasa
+81:12:2|v|dinyalakan|panas
+81:13:2|v|didekatkan|dekat
+81:16:0|a|yang beredar|alir
+81:16:1|a|terbenam
+81:17:2|v|telah larut|malam
+81:18:0|n|subuh|waktu
+81:18:2|v|telah menyinsing|malam
+81:19:2|p|utusan|rasul
+81:21:0|a|ditaati
+81:21:2|a|dipercaya|aman
+81:22:1|n|temanmu|makhluk
+81:22:2|p|orang gila
+81:23:2|n|ufuk|langit
+81:24:3|n|yang gaib|rahasia
+81:25:3|n|setan|makhluk
+81:25:4|a|yang terkutuk
+81:26:1|v|kamu akan pergi|pergi
+81:28:4|v|menempuh jalan yang lurus
+80:1:0|v|berwajah masam
+80:2:2|p|seorang buta
+80:6:2|v|memberi perhatian|beri,lihat
+80:8:3|v|bersegera
+80:10:2|v|mengabaikannya|lupa,tinggal
+80:13:2|a|yang dimuliakan|mulia,tinggi
+80:14:1|a|disucikan|suci
+80:15:0|n|tangan|tangan
+80:16:1|a|berbakti
+80:17:0|v|celakalah|binasa
+80:19:1|n|setetes mani|air
+80:20:1|n|jalannya|jalan
+80:21:1|v|Dia mematikannya|binasa
+80:21:2|v|menguburkannya
+80:22:3|v|Dia membangkitkannya|bangkit
+80:23:2|v|melaksanakan
+80:25:1|v|telah mencurahkan|turun
+80:26:1|v|Kami belah|belah
+80:27:0|v|Kami tumbuhkan
+80:27:2|n|biji-bijian|tumbuh
+80:28:0|n|anggur|buah
+80:28:1|n|sayur-sayuran|tumbuh
+80:29:0|n|zaitun|buah
+80:29:1|n|pohon kurma|buah,tumbuh
+80:30:0|n|kebun-kebun|kebun
+80:30:1|a|rindang
+80:31:0|n|buah-buahan|buah
+80:32:2|n|hewan-hewan ternakmu|hewan
+80:33:2|n|suara yang memekakkan|kiamat
+80:34:1|v|lari|pergi,tinggal
+80:34:4|n|saudaranya|makhluk
+80:35:0|n|ibu|makhluk
+80:35:1|n|bapaknya|makhluk
+80:36:1|n|anak-anaknya|makhluk
+80:39:0|v|tertawa|tertawa
+80:41:1|n|kegelapan|waktu
+80:42:3|a|yang durhaka|durhaka
+79:1:0|v|mencabut
+79:5:0|v|mengatur
+79:6:1|v|mengguncangkan|guncang
+79:7:0|v|diiringi|iring
+79:8:2|a|sangat takut
+79:9:0|n|pandangannya|mata
+79:9:1|a|tunduk|tunduk
+79:10:2|v|dikembalikan|kembali
+79:11:2|n|tulang belulang|tulang
+79:11:3|a|yang hancur
+79:12:4|a|yang merugikan
+79:13:2|n|tiupan
+79:15:2|n|kisah|berita
+79:16:4|a|suci|suci
+79:17:0|v|pergilah|pergi
+79:19:0|v|kubimbing|tunjuk
+79:20:0|v|memperlihatkan|tampak,lihat
+79:20:1|n|mukjizat|kitab
+79:21:1|v|mendurhakai|zalim,dusta
+79:23:1|v|berseru|panggil
+79:26:3|n|pelajaran|ingat
+79:28:0|v|telah meninggikan|mulia
+79:30:3|v|Dia hamparkan|hampar
+79:32:1|v|Dia pancangkan|mulia
+79:34:2|n|malapetaka|azab,kiamat
+79:36:0|v|diperlihatkan|tampak,lihat
+79:38:0|v|lebih mengutamakan|pilih
+79:39:3|n|tempat tinggalnya|rumah
+79:40:5|v|menahan|larang
+79:40:8|n|hawa nafsunya
+79:42:0|v|bertanya|tanya
+79:46:6|n|waktu sore|waktu
+79:46:8|n|pagi hari|waktu
+78:1:1|v|saling bertanya-tanya|tanya
+78:3:3|v|berselisih
+78:6:3|n|hamparan|hampar
+78:7:1|n|pasak|pasak
+78:8:1|a|berpasang-pasangan|angka
+78:9:1|n|tidurmu|tidur
+78:9:2|n|istirahat|tidur
+78:10:2|n|pakaian
+78:11:2|n|penghidupan|hidup
+78:12:2|a|tujuh|angka
+78:12:3|a|yang kokoh
+78:13:1|n|pelita|langit
+78:13:2|a|yang terang-benderang|terang,panas
+78:14:2|n|awan|langit,air
+78:14:4|a|yang tercurah|alir
+78:15:3|n|tanam-tanaman|tumbuh
+78:17:2|n|keputusan
+78:18:1|v|ditiup
+78:18:3|n|sangkakala
+78:19:0|v|dibukalah|buka
+78:19:3|n|pintu
+78:20:3|n|fatamorgana
+78:22:1|n|tempat kembali|rumah
+78:23:2|n|masa yang lama|waktu
+78:24:1|v|merasakan
+78:24:3|n|kesejukan
+78:24:5|n|minuman|air
+78:25:1|n|air yang mendidih|air
+78:25:2|n|nanah|air
+78:26:0|n|pembalasan|pahala
+78:26:1|a|yang setimpal|setara
+78:27:3|v|mengharapkan|mau
+78:29:2|v|telah Kami catat
+78:31:1|p|orang-orang yang bertakwa|bakti
+78:33:0|n|gadis-gadis belia|makhluk
+78:33:1|a|yang sebaya|setara
+78:34:1|a|yang penuh
+78:35:3|n|percakapan yang sia-sia
+78:36:3|n|pemberian|nikmat,tolong
+78:37:5|s|Yang Maha Pengasih|ampun
+78:37:9|v|berbicara|bicara,panggil
+78:38:1|v|berdiri|bangkit
+78:38:4|a|bersaf-saf|baris
+78:38:6|v|berkata-kata|bicara,panggil
+78:38:13|a|yang benar
+78:40:3|a|yang dekat
+78:40:14|n|tanah|bumi,debu

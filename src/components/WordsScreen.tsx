@@ -13,7 +13,7 @@ export function WordsScreen({ state, onStart }: { state: GameState; onStart: (sc
     <div className="stack gap-l">
       <header>
         <h1>Arti kata</h1>
-        <p className="soft">Kenali kata-kata penting dari An-Nas sampai Ad-Duhaa.</p>
+        <p className="soft">Kenali kata-kata penting dari An-Nas sampai An-Naba.</p>
       </header>
 
       <WordBar known={w.known} total={w.total}>

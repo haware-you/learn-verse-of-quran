@@ -119,7 +119,8 @@ export const correctOption = (q: Question): string =>
 /** Small words that two meanings may share without being alike. */
 const COMMON = new Set("yang orang orang-orang telah akan kamu kami aku dia engkau seorang benar-benar maha sangat musim".split(" "));
 function tooClose(a: Word, b: Word): boolean {
-  if (a.group && a.group === b.group) return true;
+  const groups = a.group?.split(",") ?? [];
+  if (b.group?.split(",").some((g) => groups.includes(g))) return true;
   const words = new Set(a.meaning.toLowerCase().split(" ").filter((w) => !COMMON.has(w)));
   return b.meaning.toLowerCase().split(" ").some((w) => words.has(w));
 }

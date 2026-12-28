@@ -21,24 +21,29 @@ const play = (s: GameState, day: string, seed: number, right = true) => {
 
 describe("Arti", () => {
   it("takes every meaning from the translation of its own verse", () => {
-    expect(vocabulary.length).toBe(175);
+    expect(vocabulary.length).toBe(553);
     for (const q of vocabulary) {
       expect(verse(q.key).id.toLowerCase()).toContain(q.word.meaning.toLowerCase());
       expect(wordOf(q)).toBeTruthy();
     }
   });
   it("offers four different meanings, one right and none too close", () => {
+    // Problems are collected, because an expect for each of 16,000 deals is slow.
+    const byMeaning = Map.groupBy(vocabulary, (v) => v.word.meaning);
+    const groups = (g?: string) => (g ? g.split(",") : []);
+    const wrong: string[] = [];
     for (let seed = 1; seed < 30; seed++)
       for (const q of vocabulary) {
         const { options } = dealItem(q, seeded(seed * 1000 + q.word.at));
-        expect(new Set(options.map((o) => o.toLowerCase())).size, q.id).toBe(4);
-        expect(options.filter((o) => o === q.word.meaning).length).toBe(1);
-        for (const o of options.filter((o) => o !== q.word.meaning)) {
-          const same = vocabulary.filter((v) => v.word.meaning === o);
-          expect(same.some((v) => v.word.kind === q.word.kind && !(v.word.group && v.word.group === q.word.group)), `${q.id} ${o}`).toBe(true);
-        }
+        if (new Set(options.map((o) => o.toLowerCase())).size !== 4) wrong.push(`${q.id} repeats`);
+        if (options.filter((o) => o === q.word.meaning).length !== 1) wrong.push(`${q.id} right answers`);
+        const mine = groups(q.word.group);
+        for (const o of options)
+          if (o !== q.word.meaning && !byMeaning.get(o)!.some((v) => v.word.kind === q.word.kind && !groups(v.word.group).some((g) => mine.includes(g))))
+            wrong.push(`${q.id} ${o}`);
       }
-  });
+    expect(wrong).toEqual([]);
+  }, 20_000);
   it("stays out of the other games, and leaves lanterns alone", () => {
     expect(questions.some((q) => q.type === "mean")).toBe(false);
     const before = progress(emptyState(), DAY);
@@ -63,10 +68,10 @@ describe("Arti", () => {
   });
   it("reaches every word, and still has rounds after that", () => {
     let s = emptyState();
-    for (let d = 0; d < 200; d++) s = play(s, addDays(DAY, d), d + 1).state;
-    expect(wordProgress(s, DAY).met.length).toBe(175);
-    for (let d = 200; d < 400; d++) s = play(s, addDays(DAY, d), d + 1).state;
-    expect(wordProgress(s, DAY).known).toBe(175);
+    for (let d = 0; d < 560; d++) s = play(s, addDays(DAY, d), d + 1).state;
+    expect(wordProgress(s, DAY).met.length).toBe(553);
+    for (let d = 560; d < 700; d++) s = play(s, addDays(DAY, d), d + 1).state;
+    expect(wordProgress(s, DAY).known).toBe(553);
   });
   it("hints, saves and reloads", () => {
     let s = hint(startRound(emptyState(), WORDS, DAY, seeded(7)), seeded(8));

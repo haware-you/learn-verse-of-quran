@@ -5,7 +5,7 @@ export type Mode = "guess" | "puzzle" | "meaning";
 export type QuestionType = "surah" | "next" | "order" | "mean";
 /** `word` is set for "mean" only: which word of the verse, and what it means there. */
 export type Question = { id: string; type: QuestionType; key: string; surah: number; word?: Word };
-export type Word = { at: number; meaning: string; kind: string; group?: string };
+export type Word = { at: number; meaning: string; kind: string; /** One or more, comma separated. */ group?: string };
 export type Verse = { key: string; s: number; a: number; ar: string; id: string; plain: string; words: string[] };
 
 /** From An-Nas backwards, the order in which these surahs are usually learned. */

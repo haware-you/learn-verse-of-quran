@@ -110,7 +110,7 @@ function Part({
             vectorEffect="non-scaling-stroke"
           />
         </svg>
-        <ol>
+        <ol className="cascade">
           {part.map((n, i) => {
             const s = rows.get(n)!;
             const left = x(i) > 50;

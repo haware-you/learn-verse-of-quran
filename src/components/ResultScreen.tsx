@@ -67,7 +67,7 @@ export function ResultScreen({
 
       <section className="felt stitched stack" aria-labelledby="light">
         <h2 id="light">Lentera di ronde ini</h2>
-        <ul className="grid three center">
+        <ul className="grid three center cascade">
           {result.lanterns.map(({ surah, gained }) => {
             const s = p.surahs.find((x) => x.n === surah)!;
             return (

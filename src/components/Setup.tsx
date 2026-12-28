@@ -18,7 +18,7 @@ const same = (a: number[], b: number[]) => a.length === b.length && a.every((n) 
 export function KnownPicker({ known, onKnown }: { known: number[] | null; onKnown: (k: number[]) => void }) {
   const [custom, setCustom] = useState(known !== null && !PRESETS.some((p) => same(p.surahs, known)));
   return (
-    <div className="stack" style={{ "--gap": "0.625rem" } as React.CSSProperties}>
+    <div className="stack cascade" style={{ "--gap": "0.625rem" } as React.CSSProperties}>
       {PRESETS.map((p) => (
         <button
           key={p.label}
@@ -53,7 +53,7 @@ export function KnownPicker({ known, onKnown }: { known: number[] | null; onKnow
         <span className="grow">Pilih sendiri</span>
       </button>
       {custom ? (
-        <ul className="grid two" aria-label="Surah yang udah hafal">
+        <ul className="grid two cascade" aria-label="Surah yang udah hafal">
           {PATH.map((n) => {
             const on = known?.includes(n) ?? false;
             return (
@@ -81,7 +81,7 @@ const GOAL_NAMES: Record<number, string> = { 1: "Santai", 3: "Rutin", 5: "Semang
 
 export function GoalPicker({ goal, onGoal }: { goal: number; onGoal: (g: number) => void }) {
   return (
-    <div className="grid three">
+    <div className="grid three cascade">
       {GOALS.map((g) => (
         <button key={g} type="button" className="option goal" aria-pressed={g === goal} onClick={() => onGoal(g)}>
           <span className="tick">{g === goal ? <Check size={16} /> : null}</span>

@@ -216,7 +216,7 @@ function ChoiceQuestion({
           {verse(question.key).ar}
         </p>
       </div>
-      <ol className="stack" style={{ "--gap": "0.625rem" } as React.CSSProperties}>
+      <ol className={question.type === "surah" ? "stack cascade" : "stack"} style={{ "--gap": "0.625rem" } as React.CSSProperties}>
         {item.options.map((o, i) => {
           const removed = item.hinted.includes(i);
           const state = removed

@@ -174,7 +174,7 @@ h1:focus { outline: none; }
   opacity: 0.35;
   pointer-events: none;
 }
-.btn:active:not(:disabled) { transform: translateY(5px); box-shadow: none; }
+.btn:active:not(:disabled) { transform: translateY(5px) scale(0.96); box-shadow: none; }
 .btn:disabled { background: var(--unlit); box-shadow: none; color: var(--on-denim); cursor: default; }
 .btn:disabled::after { border-color: currentColor; }
 .btn.huge { min-height: 76px; font-size: 1.25rem; border-radius: 26px; }
@@ -241,7 +241,7 @@ h1:focus { outline: none; }
 [aria-pressed="true"] > .tick { background: var(--ink); border-color: var(--ink); color: var(--felt); }
 
 .bar { height: 14px; border-radius: 999px; overflow: hidden; background: rgb(34 48 90 / 0.16); }
-.bar > span { display: block; height: 100%; border-radius: inherit; background: var(--sun-edge); transition: width 400ms ease-out; }
+.bar > span { display: block; height: 100%; border-radius: inherit; background: var(--sun-edge); transition: width 700ms ease-out; }
 
 .chip {
   display: inline-flex;
@@ -304,7 +304,7 @@ h1:focus { outline: none; }
 
 /* Lanterns ---------------------------------------------------------------- */
 .lantern { display: block; overflow: visible; }
-.lantern .glow { transition: y 500ms ease-out, height 500ms ease-out; }
+.lantern .glow { transition: y 700ms ease-out, height 700ms ease-out; }
 @keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 .sway { transform-origin: 50% 0; animation: sway 1.8s ease-in-out infinite alternate; }
 
@@ -312,7 +312,7 @@ h1:focus { outline: none; }
 .path > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .stop { position: relative; height: 116px; }
 .stop > button { position: absolute; top: 0; width: 88px; height: 104px; margin-left: -44px; display: grid; place-items: center; border-radius: 24px; }
-.stop > button:active { transform: scale(0.94); }
+.stop > button:active { transform: scale(0.96); }
 .stop-label { position: absolute; top: 22px; pointer-events: none; }
 .here { display: inline-block; border-radius: 999px; padding: 0 0.625rem; background: var(--patch); font-size: 0.8125rem; font-weight: 700; }
 .tag { border-radius: 14px; padding: 0.25rem 0.75rem; background: var(--felt); color: var(--ink); }
@@ -434,8 +434,26 @@ details[open] > summary svg { transform: rotate(180deg); }
   One rule: a movement reports something that happened. Under half a second, transform and
   opacity only, and never on a verse.
 */
-.btn, .quiet, .option, .tab svg, .stop > button { transition: transform 180ms cubic-bezier(0.34, 1.6, 0.6, 1), box-shadow 120ms ease-out, background-color 160ms ease-out; }
-.quiet:active:not(:disabled), .option:active { transform: scale(0.96); }
+/* Down at once, back up on a spring: a slow press would feel like a missed tap. */
+:root { --spring: 320ms cubic-bezier(0.34, 1.6, 0.6, 1); }
+@supports (transition-timing-function: linear(0, 1)) {
+  :root { --spring: 520ms linear(0, 0.32 8%, 0.86 18%, 1.12 27%, 1.17 33%, 1.08 44%, 0.98 56%, 0.97 63%, 1 78%, 1); }
+}
+.btn, .quiet, .google, .option, .tab svg, .stop > button { transition: transform var(--spring), box-shadow 120ms ease-out, background-color 160ms ease-out; }
+:is(.btn, .quiet, .google, .option, .stop > button):active, .tab:active svg { transition-duration: 90ms; transition-timing-function: ease-out; }
+
+/* Lists arrive one after another. From the eighth item on they arrive together, so nobody waits.
+   Sheets are left out: they hold verses, and a verse never moves. */
+@keyframes arrive { from { transform: translateY(16px); opacity: 0; } }
+.cascade > :not(.sheet, ul) { animation: arrive 700ms ease-out backwards; animation-delay: calc(40ms * var(--i, 7)); }
+.cascade > :nth-child(1) { --i: 0; }
+.cascade > :nth-child(2) { --i: 1; }
+.cascade > :nth-child(3) { --i: 2; }
+.cascade > :nth-child(4) { --i: 3; }
+.cascade > :nth-child(5) { --i: 4; }
+.cascade > :nth-child(6) { --i: 5; }
+.cascade > :nth-child(7) { --i: 6; }
+.quiet:active:not(:disabled), .google:active:not(:disabled), .option:active { transform: scale(0.96); }
 .tab:active svg { transform: scale(0.8); }
 
 /* Chosen: the tick lands. */

@@ -18,6 +18,8 @@ export function useBackup(state: GameState | null, onRestore: (state: GameState)
   const [player, setPlayer] = useState<Player | null>(null);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<Problem>(null);
+  /** The technical reason, shown small so a screenshot is enough to find the cause. */
+  const [detail, setDetail] = useState("");
   const [savedAt, setSavedAt] = useState<number | null>(null);
   const [theirs, setTheirs] = useState<{ state: GameState; revision: string } | null>(null);
 
@@ -36,6 +38,8 @@ export function useBackup(state: GameState | null, onRestore: (state: GameState)
       try {
         await job();
       } catch (e) {
+        const { code, message } = e as { code?: string; message?: string };
+        setDetail((code || message || String(e)).slice(0, 90));
         setProblem(e instanceof CloudError && e.problem !== "denied" ? "offline" : "failed");
       } finally {
         setBusy(false);
@@ -136,6 +140,7 @@ export function useBackup(state: GameState | null, onRestore: (state: GameState)
     player,
     busy,
     problem,
+    detail,
     savedAt,
     theirs: theirs?.state ?? null,
     save,

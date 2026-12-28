@@ -1,4 +1,6 @@
+import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it } from "vitest";
+import config from "../capacitor.config.ts";
 import { backups, type Link } from "../src/lib/backup.ts";
 import { cloud, CloudError, type Cloud, type CloudBackup } from "../src/lib/cloud.ts";
 import { emptyState, type GameState } from "../src/lib/game.ts";
@@ -107,5 +109,14 @@ describe.runIf(EMULATOR)("firestore.rules", () => {
     const id = `s${Date.now()}`;
     await expect(real(id).write(id, "x".repeat(900_000), null)).rejects.toMatchObject(denied);
     await expect(real(id).write(id, "x".repeat(850_000), null)).resolves.toBeTruthy();
+  });
+});
+
+describe("Android sign-in setup", () => {
+  it("loads Google in the plugin and in the build", () => {
+    expect(config.plugins?.FirebaseAuthentication?.providers).toContain("google.com");
+    expect(readFileSync("android/variables.gradle", "utf8")).toMatch(/rgcfaIncludeGoogle = true/);
+    const google = JSON.parse(readFileSync("android/app/google-services.json", "utf8"));
+    expect(google.client[0].client_info.android_client_info.package_name).toBe(config.appId);
   });
 });

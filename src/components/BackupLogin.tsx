@@ -14,6 +14,7 @@ export function BackupLogin({ backup, invite }: { backup: BackupControls; invite
   if (asking && !backup.adult) return <AgeForm backup={backup} onCancel={() => setAsking(false)} />;
   return (
     <>
+      <BackupProblem backup={backup} />
       {invite ? <p className="small soft">{invite}</p> : null}
       <GoogleButton
         busy={backup.busy}
@@ -24,7 +25,6 @@ export function BackupLogin({ backup, invite }: { backup: BackupControls; invite
       >
         Masuk dengan Google
       </GoogleButton>
-      <BackupProblem backup={backup} />
     </>
   );
 }

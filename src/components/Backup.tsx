@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { GameState } from "../lib/game.ts";
 import { BackupLogin } from "./BackupLogin.tsx";
 import type { BackupControls } from "./useBackup.ts";
@@ -31,10 +31,17 @@ const PROBLEMS = {
   "half-deleted": "Cadangannya udah dihapus, tapi akunnya belum. Masuk lagi, terus hapus sekali lagi.",
 };
 export function BackupProblem({ backup }: { backup: BackupControls }) {
+  const box = useRef<HTMLDivElement>(null);
+  // It can appear behind the tab bar, where it would look as if the button did nothing.
+  useEffect(() => {
+    // Braces matter: newer browsers return a promise here, and React would call it as a cleanup.
+    box.current?.scrollIntoView({ block: "center" });
+  }, [backup.problem]);
   return backup.problem ? (
-    <p className="alert flat" role="alert">
-      {PROBLEMS[backup.problem]}
-    </p>
+    <div ref={box} className="alert flat" role="alert">
+      <p>{PROBLEMS[backup.problem]}</p>
+      {backup.problem === "failed" && backup.detail ? <p className="small">Kode: {backup.detail}</p> : null}
+    </div>
   ) : null;
 }
 

@@ -1,0 +1,39 @@
+---
+import Page from "../layouts/Page.astro";
+
+const email = "catalyststudio001@gmail.com";
+const subject = encodeURIComponent("Hapus akun MurajaahKu");
+const body = encodeURIComponent("Tolong hapus akun MurajaahKu saya beserta cadangannya.");
+---
+
+<Page title="Hapus akun | MurajaahKu">
+  <div class="screen"><article class="stack prose">
+    <a class="quiet" href="/index.html">Kembali</a>
+    <h1>Hapus akun MurajaahKu</h1>
+    <p>Halaman ini untuk pengguna aplikasi MurajaahKu yang pernah masuk dengan Google dan ingin menghapus akunnya.</p>
+    <h2>Lewat aplikasi</h2>
+    <ol style="list-style: decimal; padding-inline-start: 1.25rem;">
+      <li>Buka MurajaahKu, lalu buka Atur.</li>
+      <li>Di bagian Cadangan, ketuk Hapus akun.</li>
+      <li>Ketuk Ya, hapus, lalu pilih akun Google yang sama.</li>
+    </ol>
+    <p>Akun dan cadangan langsung dihapus.</p>
+    <h2>Tanpa aplikasi</h2>
+    <p>
+      Kirim email ke <a href={`mailto:${email}?subject=${subject}&body=${body}`} style="overflow-wrap: anywhere;">{email}</a> dengan
+      judul "Hapus akun MurajaahKu". Kirim dari alamat Gmail yang kamu pakai untuk masuk, supaya kami tahu akun itu milikmu.
+      Kami menghapusnya paling lambat 30 hari setelah email diterima.
+    </p>
+    <h2>Yang dihapus</h2>
+    <p>
+      Akunmu (alamat email, nama, dan alamat foto profil) serta cadangan progresmu (nama panggilan, pengaturan, poin, ronde,
+      dan soal yang perlu diulang).
+    </p>
+    <h2>Yang tidak ikut terhapus</h2>
+    <p>
+      Progres di ponselmu tetap ada sampai kamu menghapus data aplikasinya. Google dapat menyimpan salinan sistem untuk
+      sementara sebelum terhapus sepenuhnya. Akun Google kamu sendiri tidak berubah.
+    </p>
+    <p><a href="/privasi.html">Kebijakan privasi</a></p>
+  </article></div>
+</Page>

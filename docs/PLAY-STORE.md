@@ -45,9 +45,19 @@ For every later upload, raise `versionCode` in `android/app/build.gradle` by one
 - Data safety form: with the optional Google backup the app collects name, email address, user ID
   and app activity (progress). Optional, for app functionality and account management, encrypted
   in transit, deletable. Not shared, no ads.
-- **Still missing: a web address where people can ask for their account to be deleted**, without
-  installing the app. Google requires it next to the button in the app. It needs a private
-  contact address. [Source](https://support.google.com/googleplay/android-developer/answer/13327111)
+- Account deletion address for the Data safety form: `/hapus-akun.html` on the deployed site.
+  [Source](https://support.google.com/googleplay/android-developer/answer/13327111)
+- Public contact: `catalyststudio001@gmail.com`.
+
+### When someone asks by email to be deleted
+
+The page promises this within 30 days.
+
+1. Check that the email comes from the address of the account itself.
+2. Firebase console > Authentication: search the address and copy its **User UID**.
+3. Firestore Database > Data > `backups`: delete the document with that UID as its name.
+4. Back in Authentication, delete the user. Do this last, or the UID is lost.
+5. Reply that it is done.
 
 ## Audience: all ages, children included
 

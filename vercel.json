@@ -1,1 +1,6 @@
-{ "framework": "astro", "buildCommand": "npm run build", "outputDirectory": "dist" }
+{
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [{ "source": "/", "destination": "/orang-tua.html?mulai", "permanent": false }]
+}

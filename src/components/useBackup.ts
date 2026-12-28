@@ -31,16 +31,18 @@ export function useBackup(state: GameState | null, onRestore: (state: GameState)
   const active = useRef<Player | null>(null);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
 
-  /** One request at a time, so a save can never overtake a delete or another save. */
-  const run = useCallback((job: () => Promise<void>) => {
+  /** One request at a time, so a save can never overtake a delete or another save. True when it worked. */
+  const run = useCallback((job: () => Promise<void>): Promise<boolean> => {
     const next = queue.current.then(async () => {
       setBusy(true);
       try {
         await job();
+        return true;
       } catch (e) {
         const { code, message } = e as { code?: string; message?: string };
         setDetail((code || message || String(e)).slice(0, 90));
         setProblem(code === "auth/popup-blocked" ? "blocked" : e instanceof CloudError && e.problem !== "denied" ? "offline" : "failed");
+        return false;
       } finally {
         setBusy(false);
       }

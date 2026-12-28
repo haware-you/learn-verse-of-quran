@@ -230,7 +230,7 @@ function ChoiceQuestion({
             : verse(question.key).ar}
         </p>
       </div>
-      <ol className={question.type === "next" ? "stack options" : "stack options cascade"} style={{ "--gap": "0.625rem" } as React.CSSProperties}>
+      <ol className="stack options cascade" style={{ "--gap": "0.625rem" } as React.CSSProperties}>
         {item.options.map((o, i) => {
           const removed = item.hinted.includes(i);
           const state = removed
@@ -331,7 +331,7 @@ function OrderQuestion({
       </ol>
 
       {answered ? null : (
-        <ul className="words middle" aria-label="Kata yang tersedia">
+        <ul className="words middle cascade" aria-label="Kata yang tersedia">
           {item.options.map((word, i) => (
             <li key={i}>
               {/* Keeps its space when used, so the other words do not move under the thumb. */}

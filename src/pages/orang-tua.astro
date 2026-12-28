@@ -209,6 +209,24 @@ const faq = [
       const glows = document.querySelectorAll<SVGRectElement>(".string .glow");
       let at = 0;
 
+      // Lists further down arrive item by item when they come into view. Without this script they are simply there.
+      const arriving = new IntersectionObserver(
+        (seen) => {
+          for (const { isIntersecting, target } of seen) {
+            if (!isIntersecting) continue;
+            arriving.unobserve(target);
+            target.removeAttribute("data-waits");
+            target.classList.add("cascade");
+          }
+        },
+        { rootMargin: "0px 0px -12% 0px" },
+      );
+      for (const list of document.querySelectorAll(".worries, .games, .sky ul, .routine ol, .plain ul")) {
+        if (list.getBoundingClientRect().top < innerHeight) continue;
+        list.setAttribute("data-waits", "");
+        arriving.observe(list);
+      }
+
       const speak = (face: string, text: string) => { pose.src = `/guide/${face}.webp`; say.textContent = text; };
 
       function won(item: Item) {

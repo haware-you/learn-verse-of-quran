@@ -1,9 +1,22 @@
 ---
 import App from "../components/App.tsx";
+import { Skeleton } from "../components/Skeleton.tsx";
 import Page from "../layouts/Page.astro";
 ---
 
 <Page title="MurajaahKu : Games Ayat dan Puzzle">
-  {/* Progress is only on the device, so there is nothing useful to render ahead of time. */}
-  <App client:only="react" />
+  {/* Which skeleton fits. Android keeps progress where the page cannot see it, so there it is always Main. */}
+  <script is:inline>
+    if (!window.androidBridge) {
+      var plays = false;
+      try {
+        plays = JSON.parse(localStorage.getItem("CapacitorStorage.main-ayat/state")).onboarded === true;
+      } catch (e) {}
+      if (!plays) document.documentElement.dataset.visitor = "new";
+    }
+  </script>
+  {/* Progress is only on the device, so only the outline can be rendered ahead of time. */}
+  <App client:only="react">
+    <Skeleton late slot="fallback" />
+  </App>
 </Page>

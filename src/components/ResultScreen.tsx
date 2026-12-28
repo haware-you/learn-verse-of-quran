@@ -23,7 +23,7 @@ export function ResultScreen({
   onHome: () => void;
 }) {
   const p = progress(state, localDay());
-  const words = scope.mode === "meaning" ? wordProgress(state, localDay()) : null;
+  const words = scope.mode === "meaning" ? wordProgress(state, localDay(), scope.surah) : null;
   const party = result.stars === 3 || result.leveledUp || result.goalReached;
   const title = result.leveledUp
     ? `Naik ke level ${p.level.level}!`
@@ -69,7 +69,7 @@ export function ResultScreen({
         </p>
       </section>
 
-      {words ? <WordBar known={words.known} total={words.total} /> : (
+      {words ? <WordBar known={words.known} total={words.total} surah={scope.surah} /> : (
       <section className="felt stitched stack" aria-labelledby="light">
         <h2 id="light">Lentera di sesi ini</h2>
         <ul className="grid three center cascade">
@@ -95,7 +95,7 @@ export function ResultScreen({
             <h2 id="missed">Baca lagi, yuk</h2>
             <p className="soft small">Besok soal ini muncul lagi.</p>
           </div>
-          <ul className="stack" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
+          <ul className="stack cascade" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
             {result.missed.map(({ id, type, key }) => (
               <li key={id} className="sheet">
                 <p className="small strong">{reference(key)}</p>

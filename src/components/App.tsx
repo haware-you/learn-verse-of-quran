@@ -9,9 +9,11 @@ import { Home } from "./Home.tsx";
 import { Onboarding, type Setup } from "./Onboarding.tsx";
 import { PathScreen } from "./PathScreen.tsx";
 import { ProgressScreen } from "./ProgressScreen.tsx";
+import { PullToRefresh } from "./PullToRefresh.tsx";
 import { ResultScreen } from "./ResultScreen.tsx";
 import { RoundScreen } from "./RoundScreen.tsx";
 import { SettingsScreen } from "./SettingsScreen.tsx";
+import { Skeleton } from "./Skeleton.tsx";
 import { Tabs, type Tab } from "./Tabs.tsx";
 import { WordsScreen } from "./WordsScreen.tsx";
 import { useBackup } from "./useBackup.ts";
@@ -21,11 +23,22 @@ const HOME: View = { name: "tab", tab: "home" };
 /** Where a round came from: Arti has its own tab, every other round starts from Main or the path. */
 const backFrom = (scope: Scope): View => (scope.mode === "meaning" ? { name: "tab", tab: "words" } : HOME);
 
+/** A tab left open for days still runs the old app. Compares this page with the one online. */
+async function isNewest(): Promise<boolean> {
+  const mine = document.querySelector("astro-island")?.getAttribute("component-url");
+  const page = await fetch("/index.html", { cache: "no-store", signal: AbortSignal.timeout(8000) });
+  return !mine || !page.ok || (await page.text()).includes(mine);
+}
+
 export default function App() {
   const [state, setState] = useState<GameState | null>(null);
   const [view, setView] = useState<View>(HOME);
   /** The surah whose sheet is open on the path. */
   const [sheet, setSheet] = useState<number | null>(null);
+  /** The surah chosen for Arti. Undefined until chosen: then an unfinished round decides. */
+  const [wordSurah, setWordSurah] = useState<number | null>();
+  const [picking, setPicking] = useState(false);
+  const [, redraw] = useState(0);
   const [scope, setScope] = useState<Scope>({ mode: "mix", surah: null });
   const [loadFailed, setLoadFailed] = useState(false);
   const [unsaved, setUnsaved] = useState(false);
@@ -55,6 +68,7 @@ export default function App() {
 
   const go = useCallback((next: View) => {
     setSheet(null);
+    setPicking(false);
     setView(next);
     window.scrollTo({ top: 0 });
   }, []);
@@ -63,6 +77,7 @@ export default function App() {
   const back = useRef<() => void>(() => {});
   back.current = () => {
     if (sheet !== null) setSheet(null);
+    else if (picking) setPicking(false);
     else if (view.name === "tab" && view.tab === "home") void Phone.exitApp();
     else go(view.name === "tab" ? HOME : backFrom(scope));
   };
@@ -92,7 +107,7 @@ export default function App() {
       </div>
     );
   }
-  if (!state) return <p className="screen soft">Sebentar…</p>;
+  if (!state) return <Skeleton />;
 
   const start = (next: Scope, from: GameState = state) => {
     const started = startRound(from, next, localDay(), Math.random);
@@ -129,6 +144,14 @@ export default function App() {
     </div>
   ) : null;
 
+  /** Newer progress from another device, a newer app, and what is due if the day has changed. */
+  const refresh = async () => {
+    const synced = backup.status === "on" ? await backup.save(true) : true;
+    if (!Capacitor.isNativePlatform() && !(await isNewest())) location.reload();
+    redraw((n) => n + 1);
+    return synced;
+  };
+
   if (view.name === "round") {
     return (
       <>
@@ -152,6 +175,7 @@ export default function App() {
   }
   return (
     <>
+      <PullToRefresh onRefresh={refresh} />
       <div className="screen with-tabs">
         {alert}
         <BackupChoice backup={backup} state={state} />
@@ -165,7 +189,16 @@ export default function App() {
             onSheet={setSheet}
           />
         ) : null}
-        {view.tab === "words" ? <WordsScreen state={state} onStart={start} /> : null}
+        {view.tab === "words" ? (
+          <WordsScreen
+            state={state}
+            surah={wordSurah !== undefined ? wordSurah : state.open?.scope.mode === "meaning" ? state.open.scope.surah : null}
+            onSurah={setWordSurah}
+            picking={picking}
+            onPicking={setPicking}
+            onStart={start}
+          />
+        ) : null}
         {view.tab === "progress" ? <ProgressScreen state={state} /> : null}
         {view.tab === "settings" ? <SettingsScreen state={state} backup={backup} onChange={(patch) => update({ ...state, ...patch })} /> : null}
       </div>

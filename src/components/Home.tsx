@@ -32,7 +32,7 @@ export function Home({ state, onStart }: { state: GameState; onStart: (scope: Sc
   const pose: Pose = !step && p.today >= state.goal ? "calm" : !step && p.due > 0 ? "think" : "explain";
 
   return (
-    <div className="stack home" style={{ "--gap": "1.25rem" } as React.CSSProperties}>
+    <div className="stack home cascade" style={{ "--gap": "1.25rem" } as React.CSSProperties}>
       <header className="row between">
         <p className="display" style={{ fontSize: "1rem" }}>
           Level {p.level.level}

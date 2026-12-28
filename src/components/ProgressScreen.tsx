@@ -10,7 +10,7 @@ export function ProgressScreen({ state }: { state: GameState }) {
   const earned = badges.filter((b) => b.now >= b.goal).length;
 
   return (
-    <div className="stack gap-l">
+    <div className="stack gap-l cascade">
       <h1>Progres</h1>
       <section className="felt sun stitched stack" aria-label="Level" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
         <div className="row between">
@@ -28,7 +28,7 @@ export function ProgressScreen({ state }: { state: GameState }) {
       {mixed.length ? (
         <section className="stack" aria-labelledby="mixed" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
           <h2 id="mixed">Sering ketuker nih</h2>
-          <ul className="stack" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
+          <ul className="stack cascade" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
             {mixed.map(({ question, given, times }) => (
               <li key={question.id + given} className="sheet">
                 <p className="arabic-sm" lang="ar">

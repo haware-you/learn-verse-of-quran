@@ -1,9 +1,10 @@
 import { ChevronDown } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { PATH, questions, surahName } from "../lib/content.ts";
 import { currentSurah, progress, type GameState, type Scope } from "../lib/game.ts";
 import { feel } from "../lib/feel.ts";
 import { localDay } from "../lib/storage.ts";
+import { Drawer } from "./Drawer.tsx";
 import { Lantern } from "./Lantern.tsx";
 
 /** Short groups, so the path never shows 48 things at once. */
@@ -41,7 +42,7 @@ export function PathScreen({
   const picked = sheet === null ? null : rows.get(sheet)!;
 
   return (
-    <div className="stack">
+    <div className="stack cascade">
       <header>
         <h1>Jalur Juz 29 dan 30</h1>
         <p className="soft">Ketuk lentera buat pilih surah.</p>
@@ -160,21 +161,11 @@ function SurahSheet({
   onPlay: () => void;
   onClose: () => void;
 }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    // showModal gives the focus trap, Escape and the inert background for free.
-    ref.current?.showModal();
-  }, []);
   const size = Math.min(5, questions.filter((q) => q.surah === row.n && q.type !== "surah").length);
 
   return (
-    <dialog
-      ref={ref}
-      className="drawer"
-      aria-labelledby="surah-title"
-      onClose={onClose}
-      onClick={(e) => e.target === e.currentTarget && ref.current?.close()}
-    >
+    <Drawer label="surah-title" onClose={onClose}>
+      {(close) => (
       <div className="stack">
         <div className="row">
           <Lantern fill={row.lit / row.total} strong={row.strong === row.total} size={64} />
@@ -192,10 +183,11 @@ function SurahSheet({
         <button type="button" className="quiet full" aria-pressed={known} onClick={() => onKnown(!known)}>
           {known ? "Batal, belum hafal" : "Tandai udah hafal"}
         </button>
-        <button type="button" className="quiet full" onClick={() => ref.current?.close()}>
+        <button type="button" className="quiet full" onClick={close}>
           Tutup
         </button>
       </div>
-    </dialog>
+      )}
+    </Drawer>
   );
 }

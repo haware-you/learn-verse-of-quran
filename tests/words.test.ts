@@ -84,4 +84,25 @@ describe("Arti", () => {
     old.open!.items[1].options = ["a", "b", "c", "d"];
     expect(parseState(JSON.stringify(old))).toMatchObject({ open: null, points: s.points });
   });
+  it("stays inside the chosen surah, and gets through all of it", () => {
+    for (const surah of new Set(vocabulary.map((q) => q.surah))) {
+      const own = vocabulary.filter((q) => q.surah === surah);
+      const scope: Scope = { mode: "meaning", surah };
+      let s = emptyState();
+      const met = new Set<string>();
+      for (let r = 0; r < Math.ceil(own.length / 5) + 1; r++) {
+        s = startRound({ ...s, open: null }, scope, DAY, seeded(surah + r));
+        const ids = s.open!.items.map((i) => i.id);
+        expect(ids.length).toBe(Math.min(5, own.length));
+        expect(new Set(ids).size).toBe(ids.length);
+        expect(ids.every((id) => own.some((q) => q.id === id))).toBe(true);
+        ids.forEach((id) => met.add(id));
+        while (s.open) s = answer(s, choose(s), DAY).state;
+      }
+      expect(met.size).toBe(own.length);
+      expect(wordProgress(s, DAY, surah)).toMatchObject({ total: own.length });
+      expect(wordProgress(s, DAY, surah).met.length).toBe(own.length);
+    }
+    expect(wordProgress(emptyState(), DAY).total).toBe(vocabulary.length);
+  });
 });

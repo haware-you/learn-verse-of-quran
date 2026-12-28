@@ -216,19 +216,20 @@ function window(state: GameState, fresh: Question[]): Set<number> {
 
 /** New words come in path order, from a small group, so the first rounds stay in the shortest surahs. */
 const NEW_WORDS = 10;
-function pickWords(state: GameState, today: string, rand: Rand): Question[] {
-  const due = vocabulary
+function pickWords(state: GameState, surah: number | null, today: string, rand: Rand): Question[] {
+  const pool = vocabulary.filter((q) => surah === null || q.surah === surah);
+  const due = pool
     .filter((q) => state.memory[q.id]?.dueOn <= today)
     .sort((a, b) => state.memory[a.id].dueOn.localeCompare(state.memory[b.id].dueOn));
-  const fresh = vocabulary.filter((q) => !state.memory[q.id]).slice(0, NEW_WORDS);
+  const fresh = pool.filter((q) => !state.memory[q.id]).slice(0, NEW_WORDS);
   // One place is always for a new word: otherwise, at one round a day, reviews would crowd out the last ones.
-  const queue = new Set([...due.slice(0, ROUND_SIZE - 1), ...shuffle(fresh, rand).slice(0, 1), ...due, ...shuffle(fresh, rand), ...shuffle(vocabulary, rand)]);
+  const queue = new Set([...due.slice(0, ROUND_SIZE - 1), ...shuffle(fresh, rand).slice(0, 1), ...due, ...shuffle(fresh, rand), ...shuffle(pool, rand)]);
   return shuffle([...queue].slice(0, ROUND_SIZE), rand);
 }
 
 /** Due reviews first, then new questions, then free practice. */
 export function pickQuestions(state: GameState, scope: Scope, today: string, rand: Rand): Question[] {
-  if (scope.mode === "meaning") return pickWords(state, today, rand);
+  if (scope.mode === "meaning") return pickWords(state, scope.surah, today, rand);
   const pool = questions.filter(
     (q) =>
       (scope.mode === "mix" || modeOf(q.type) === scope.mode) &&
@@ -485,11 +486,12 @@ export function progress(state: GameState, today: string) {
   };
 }
 
-/** The Arti game on its own: how many words are known, and every word met so far. */
-export function wordProgress(state: GameState, today: string) {
-  const met = vocabulary.filter((q) => state.memory[q.id]);
+/** The Arti game on its own: how many words are known, and every word met so far. Of one surah, or of all. */
+export function wordProgress(state: GameState, today: string, surah: number | null = null) {
+  const pool = vocabulary.filter((q) => surah === null || q.surah === surah);
+  const met = pool.filter((q) => state.memory[q.id]);
   return {
-    total: vocabulary.length,
+    total: pool.length,
     known: met.filter((q) => isLit(state.memory[q.id])).length,
     due: met.filter((q) => state.memory[q.id].dueOn <= today).length,
     met: met.map((q) => ({ question: q, known: isLit(state.memory[q.id]) })),

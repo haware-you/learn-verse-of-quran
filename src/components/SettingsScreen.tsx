@@ -17,7 +17,7 @@ export function SettingsScreen({
 }) {
   const [name, setName] = useState(state.name);
   return (
-    <div className="stack gap-l settings">
+    <div className="stack gap-l settings cascade">
       <div>
         <h1>Atur</h1>
         <p className="soft">Begitu diganti, langsung kesimpan.</p>

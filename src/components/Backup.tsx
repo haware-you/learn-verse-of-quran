@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { GameState } from "../lib/game.ts";
 import { BackupLogin } from "./BackupLogin.tsx";
+import { Bone } from "./Skeleton.tsx";
 import type { BackupControls } from "./useBackup.ts";
 
 /** Google's own mark, in its own colours: their sign-in guidelines do not allow restyling it. */
@@ -51,7 +52,16 @@ const when = (t: number) =>
 
 export function BackupSection({ backup }: { backup: BackupControls }) {
   const [asking, setAsking] = useState(false);
-  if (!backup.available || backup.status === "loading") return null;
+  if (!backup.available) return null;
+  // Asking Google who is signed in can take a moment on the web.
+  if (backup.status === "loading")
+    return (
+      <section className="stack" aria-busy="true">
+        <h2>Cadangan</h2>
+        <Bone w="80%" h="1.125rem" />
+        <Bone w="100%" h="52px" r="16px" />
+      </section>
+    );
   return (
     <section className="stack" aria-labelledby="backup-title">
       <div>

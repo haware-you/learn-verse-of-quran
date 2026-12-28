@@ -4,7 +4,7 @@ Checked 27 December 2026. Google changes these rules, so confirm them in Play Co
 
 ## Before the first upload
 
-1. **The app ID is `com.hawareyou.murajaahku`.** It can never change after the first upload. To change it, edit `capacitor.config.ts`, delete
+1. **The app ID is `com.haqstudio.murajaahku`.** It can never change after the first upload. To change it, edit `capacitor.config.ts`, delete
    `android/`, run `npx cap add android`, then restore the icon, splash and signing changes
    from git.
 2. **Have someone who knows the Qur'an review it** on a real phone: the text, the word

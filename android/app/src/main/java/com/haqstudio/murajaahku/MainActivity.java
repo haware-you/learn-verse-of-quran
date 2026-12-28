@@ -1,4 +1,4 @@
-package com.hawareyou.murajaahku;
+package com.haqstudio.murajaahku;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

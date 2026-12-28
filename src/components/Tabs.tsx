@@ -1,11 +1,12 @@
-import { ChartNoAxesColumn, Lamp, Route, Settings2 } from "lucide-react";
+import { ChartNoAxesColumn, Languages, Lamp, Route, Settings2 } from "lucide-react";
 import { feel } from "../lib/feel.ts";
 
-export type Tab = "home" | "path" | "progress" | "settings";
+export type Tab = "home" | "path" | "words" | "progress" | "settings";
 
 const TABS = [
   { id: "home", label: "Main", Icon: Lamp },
   { id: "path", label: "Jalur", Icon: Route },
+  { id: "words", label: "Arti", Icon: Languages },
   { id: "progress", label: "Progres", Icon: ChartNoAxesColumn },
   { id: "settings", label: "Atur", Icon: Settings2 },
 ] as const;

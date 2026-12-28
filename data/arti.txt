@@ -1,0 +1,179 @@
+# Key words for the Arti game: surah:ayah:word (from 0) | kind | meaning | group
+# The meaning is copied from the Kemenag translation of the same verse; the build refuses anything else.
+# Kinds: n noun, v verb, a description, p people, s attribute of Allah. Wrong options share the kind.
+# Words in one group are too close in meaning to be offered against each other.
+114:1:1|v|aku berlindung|lindung
+114:1:3|n|manusia|makhluk
+114:2:0|n|raja|tuhan
+114:3:0|n|sembahan|tuhan
+114:4:1|n|kejahatan
+114:4:3|a|yang bersembunyi
+114:5:1|v|membisikkan
+114:5:3|n|dada|dada
+114:6:1|n|jin|makhluk
+113:1:3|n|subuh|waktu
+113:3:4|v|telah gelap gulita|malam
+113:4:4|n|buhul-buhul|tali
+113:5:2|p|orang yang dengki|benci
+112:1:3|s|Yang Maha Esa
+112:2:1|s|tempat meminta segala sesuatu
+112:3:1|v|beranak|anak
+112:3:3|v|diperanakkan|anak
+112:4:3|a|setara
+111:1:0|v|binasalah
+111:1:1|n|kedua tangan
+111:2:5|v|dia usahakan|usaha
+111:3:1|n|api
+111:4:0|n|istrinya
+111:4:2|n|kayu bakar
+111:5:1|n|lehernya
+111:5:2|n|tali|tali
+110:1:1|v|telah datang|datang
+110:1:2|n|pertolongan|tolong
+110:1:4|n|kemenangan|tolong
+110:2:0|v|engkau melihat|lihat
+110:2:2|v|masuk|datang
+110:2:4|n|agama
+110:2:6|a|berbondong-bondong
+110:3:0|v|bertasbihlah|ibadah
+110:3:3|v|mohonlah ampunan|ibadah
+110:3:6|s|Maha Penerima tobat
+109:1:2|p|orang-orang kafir
+109:3:4|v|aku sembah|ibadah
+108:1:1|v|Kami telah memberimu|beri
+108:1:2|n|nikmat yang banyak|nikmat
+108:2:0|v|laksanakanlah salat|ibadah
+108:2:2|v|berkurbanlah|ibadah
+108:3:1|p|orang-orang yang membencimu|benci
+108:3:3|a|yang terputus
+107:1:2|v|mendustakan
+107:2:2|v|menghardik
+107:2:3|p|anak yatim|lemah
+107:3:4|p|orang miskin|lemah
+107:4:1|p|orang yang salat
+107:5:4|a|yang lalai
+107:6:2|v|berbuat riya
+107:7:0|v|enggan|larang
+107:7:1|n|bantuan|tolong
+106:2:2|n|musim dingin
+106:2:3|n|musim panas
+106:3:1|n|Tuhan|tuhan
+106:3:3|n|rumah
+106:4:3|n|lapar
+106:4:6|n|rasa ketakutan
+105:2:2|n|tipu daya
+105:2:4|a|sia-sia
+105:3:0|v|Dia mengirimkan|turun
+105:3:2|n|burung
+105:4:1|n|batu|batu
+105:4:3|n|tanah liat yang dibakar|batu
+105:5:2|a|yang dimakan
+104:1:2|p|pengumpat|cela
+104:1:3|p|pencela|cela
+104:2:1|v|mengumpulkan
+104:2:2|n|harta
+104:2:3|v|menghitung-hitungnya
+104:3:0|v|mengira|tahu
+104:3:3|v|mengekalkannya
+104:6:2|a|yang dinyalakan|panas
+104:7:3|n|hati|dada
+104:8:2|a|ditutup rapat
+104:9:1|n|tiang-tiang
+104:9:2|a|yang panjang
+103:1:0|n|masa|waktu
+103:2:1|n|manusia|makhluk
+103:2:3|n|kerugian
+103:3:2|v|beriman
+103:3:4|n|kebajikan|baik
+103:3:5|v|saling menasihati
+103:3:6|n|kebenaran|baik
+103:3:8|n|kesabaran|baik
+102:1:0|v|telah melalaikan kamu
+102:1:1|n|bermegah-megahan
+102:2:2|n|kubur
+102:3:2|v|kamu akan mengetahui|tahu
+102:8:1|v|kamu benar-benar akan ditanya
+102:8:4|n|kenikmatan|nikmat
+101:1:0|n|hari Kiamat
+101:4:3|n|laron
+101:4:4|a|yang beterbangan
+101:5:1|n|gunung-gunung|gunung
+101:5:2|n|bulu
+101:6:2|a|berat
+101:6:3|n|timbangan
+101:7:2|n|kehidupan
+101:7:3|a|yang memuaskan
+101:8:2|a|ringan
+101:11:1|a|sangat panas|panas
+100:3:1|n|waktu pagi|waktu
+100:4:2|n|debu
+100:6:3|a|sangat ingkar
+100:8:1|n|cintanya
+100:11:4|s|Mahateliti
+99:1:2|n|bumi|bumi
+99:1:3|n|guncangan
+99:2:0|v|telah mengeluarkan
+99:4:2|n|beritanya
+99:6:5|n|amal perbuatannya|baik
+99:7:4|n|kebaikan|baik
+98:1:11|n|bukti yang nyata
+98:2:0|p|seorang Rasul
+98:2:4|n|lembaran-lembaran|kitab
+98:2:5|a|yang suci
+98:3:1|n|kitab-kitab|kitab
+98:6:15|n|makhluk|makhluk
+98:8:0|n|balasan|pahala
+98:8:3|n|surga
+98:8:8|n|sungai-sungai
+97:1:1|v|Kami telah menurunkannya|turun
+97:1:3|n|malam|waktu
+97:3:2|a|lebih baik
+97:3:5|n|bulan|waktu
+97:4:0|v|turun|turun
+97:4:1|p|para malaikat
+97:4:4|n|izin
+97:4:8|n|urusan
+97:5:4|n|fajar|waktu
+96:1:0|v|bacalah
+96:1:1|n|nama
+96:1:4|v|menciptakan
+96:2:3|n|segumpal darah
+96:3:2|s|Yang Mahamulia
+96:4:1|v|mengajar
+96:4:2|n|pena
+96:6:3|v|benar-benar melampaui batas
+96:9:2|v|melarang|larang
+96:10:0|p|seorang hamba
+96:12:1|v|menyuruh
+96:13:3|v|berpaling|tinggal
+96:14:4|v|melihat|lihat
+96:15:5|n|ubun-ubunnya
+96:19:3|v|sujudlah|ibadah
+96:19:4|v|dekatkanlah
+95:2:0|n|gunung|gunung
+95:3:1|n|negeri|bumi
+95:3:2|a|yang aman
+95:6:6|n|pahala|pahala
+94:1:1|v|kami telah melapangkan
+94:2:2|n|beban
+94:3:2|n|punggungmu
+94:4:0|v|kami tinggikan
+94:5:2|n|kesulitan
+94:5:3|n|kemudahan
+94:7:1|v|engkau telah selesai
+94:7:2|v|bekerja keras|usaha
+94:8:2|v|engkau berharap
+93:1:0|n|waktu duha|waktu
+93:2:2|v|telah sunyi|malam
+93:3:1|v|meninggalkan engkau|tinggal
+93:3:4|v|membencimu
+93:4:0|a|yang kemudian
+93:4:4|a|yang permulaan
+93:5:3|v|engkau menjadi puas
+93:6:3|v|Dia melindungi|lindung
+93:7:1|a|bingung
+93:8:1|a|kekurangan
+93:8:2|v|Dia memberikan kecukupan|beri
+93:10:1|p|orang yang meminta-minta|lemah
+93:11:1|n|nikmat|nikmat
+93:11:3|v|nyatakan

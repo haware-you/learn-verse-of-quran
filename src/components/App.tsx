@@ -13,10 +13,13 @@ import { ResultScreen } from "./ResultScreen.tsx";
 import { RoundScreen } from "./RoundScreen.tsx";
 import { SettingsScreen } from "./SettingsScreen.tsx";
 import { Tabs, type Tab } from "./Tabs.tsx";
+import { WordsScreen } from "./WordsScreen.tsx";
 import { useBackup } from "./useBackup.ts";
 
 type View = { name: "tab"; tab: Tab } | { name: "round" } | { name: "result"; scope: Scope; result: Result };
 const HOME: View = { name: "tab", tab: "home" };
+/** Where a round came from: Arti has its own tab, every other round starts from Main or the path. */
+const backFrom = (scope: Scope): View => (scope.mode === "meaning" ? { name: "tab", tab: "words" } : HOME);
 
 export default function App() {
   const [state, setState] = useState<GameState | null>(null);
@@ -61,7 +64,7 @@ export default function App() {
   back.current = () => {
     if (sheet !== null) setSheet(null);
     else if (view.name === "tab" && view.tab === "home") void Phone.exitApp();
-    else go(HOME);
+    else go(view.name === "tab" ? HOME : backFrom(scope));
   };
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
@@ -133,7 +136,7 @@ export default function App() {
         <RoundScreen
           state={state}
           onState={update}
-          onExit={() => go(HOME)}
+          onExit={() => go(backFrom(scope))}
           onResult={(result) => go({ name: "result", scope, result })}
         />
       </>
@@ -143,7 +146,7 @@ export default function App() {
     return (
       <>
         {alert}
-        <ResultScreen result={view.result} state={state} onAgain={() => start(view.scope)} onHome={() => go(HOME)} />
+        <ResultScreen result={view.result} state={state} onAgain={() => start(view.scope)} onHome={() => go(backFrom(view.scope))} scope={view.scope} />
       </>
     );
   }
@@ -162,6 +165,7 @@ export default function App() {
             onSheet={setSheet}
           />
         ) : null}
+        {view.tab === "words" ? <WordsScreen state={state} onStart={start} /> : null}
         {view.tab === "progress" ? <ProgressScreen state={state} /> : null}
         {view.tab === "settings" ? <SettingsScreen state={state} backup={backup} onChange={(patch) => update({ ...state, ...patch })} /> : null}
       </div>

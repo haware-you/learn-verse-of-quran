@@ -26,6 +26,7 @@ Node 24 is required (Capacitor CLI).
 - `firestore.rules`: who may read a backup. Publishing it is a manual step in the console.
 - `src/components/`: `App` holds state and moves between the onboarding, four tabs, the round
   and the result. `Tabs` is the floating notch. `Setup` is shared by onboarding and settings.
+- `data/arti.txt`: the words of the Arti game. Every meaning is copied from the Kemenag translation of its own verse, and the content build refuses any other. Arti stays out of mixed rounds and lanterns.
 - `src/styles/desktop.css`: the layout from 1024px wide (sidebar, two columns) and mouse hover. Phones never use it.
 - `src/styles/app.css`: all design tokens. One theme for day and night. Never animate, seam or
   strike through Qur'an text.

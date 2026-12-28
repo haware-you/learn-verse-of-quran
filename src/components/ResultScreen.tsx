@@ -1,25 +1,29 @@
 import { Star } from "lucide-react";
-import { nextKey, reference, surahName, verse } from "../lib/content.ts";
-import { progress, type GameState, type Result } from "../lib/game.ts";
+import { nextKey, questionById, reference, surahName, verse, wordOf } from "../lib/content.ts";
+import { progress, wordProgress, type GameState, type Result, type Scope } from "../lib/game.ts";
 import { localDay } from "../lib/storage.ts";
 import { CountUp } from "./CountUp.tsx";
 import { Guide } from "./Guide.tsx";
 import { Lantern } from "./Lantern.tsx";
+import { WordBar } from "./WordsScreen.tsx";
 
 const COLOURS = ["var(--sun)", "var(--patch)", "var(--felt)"];
 
 export function ResultScreen({
   result,
   state,
+  scope,
   onAgain,
   onHome,
 }: {
   result: Result;
   state: GameState;
+  scope: Scope;
   onAgain: () => void;
   onHome: () => void;
 }) {
   const p = progress(state, localDay());
+  const words = scope.mode === "meaning" ? wordProgress(state, localDay()) : null;
   const party = result.stars === 3 || result.leveledUp || result.goalReached;
   const title = result.leveledUp
     ? `Naik ke level ${p.level.level}!`
@@ -65,6 +69,7 @@ export function ResultScreen({
         </p>
       </section>
 
+      {words ? <WordBar known={words.known} total={words.total} /> : (
       <section className="felt stitched stack" aria-labelledby="light">
         <h2 id="light">Lentera di ronde ini</h2>
         <ul className="grid three center cascade">
@@ -82,6 +87,7 @@ export function ResultScreen({
           })}
         </ul>
       </section>
+      )}
 
       {result.missed.length ? (
         <section className="stack" aria-labelledby="missed" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
@@ -90,13 +96,13 @@ export function ResultScreen({
             <p className="soft small">Besok soal ini muncul lagi.</p>
           </div>
           <ul className="stack" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
-            {result.missed.map(({ type, key }) => (
-              <li key={type + key} className="sheet">
+            {result.missed.map(({ id, type, key }) => (
+              <li key={id} className="sheet">
                 <p className="small strong">{reference(key)}</p>
                 <p className="arabic-sm" lang="ar">
-                  {verse(key).ar}
+                  {type === "mean" ? wordOf(questionById.get(id)!) : verse(key).ar}
                 </p>
-                <p className="small muted">{verse(key).id}</p>
+                <p className={type === "mean" ? "strong" : "small muted"}>{type === "mean" ? questionById.get(id)!.word!.meaning : verse(key).id}</p>
                 {type === "next" ? (
                   <>
                     <p className="small strong" style={{ marginTop: "0.75rem" }}>

@@ -64,13 +64,30 @@ for (const f of [...juz].reverse()) {
   });
 }
 
+/** Key words for the Arti game. Every meaning must stand, whole, in the translation of its own verse. */
+const words = readFileSync(new URL("../data/arti.txt", import.meta.url), "utf8")
+  .split("\n")
+  .filter((line) => line && !line.startsWith("#"))
+  .map((line) => {
+    const [ref, kind, meaning, group] = line.split("|");
+    const [s, a, i] = ref.split(":").map(Number);
+    const v = juz.find((f) => f.surah === s)?.verses[a - 1];
+    if (!v?.ar.trim().split(/\s+/)[i]) throw new Error(`No word at ${ref}`);
+    if (!"nvaps".includes(kind) || kind.length !== 1) throw new Error(`Unknown kind at ${ref}`);
+    const text = ` ${v.id.toLowerCase().replace(/[^\p{L}-]+/gu, " ")} `;
+    if (!text.includes(` ${meaning.toLowerCase()} `)) throw new Error(`"${meaning}" is not in the translation of ${ref}: ${v.id}`);
+    return { k: `${s}:${a}`, i, t: kind, id: meaning, ...(group && { g: group }) };
+  });
+if (new Set(words.map((w) => `${w.k}:${w.i}`)).size !== words.length) throw new Error("A word is listed twice");
+
 const out = {
   surahs: juz.map((f) => ({ n: f.surah, name: f.transliteration, ar: f.name })),
   verses: juz.flatMap((f) => f.verses.map((v) => ({ s: f.surah, a: v.ayah, ar: v.ar.trim(), id: v.id }))),
   questions,
+  words,
 };
 writeFileSync(new URL("../src/data/content.json", import.meta.url), JSON.stringify(out) + "\n");
 const count = (t: string) => questions.filter((q) => q.startsWith(t)).length;
 console.log(
-  `${out.verses.length} verses. Questions: surah ${count("surah|")}, next ${count("next|")}, order ${count("order|")}`,
+  `${out.verses.length} verses. Questions: surah ${count("surah|")}, next ${count("next|")}, order ${count("order|")}. Words: ${words.length}`,
 );

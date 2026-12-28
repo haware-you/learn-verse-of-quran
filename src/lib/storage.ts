@@ -1,6 +1,6 @@
 import { Preferences } from "@capacitor/preferences";
 import { questionById, verses } from "./content.ts";
-import { emptyState, type GameState, type Round } from "./game.ts";
+import { correctOption, emptyState, type GameState, type Round } from "./game.ts";
 
 /**
  * Progress lives on the device only, as one JSON value: SharedPreferences on Android,
@@ -33,7 +33,7 @@ function playable(round: Round): boolean {
   return round.items.every((it) => {
     const q = questionById.get(it.id);
     if (!q) return false;
-    if (q.type !== "order") return true;
+    if (q.type !== "order") return it.options.includes(correctOption(q));
     return [...it.options].sort().join(" ") === [...verses.get(q.key)!.words].sort().join(" ");
   });
 }

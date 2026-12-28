@@ -1,6 +1,6 @@
 import { Check, Flame, Lightbulb, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { lengthOf, questionById, reference, surahName, verse, type Question } from "../lib/content.ts";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { lengthOf, questionById, reference, surahName, verse, type Question, wordOf } from "../lib/content.ts";
 import {
   answer,
   canHint,
@@ -21,7 +21,7 @@ import { Guide, GuideSays } from "./Guide.tsx";
 
 type Shown = { round: Round; item: Item; question: Question; step: Step };
 
-const TITLES = { surah: "Ini surah apa?", next: "Ayat berikutnya yang mana?", order: "Susun ayatnya" };
+const TITLES = { surah: "Ini surah apa?", next: "Ayat berikutnya yang mana?", order: "Susun ayatnya", mean: "Apa arti kata ini?" };
 
 function shownFrom(round: Round | null): Shown | null {
   const step = round && currentStep(round);
@@ -156,7 +156,14 @@ export function RoundScreen({
                   </span>
                 ) : null}
               </div>
-              {!outcome.correct && question.type !== "surah" ? (
+              {question.type === "mean" ? (
+                <p className="row wrap" style={{ gap: "0.5rem 0.75rem" }}>
+                  <span className="arabic-sm" lang="ar">
+                    {wordOf(question)}
+                  </span>
+                  <strong>{question.word!.meaning}</strong>
+                </p>
+              ) : !outcome.correct && question.type !== "surah" ? (
                 <p className="arabic-sm" lang="ar" data-length={lengthOf(answerKey)}>
                   {verse(answerKey).ar}
                 </p>
@@ -213,10 +220,17 @@ function ChoiceQuestion({
     <>
       <div className="sheet">
         <p className="arabic" lang="ar" data-length={lengthOf(question.key)}>
-          {verse(question.key).ar}
+          {question.type === "mean"
+            ? verse(question.key).words.map((w, i) => (
+                <Fragment key={i}>
+                  {i ? " " : ""}
+                  {i === question.word!.at ? <mark>{w}</mark> : w}
+                </Fragment>
+              ))
+            : verse(question.key).ar}
         </p>
       </div>
-      <ol className={question.type === "surah" ? "stack options cascade" : "stack options"} style={{ "--gap": "0.625rem" } as React.CSSProperties}>
+      <ol className={question.type === "next" ? "stack options" : "stack options cascade"} style={{ "--gap": "0.625rem" } as React.CSSProperties}>
         {item.options.map((o, i) => {
           const removed = item.hinted.includes(i);
           const state = removed
@@ -234,8 +248,8 @@ function ChoiceQuestion({
                 type="button"
                 className="tile"
                 data-state={state}
-                // Only a surah name may move. A verse in an option stays still and its frame glows.
-                data-moves={question.type === "surah"}
+                // Only a surah name or a meaning may move. A verse in an option stays still and its frame glows.
+                data-moves={question.type !== "next"}
                 aria-disabled={removed || answered}
                 onClick={() => !removed && !answered && onSubmit([i])}
               >
@@ -248,7 +262,7 @@ function ChoiceQuestion({
                       {verse(o).ar}
                     </span>
                   ) : (
-                    surahName.get(Number(o))
+                    question.type === "mean" ? o : surahName.get(Number(o))
                   )}
                   {answered && question.type === "next" ? (
                     <span className="small" style={{ display: "block" }}>

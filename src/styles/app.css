@@ -90,6 +90,9 @@ h3 { font-size: 0.9375rem; }
 .arabic-sm[data-length="long"] { font-size: 1.3rem; line-height: 1.85; }
 .arabic-sm[data-length="longest"] { font-size: 1.2rem; line-height: 1.8; }
 
+/* The word being asked about: marked with colour alone, so the verse itself is unchanged. */
+mark { background: #fbe0a6; color: inherit; border-radius: 8px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
 /* 1rem or more, or iPhones zoom the page when the field is focused. */
 .field {
   width: 100%;
@@ -296,7 +299,7 @@ h1:focus { outline: none; }
 .tabs-button::after { content: ""; position: absolute; inset: 4px; border: 2px dashed #fff; border-radius: inherit; opacity: 0.6; }
 @keyframes hop { 0% { transform: translateY(0) scale(1); } 45% { transform: translateY(-20px) scale(1.06, 0.96); } 80% { transform: translateY(3px) scale(0.97, 1.03); } 100% { transform: none; } }
 .hop { animation: hop 420ms ease-out; }
-.tabs ul { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+.tabs ul { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
 .brand { display: none; }
 .tab { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.25rem; padding: 0 0 0.625rem; font-size: 0.75rem; font-weight: 600; border-radius: 28px; }
 .tab svg { transition: opacity 160ms; }

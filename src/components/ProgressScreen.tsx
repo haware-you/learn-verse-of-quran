@@ -1,5 +1,5 @@
 import { Lock, Sparkles } from "lucide-react";
-import { reference, surahName, verse } from "../lib/content.ts";
+import { reference, surahName, verse, wordOf } from "../lib/content.ts";
 import { mixUps, progress, type GameState } from "../lib/game.ts";
 import { localDay } from "../lib/storage.ts";
 
@@ -32,11 +32,13 @@ export function ProgressScreen({ state }: { state: GameState }) {
             {mixed.map(({ question, given, times }) => (
               <li key={question.id + given} className="sheet">
                 <p className="arabic-sm" lang="ar">
-                  {verse(question.key).ar}
+                  {question.type === "mean" ? wordOf(question) : verse(question.key).ar}
                 </p>
                 <p className="small">
                   <strong>{reference(question.key)}</strong>
-                  {question.type === "surah"
+                  {question.type === "mean"
+                    ? `, artinya ${question.word!.meaning}, tapi kamu jawabnya ${given}`
+                    : question.type === "surah"
                     ? `, tapi kamu jawabnya ${surahName.get(Number(given))}`
                     : `, lanjutannya tertukar dengan ${reference(given)}`}
                   {times > 1 ? ` (${times} kali)` : ""}

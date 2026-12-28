@@ -12,8 +12,10 @@ export function Home({ state, onStart }: { state: GameState; onStart: (scope: Sc
   const p = progress(state, localDay());
   const now = currentSurah(state);
   const lantern = p.surahs.find((s) => s.n === now)!;
-  const step = state.open && currentStep(state.open);
-  const { scope } = state.open ?? { scope: MIX };
+  // An unfinished Arti round waits on its own tab.
+  const open = state.open?.scope.mode === "meaning" ? null : state.open;
+  const step = open && currentStep(open);
+  const { scope } = open ?? { scope: MIX };
 
   const line = step
     ? `Tadi sampai soal ${step.position}${scope.surah ? ` di ${surahName.get(scope.surah)}` : ""}. Lanjut, yuk.`
@@ -65,7 +67,7 @@ export function Home({ state, onStart }: { state: GameState; onStart: (scope: Sc
       </GuideSays>
 
       <div className="stack center" style={{ "--gap": "1rem" } as React.CSSProperties}>
-        <button type="button" className="btn huge" onClick={() => onStart(state.open ? scope : MIX)}>
+        <button type="button" className="btn huge" onClick={() => onStart(scope)}>
           <Play size={26} aria-hidden="true" />
           {step ? "Lanjut main" : "Main"}
         </button>

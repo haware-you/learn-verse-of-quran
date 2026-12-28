@@ -1,9 +1,11 @@
 import raw from "../data/content.json";
 import { plainArabic } from "./arabic.ts";
 
-export type Mode = "guess" | "puzzle";
-export type QuestionType = "surah" | "next" | "order";
-export type Question = { id: string; type: QuestionType; key: string; surah: number };
+export type Mode = "guess" | "puzzle" | "meaning";
+export type QuestionType = "surah" | "next" | "order" | "mean";
+/** `word` is set for "mean" only: which word of the verse, and what it means there. */
+export type Question = { id: string; type: QuestionType; key: string; surah: number; word?: Word };
+export type Word = { at: number; meaning: string; kind: string; group?: string };
 export type Verse = { key: string; s: number; a: number; ar: string; id: string; plain: string; words: string[] };
 
 /** From An-Nas backwards, the order in which these surahs are usually learned. */
@@ -22,9 +24,22 @@ export const questions: Question[] = raw.questions.map((id) => {
   const [type, key] = id.split("|");
   return { id, type: type as QuestionType, key, surah: Number(key.split(":")[0]) };
 });
-export const questionById = new Map(questions.map((q) => [q.id, q]));
+/**
+ * The Arti game: what a key word means. Kept apart from `questions`, so it never appears in
+ * the other rounds and never changes how full a lantern is.
+ */
+export const vocabulary: (Question & { word: Word })[] = raw.words.map((w) => ({
+  id: `mean|${w.k}|${w.i}`,
+  type: "mean",
+  key: w.k,
+  surah: Number(w.k.split(":")[0]),
+  word: { at: w.i, meaning: w.id, kind: w.t, group: (w as { g?: string }).g },
+}));
+export const questionById = new Map([...questions, ...vocabulary].map((q) => [q.id, q]));
 
-export const modeOf = (t: QuestionType): Mode => (t === "order" ? "puzzle" : "guess");
+export const modeOf = (t: QuestionType): Mode => (t === "mean" ? "meaning" : t === "order" ? "puzzle" : "guess");
+/** The Arabic of the word a "mean" question asks about. */
+export const wordOf = (q: Question): string => verse(q.key).words[q.word!.at];
 
 export function verse(key: string): Verse {
   const v = verses.get(key);

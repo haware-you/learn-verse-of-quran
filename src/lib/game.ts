@@ -12,9 +12,11 @@ import {
   surahName,
   verse,
   verses,
+  vocabulary,
   type Mode,
   type Question,
   type QuestionType,
+  type Word,
 } from "./content.ts";
 import {
   badgesFor,
@@ -30,7 +32,7 @@ import {
 } from "./rules.ts";
 
 export type Item = {
-  /** Question id, `type|surah:ayah`. */
+  /** Question id, `type|surah:ayah`, and for a word its place in the verse. */
   id: string;
   /** Surah numbers, verse keys, or the shuffled words of the verse. */
   options: string[];
@@ -46,7 +48,7 @@ export type Answer = {
   /** This answer added light to the surah's lantern. */
   lit: boolean;
 };
-/** What a round is dealt from: everything, one game, or one surah. */
+/** What a round is dealt from: the verse games together, one game, or one surah. "mix" never includes Arti. */
 export type Scope = { mode: Mode | "mix"; surah: number | null };
 export type Round = { scope: Scope; items: Item[]; answers: Answer[]; hints: number };
 export type Memory = {
@@ -112,13 +114,32 @@ function shuffle<T>(xs: T[], rand: Rand): T[] {
 /* -------------------------------------------------------------- dealing */
 
 export const correctOption = (q: Question): string =>
-  q.type === "surah" ? String(q.surah) : nextKey(q.key);
+  q.type === "mean" ? q.word!.meaning : q.type === "surah" ? String(q.surah) : nextKey(q.key);
+
+/** Small words that two meanings may share without being alike. */
+const COMMON = new Set("yang orang orang-orang telah akan kamu kami aku dia engkau seorang benar-benar maha sangat musim".split(" "));
+function tooClose(a: Word, b: Word): boolean {
+  if (a.group && a.group === b.group) return true;
+  const words = new Set(a.meaning.toLowerCase().split(" ").filter((w) => !COMMON.has(w)));
+  return b.meaning.toLowerCase().split(" ").some((w) => words.has(w));
+}
 
 /**
  * Three wrong options that are plausible: near by, similar in length, same ending. They stay
  * in the same juz, or a player who has only learned one of them could rule them out.
  */
 function distractors(q: Question, rand: Rand): string[] {
+  if (q.type === "mean") {
+    // Same kind of word and about as long, but never close enough in meaning to be right too.
+    const word = q.word!;
+    const out = new Set<string>();
+    const ranked = vocabulary
+      .filter((v) => v.word.kind === word.kind && !tooClose(v.word, word))
+      .map((v) => ({ meaning: v.word.meaning, rank: Math.abs(v.word.meaning.length - word.meaning.length) / 4 + rand() * 6 }))
+      .sort((a, b) => a.rank - b.rank);
+    for (const { meaning } of ranked) if (out.size < 3) out.add(meaning);
+    return [...out];
+  }
   if (q.type === "surah") {
     return [...surahName.keys()]
       .filter((s) => s !== q.surah && juzOf(s) === juzOf(q.surah))
@@ -192,8 +213,21 @@ function window(state: GameState, fresh: Question[]): Set<number> {
   return new Set([...state.known.filter((n) => left.has(n)), ...(next ? [next] : [])]);
 }
 
+/** New words come in path order, from a small group, so the first rounds stay in the shortest surahs. */
+const NEW_WORDS = 10;
+function pickWords(state: GameState, today: string, rand: Rand): Question[] {
+  const due = vocabulary
+    .filter((q) => state.memory[q.id]?.dueOn <= today)
+    .sort((a, b) => state.memory[a.id].dueOn.localeCompare(state.memory[b.id].dueOn));
+  const fresh = vocabulary.filter((q) => !state.memory[q.id]).slice(0, NEW_WORDS);
+  // One place is always for a new word: otherwise, at one round a day, reviews would crowd out the last ones.
+  const queue = new Set([...due.slice(0, ROUND_SIZE - 1), ...shuffle(fresh, rand).slice(0, 1), ...due, ...shuffle(fresh, rand), ...shuffle(vocabulary, rand)]);
+  return shuffle([...queue].slice(0, ROUND_SIZE), rand);
+}
+
 /** Due reviews first, then new questions, then free practice. */
 export function pickQuestions(state: GameState, scope: Scope, today: string, rand: Rand): Question[] {
+  if (scope.mode === "meaning") return pickWords(state, today, rand);
   const pool = questions.filter(
     (q) =>
       (scope.mode === "mix" || modeOf(q.type) === scope.mode) &&
@@ -282,7 +316,7 @@ export type Result = {
   goalReached: boolean;
   /** Surahs in this round, and how many questions gained light. */
   lanterns: { surah: number; gained: number }[];
-  missed: { type: QuestionType; key: string }[];
+  missed: { id: string; type: QuestionType; key: string }[];
 };
 export type Outcome = {
   state: GameState;
@@ -379,8 +413,8 @@ export function answer(state: GameState, choice: number[], today: string): Outco
         gained: answers.filter((a) => a.lit && surahs[a.item] === surah).length,
       })),
       missed: missed.map((a) => {
-        const { type, key } = questionById.get(round.items[a.item].id)!;
-        return { type, key };
+        const { id, type, key } = questionById.get(round.items[a.item].id)!;
+        return { id, type, key };
       }),
     },
   };
@@ -447,6 +481,17 @@ export function progress(state: GameState, today: string) {
       strongSurahs: map.filter((s) => s.strong === s.total).length,
       daysThisMonth,
     }),
+  };
+}
+
+/** The Arti game on its own: how many words are known, and every word met so far. */
+export function wordProgress(state: GameState, today: string) {
+  const met = vocabulary.filter((q) => state.memory[q.id]);
+  return {
+    total: vocabulary.length,
+    known: met.filter((q) => isLit(state.memory[q.id])).length,
+    due: met.filter((q) => state.memory[q.id].dueOn <= today).length,
+    met: met.map((q) => ({ question: q, known: isLit(state.memory[q.id]) })),
   };
 }
 

@@ -14,14 +14,14 @@
 
   /* The notch, turned on its side: the dip is in the right edge and slides up and down. */
   .brand { display: block; position: fixed; z-index: 10; top: 2.5rem; left: var(--edge); width: var(--side); text-align: center; font-size: 1.0625rem; }
-  .tabs { inset: 5.5rem auto auto var(--edge); width: var(--side); max-width: none; height: 280px; margin: 0; --y: calc(44px + 64px * var(--at)); }
+  .tabs { inset: 5.5rem auto auto var(--edge); width: var(--side); max-width: none; height: 344px; margin: 0; --y: calc(44px + 64px * var(--at)); }
   .tabs-strip { left: 0; right: 0; top: calc(var(--y) - 52px); bottom: auto; height: 104px; display: block; transition: top var(--slide); background: linear-gradient(var(--felt), var(--felt)) no-repeat 0 0 / calc(100% - 71px) 100%; }
   .tabs-strip svg { position: absolute; top: 16px; right: -16px; margin: 0; transform: rotate(90deg); }
-  .tabs-strip::before, .tabs-strip::after { left: 0; right: 0; width: auto; height: 320px; }
+  .tabs-strip::before, .tabs-strip::after { left: 0; right: 0; width: auto; height: 400px; }
   .tabs-strip::before { top: auto; bottom: calc(100% - 1px); }
   .tabs-strip::after { bottom: auto; top: calc(100% - 1px); }
   .tabs-button { top: calc(var(--y) - 27px); left: auto; right: -22px; transition: top var(--slide); }
-  .tabs ul { inset: 12px 0; grid-template-columns: 1fr; grid-template-rows: repeat(4, 64px); }
+  .tabs ul { inset: 12px 0; grid-template-columns: 1fr; grid-template-rows: repeat(5, 64px); }
   .tab { flex-direction: row; justify-content: flex-start; gap: 0.875rem; padding: 0 1.25rem; font-size: 1rem; }
   /* The label keeps its icon here: the button is at the far edge. */
   .tab[aria-current="page"] svg { opacity: 1; }

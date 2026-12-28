@@ -75,6 +75,8 @@ The page promises this within 30 days.
 
 - Project `murajaahku-14dad`, Firestore in Jakarta. `android/app/google-services.json` holds
   identifiers, not secrets: access is decided by the rules.
+- **Web sign-in works only on addresses listed** under Authentication > Settings > Authorized domains.
+  Add `murajaahku.vercel.app`, and any later address.
 - **Rules:** paste `firestore.rules` in the console after every change to it.
 - **Sign-in works only for builds whose signing key is registered** under Project settings > Your
   apps > SHA-1. Add the upload key, and after the first upload the Play App Signing key too. The

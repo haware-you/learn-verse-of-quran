@@ -69,6 +69,27 @@ describe.each([["memory", memoryCloud], ...(EMULATOR ? [["emulator", () => real(
     // A choice made on old information is refused.
     await expect(b.keepPhone(uid, played(1), o.revision)).rejects.toMatchObject({ problem: "changed" });
   });
+  it("picks up what another device played, only with nothing unsaved here", async () => {
+    const a = phone(api);
+    const b = phone(api);
+    await a.sync(uid, played(4));
+    await b.sync(uid, emptyState());
+    expect((await a.sync(uid, played(4), () => true)).kind).toBe("saved");
+    await b.sync(uid, played(6));
+    // An answer given while waiting is never replaced, and the newer backup still gets noticed.
+    expect((await a.sync(uid, played(4), () => false)).kind).toBe("saved");
+    expect((await a.sync(uid, played(5), () => true)).kind).toBe("choose");
+    expect(await a.sync(uid, played(4), () => true)).toMatchObject({ kind: "restore", state: { rounds: 6 } });
+    // From then on it saves on top of the other device's progress.
+    expect((await a.sync(uid, played(7))).kind).toBe("saved");
+  });
+  it("does not bring back a backup deleted on another device", async () => {
+    const a = phone(api);
+    await a.sync(uid, played(4));
+    await phone(api).erase(uid);
+    expect((await a.sync(uid, played(4), () => true)).kind).toBe("saved");
+    expect(await api.read(uid)).toBeNull();
+  });
   it("treats a save whose answer got lost as saved", async () => {
     await phone(api).sync(uid, played(4));
     expect((await phone(api).sync(uid, played(4))).kind).toBe("saved");

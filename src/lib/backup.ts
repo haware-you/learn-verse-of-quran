@@ -11,6 +11,8 @@ import { parseState } from "./storage.ts";
  */
 export type Player = { uid: string; email: string };
 export interface Accounts {
+  /** Gets the account picker ready, so it can open straight after a tap. */
+  prepare(): Promise<void>;
   current(): Promise<Player | null>;
   /** Null when the player closed the account picker. */
   signIn(): Promise<Player | null>;
@@ -58,12 +60,26 @@ export function backups(cloud: Cloud, links: LinkStore, now = () => Date.now()) 
     return { kind: "choose", theirs, revision: found.revision };
   }
 
-  /** Saves this phone's progress, or says why that needs the player first. */
-  async function sync(uid: string, state: GameState): Promise<Outcome> {
+  /**
+   * Another device may have played on since this one was last open. With nothing unsaved here,
+   * its progress is simply newer, so it is taken over without asking.
+   * `untouched` is asked last: an answer given while waiting must not be lost.
+   */
+  async function pull(uid: string, link: Link, untouched: () => boolean): Promise<Outcome> {
+    const found = await cloud.read(uid);
+    if (!found || found.revision === link.revision) return { kind: "saved", link };
+    const theirs = parseState(found.state);
+    if (!theirs) return { kind: "newer" };
+    if (!untouched()) return { kind: "saved", link };
+    return { kind: "restore", state: theirs, link: await remember(uid, found.revision, JSON.stringify(theirs)) };
+  }
+
+  /** Saves this phone's progress, or says why that needs the player first. `untouched` also looks for newer progress. */
+  async function sync(uid: string, state: GameState, untouched?: () => boolean): Promise<Outcome> {
     const link = await links.get();
     if (!link || link.uid !== uid) return compare(uid, state);
     const text = JSON.stringify(state);
-    if (link.saved === fingerprint(text)) return { kind: "saved", link };
+    if (link.saved === fingerprint(text)) return untouched ? pull(uid, link, untouched) : { kind: "saved", link };
     try {
       return { kind: "saved", link: await remember(uid, await cloud.write(uid, text, link.revision), text) };
     } catch (e) {

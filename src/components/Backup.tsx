@@ -28,6 +28,7 @@ const PROBLEMS = {
   offline: "Belum bisa nyambung. Cek internet kamu, nanti dicoba lagi otomatis.",
   failed: "Belum berhasil. Coba lagi sebentar lagi, ya.",
   "other-account": "Akunnya beda, jadi nggak ada yang dihapus. Masuk lagi pakai akun yang tadi.",
+  blocked: "Browsermu nahan jendela Google. Izinin pop-up buat situs ini, terus coba lagi.",
   "half-deleted": "Cadangannya udah dihapus, tapi akunnya belum. Masuk lagi, terus hapus sekali lagi.",
 };
 export function BackupProblem({ backup }: { backup: BackupControls }) {
@@ -57,7 +58,7 @@ export function BackupSection({ backup }: { backup: BackupControls }) {
         <h2 id="backup-title">Cadangan</h2>
         <p className="soft small">
           {backup.status === "off"
-            ? "Simpan progres ke akun Google, biar aman kalau ganti HP. Nggak wajib."
+            ? "Simpan progres ke akun Google, biar bisa lanjut di HP atau laptop lain. Nggak wajib."
             : "Kesimpan otomatis tiap selesai sesi."}
         </p>
       </div>
@@ -84,7 +85,7 @@ export function BackupSection({ backup }: { backup: BackupControls }) {
           </div>
           {asking ? (
             <div className="stack" role="group" aria-label="Hapus cadangan dan akun">
-              <p>Hapus cadangan dan akunmu dari server? Progres di HP ini tetap ada.</p>
+              <p>Hapus cadangan dan akunmu dari server? Progres di perangkat ini tetap ada.</p>
               <div className="grid two">
                 <button type="button" className="quiet" onClick={() => setAsking(false)}>
                   Batal
@@ -123,7 +124,7 @@ export function BackupChoice({ backup, state }: { backup: BackupControls; state:
     <section className="felt stack choice" aria-labelledby="choice-title">
       <div>
         <h2 id="choice-title">Progresmu ada dua</h2>
-        <p className="small">Yang di cadangan beda sama yang di HP ini. Mau lanjut pakai yang mana? Yang satunya bakal diganti.</p>
+        <p className="small">Yang di cadangan beda sama yang di sini. Mau lanjut pakai yang mana? Yang satunya bakal diganti.</p>
       </div>
       <button type="button" className="option" disabled={backup.busy} onClick={() => void backup.choose("backup")}>
         <span>
@@ -135,7 +136,7 @@ export function BackupChoice({ backup, state }: { backup: BackupControls; state:
       </button>
       <button type="button" className="option" disabled={backup.busy} onClick={() => void backup.choose("phone")}>
         <span>
-          <span className="strong">Pakai yang di HP ini</span>
+          <span className="strong">Pakai yang di sini</span>
           <span className="small muted" style={{ display: "block" }}>
             {sum(state)}
           </span>

@@ -92,7 +92,7 @@ export function Onboarding({ backup, onDone }: { backup: BackupControls; onDone:
           {backup.status === "on" && !backup.busy && !backup.problem ? (
             <p role="status">Belum ada cadangan di akun ini. Mulai dari awal aja, ya. Progresmu nanti kesimpan otomatis.</p>
           ) : (
-            <BackupLogin backup={backup} invite="Pernah main di HP lain? Ambil lagi progresmu." />
+            <BackupLogin backup={backup} invite="Pernah main di perangkat lain? Ambil lagi progresmu." />
           )}
         </div>
       ) : null}

@@ -1,6 +1,6 @@
 import { App as Phone } from "@capacitor/app";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { accounts, ageStore, backup, canBackUp } from "../lib/account.ts";
+import { accounts, ageStore, backup, canBackUp, needsOwnTap } from "../lib/account.ts";
 import { checkAge, CLOSED_MS, isAdult, isClosed, type AgeMemory } from "../lib/age.ts";
 import type { Outcome, Player } from "../lib/backup.ts";
 import { CloudError } from "../lib/cloud.ts";
@@ -8,7 +8,7 @@ import type { GameState } from "../lib/game.ts";
 import { setAside } from "../lib/storage.ts";
 
 type Status = "loading" | "off" | "on" | "choose" | "newer";
-type Problem = null | "offline" | "failed" | "other-account" | "half-deleted";
+type Problem = null | "offline" | "failed" | "other-account" | "half-deleted" | "blocked";
 /** A burst of changes in Atur becomes one save. */
 const WAIT_MS = 1500;
 
@@ -40,7 +40,7 @@ export function useBackup(state: GameState | null, onRestore: (state: GameState)
       } catch (e) {
         const { code, message } = e as { code?: string; message?: string };
         setDetail((code || message || String(e)).slice(0, 90));
-        setProblem(e instanceof CloudError && e.problem !== "denied" ? "offline" : "failed");
+        setProblem(code === "auth/popup-blocked" ? "blocked" : e instanceof CloudError && e.problem !== "denied" ? "offline" : "failed");
       } finally {
         setBusy(false);
       }
@@ -76,9 +76,10 @@ export function useBackup(state: GameState | null, onRestore: (state: GameState)
   );
 
   const save = useCallback(
-    () =>
+    (look = false) =>
       run(async () => {
-        if (active.current && latest.current) apply(await backup.sync(active.current.uid, latest.current));
+        const mine = latest.current;
+        if (active.current && mine) apply(await backup.sync(active.current.uid, mine, look ? () => latest.current === mine : undefined));
       }),
     [run, apply],
   );
@@ -103,13 +104,13 @@ export function useBackup(state: GameState | null, onRestore: (state: GameState)
         active.current = p;
         setPlayer(p);
         setStatus("on");
-        void save();
+        void save(true);
       } catch {
         off();
       }
     })();
     // The save that failed for lack of a connection gets another try.
-    const retry = () => void save();
+    const retry = () => void save(true);
     window.addEventListener("online", retry);
     const resumed = Phone.addListener("resume", retry);
     return () => {
@@ -136,6 +137,9 @@ export function useBackup(state: GameState | null, onRestore: (state: GameState)
       if (answer === "minor") await rememberAge({ answer, until: Date.now() + CLOSED_MS });
       return answer;
     },
+    needsOwnTap,
+    /** Loads the sign-in code. Only call this for an adult. */
+    prepare: () => run(() => accounts.prepare()),
     status,
     player,
     busy,

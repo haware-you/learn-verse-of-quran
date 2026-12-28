@@ -1,0 +1,31 @@
+# Teks Play Store (Indonesia)
+
+## Judul (maks. 30 karakter)
+
+MurajaahKu: Game Ayat & Puzzle
+
+## Deskripsi singkat (maks. 80 karakter)
+
+Tebak surah, sambung ayat, dan susun kata dari Juz 29 dan 30. Tanpa iklan.
+
+## Deskripsi lengkap (maks. 4000 karakter)
+
+MurajaahKu bantu kamu mengulang hafalan Juz 29 dan 30 lewat ronde pendek. Satu ronde isinya 5 soal, tanpa timer.
+
+CARA MAINNYA
+• Tebak: baca ayatnya, lalu pilih nama surahnya atau ayat berikutnya.
+• Susun: urutkan kata-kata sampai jadi ayat yang utuh.
+
+YANG BIKIN BEDA
+• 48 surah jadi 48 lentera. Makin banyak jawaban benar, makin terang.
+• Soal yang salah muncul lagi di akhir ronde, lalu di hari-hari berikutnya.
+• Poin nggak pernah berkurang, dan kamu nggak akan terkunci gara-gara salah.
+• Kamu bisa pilih sendiri surah yang mau diulang.
+• Ada terjemahan bahasa Indonesia.
+
+TENANG DIPAKAI
+• Bisa dimainkan tanpa internet dan tanpa akun.
+• Nggak ada iklan.
+• Cadangan ke akun Google bersifat opsional, untuk usia 18 tahun ke atas.
+
+MurajaahKu adalah alat bantu mengulang, bukan pengganti guru. Untuk bacaan dan tajwid, tetap belajar dengan guru, ya.

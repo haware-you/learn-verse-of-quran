@@ -40,7 +40,7 @@ For every later upload, raise `versionCode` in `android/app/build.gradle` by one
 
 - **Title:** `MurajaahKu: Game Ayat & Puzzle`, exactly the 30 characters Google allows. The phone shows `MurajaahKu`.
   [Source](https://support.google.com/googleplay/android-developer/answer/9898842)
-- Icon, banner and screenshots are in `store/`.
+- Icon, banner, screenshots and the text to paste (`listing-id.md`) are in `store/`.
 - Privacy policy: the public address of `/privasi.html` on the deployed site.
 - Data safety form: with the optional Google backup the app collects name, email address, user ID
   and app activity (progress). Optional, for app functionality and account management, encrypted

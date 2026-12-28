@@ -17,7 +17,7 @@ export function SettingsScreen({
 }) {
   const [name, setName] = useState(state.name);
   return (
-    <div className="stack gap-l">
+    <div className="stack gap-l settings">
       <div>
         <h1>Atur</h1>
         <p className="soft">Begitu diganti, langsung kesimpan.</p>
@@ -47,14 +47,14 @@ export function SettingsScreen({
         <h2 id="goal-title">Target harian</h2>
         <GoalPicker goal={state.goal} onGoal={(goal) => onChange({ goal })} />
       </section>
-      <section className="stack" aria-labelledby="known-title">
+      <section className="stack known" aria-labelledby="known-title">
         <div>
           <h2 id="known-title">Surah yang udah hafal</h2>
           <p className="soft small">Kepakai mulai ronde berikutnya.</p>
         </div>
         <KnownPicker known={state.known} onKnown={(known) => onChange({ known })} />
       </section>
-      <section>
+      <section className="vibration">
         <button
           type="button"
           role="switch"

@@ -30,7 +30,7 @@ export function Home({ state, onStart }: { state: GameState; onStart: (scope: Sc
   const pose: Pose = !step && p.today >= state.goal ? "calm" : !step && p.due > 0 ? "think" : "explain";
 
   return (
-    <div className="stack" style={{ "--gap": "1.25rem" } as React.CSSProperties}>
+    <div className="stack home" style={{ "--gap": "1.25rem" } as React.CSSProperties}>
       <header className="row between">
         <p className="display" style={{ fontSize: "1rem" }}>
           Level {p.level.level}
@@ -46,7 +46,7 @@ export function Home({ state, onStart }: { state: GameState; onStart: (scope: Sc
         </p>
       </header>
 
-      <section className="center stack" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
+      <section className="hero center stack" style={{ "--gap": "0.75rem" } as React.CSSProperties}>
         <div className="row middle">
           <Lantern fill={lantern.lit / lantern.total} strong={lantern.strong === lantern.total} size={104} sway />
         </div>

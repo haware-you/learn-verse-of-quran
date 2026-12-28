@@ -92,7 +92,7 @@ export function RoundScreen({
   const marks = [...round.answers.map((a) => a.correct), ...(outcome ? [outcome.correct] : [])];
 
   return (
-    <div className="screen with-bar stack">
+    <div className="screen round with-bar stack">
       <div className="row">
         <button type="button" className="quiet" style={{ padding: "0 0.75rem" }} aria-label="Keluar. Ronde ini tersimpan." onClick={onExit}>
           <X size={22} aria-hidden="true" />
@@ -216,7 +216,7 @@ function ChoiceQuestion({
           {verse(question.key).ar}
         </p>
       </div>
-      <ol className={question.type === "surah" ? "stack cascade" : "stack"} style={{ "--gap": "0.625rem" } as React.CSSProperties}>
+      <ol className={question.type === "surah" ? "stack options cascade" : "stack options"} style={{ "--gap": "0.625rem" } as React.CSSProperties}>
         {item.options.map((o, i) => {
           const removed = item.hinted.includes(i);
           const state = removed

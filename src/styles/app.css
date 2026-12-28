@@ -61,7 +61,7 @@ body::before { content: ""; position: fixed; z-index: 9; inset: 0 0 auto; height
 /* The bar takes its own space at the end of the page, so it can never cover the last option. */
 .with-bar { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; padding-bottom: 0; }
 .with-bar > * { flex: none; }
-.with-bar > :nth-last-child(2) { margin-bottom: 1.25rem; }
+.with-bar > :has(+ .actions) { margin-bottom: 1.25rem; }
 .with-bar > .actions { margin: auto -1.25rem 0; }
 
 /* Type ------------------------------------------------------------------- */
@@ -297,6 +297,7 @@ h1:focus { outline: none; }
 @keyframes hop { 0% { transform: translateY(0) scale(1); } 45% { transform: translateY(-20px) scale(1.06, 0.96); } 80% { transform: translateY(3px) scale(0.97, 1.03); } 100% { transform: none; } }
 .hop { animation: hop 420ms ease-out; }
 .tabs ul { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+.brand { display: none; }
 .tab { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.25rem; padding: 0 0 0.625rem; font-size: 0.75rem; font-weight: 600; border-radius: 28px; }
 .tab svg { transition: opacity 160ms; }
 .tab[aria-current="page"] { font-weight: 700; }

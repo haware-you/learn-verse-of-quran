@@ -15,10 +15,13 @@ export function Tabs({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
   const at = TABS.findIndex((t) => t.id === tab);
   const { Icon: Active } = TABS[at];
   return (
+    <>
+    {/* Only wide screens have room for the name. */}
+    <p className="brand display">MurajaahKu</p>
     <nav
       className="tabs"
       aria-label="Menu utama"
-      style={{ "--x": `${((at + 0.5) * 100) / TABS.length}%` } as React.CSSProperties}
+      style={{ "--x": `${((at + 0.5) * 100) / TABS.length}%`, "--at": at } as React.CSSProperties}
     >
       <div className="tabs-clip" aria-hidden="true">
         <div className="tabs-strip">
@@ -47,5 +50,6 @@ export function Tabs({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
         ))}
       </ul>
     </nav>
+    </>
   );
 }

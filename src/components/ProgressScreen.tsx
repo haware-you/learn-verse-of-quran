@@ -54,7 +54,7 @@ export function ProgressScreen({ state }: { state: GameState }) {
             {earned} dari {badges.length}
           </p>
         </div>
-        <ul className="stack cascade" style={{ "--gap": "0.625rem" } as React.CSSProperties}>
+        <ul className="stack cascade pair" style={{ "--gap": "0.625rem" } as React.CSSProperties}>
           {badges.map((b) => {
             const has = b.now >= b.goal;
             return (

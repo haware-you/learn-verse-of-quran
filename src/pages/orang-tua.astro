@@ -1,0 +1,274 @@
+---
+import "@fontsource-variable/unbounded";
+import "@fontsource-variable/albert-sans";
+import "@fontsource/amiri/arabic-400.css";
+import "../styles/app.css";
+import "../styles/kenalan.css";
+import { Lantern } from "../components/Lantern.tsx";
+import { PATH, reference, surahName, verse, vocabulary, wordOf } from "../lib/content.ts";
+
+const site = "https://murajaahku.vercel.app";
+const title = "MurajaahKu untuk orang tua";
+const description = "Anak bosan murajaah? Ulang hafalan Juz 29 dan 30 lewat ronde pendek berisi 5 soal. Tanpa iklan dan tanpa akun.";
+
+// The three questions a parent can try. Verses and meanings come from the app's own data.
+const orphan = vocabulary.find((q) => q.id === "mean|107:2|3")!;
+const demo = [
+  { kind: "surah", ask: "Ayat ini dari surah apa?", key: "113:1", options: ["An-Nas", "Al-Falaq", "Al-Ikhlas", "Al-Kafirun"], answer: "Al-Falaq" },
+  { kind: "order", ask: "Susun jadi ayat yang utuh", key: "108:1", shuffle: [2, 0, 1] },
+  { kind: "mean", ask: "Apa arti kata yang disorot?", key: "107:2", mark: wordOf(orphan), options: ["manusia", "raja", orphan.word.meaning, "makanan"], answer: orphan.word.meaning },
+].map((q) => ({ ...q, words: verse(q.key).words, ref: reference(q.key), id: verse(q.key).id }));
+
+// Only an example of how progress looks: bright at An-Nas, dimmer further along the path.
+const light = (i: number) => (i < 9 ? 1 : i < 20 ? [0.75, 0.4, 0.9, 0.55][i % 4] : i < 25 ? 0.2 : 0);
+
+const worries = [
+  ["“Ngulang yang itu-itu lagi.”", "Soalnya campur: menebak surah, menyusun ayat, mengenali arti kata. Yang masih sering salah muncul lebih dulu, jadi anak nggak menghabiskan waktu di bagian yang sudah lancar."],
+  ["“Masih lama nggak?”", "Satu ronde isinya lima soal. Nggak ada timer, dan boleh berhenti sesudah satu ronde."],
+  ["“Salah terus, males ah.”", "Poin nggak pernah berkurang dan nggak ada nyawa yang habis. Soal yang salah muncul lagi di akhir ronde, waktu jawabannya masih segar."],
+  ["“Udah hafal, kok.”", "Ayat yang mirip sering ketukar tanpa terasa. MurajaahKu mencatat pasangan yang tertukar dan memunculkannya lagi di hari berikutnya."],
+];
+const games = [
+  ["tebak", "Tebak", "Baca ayatnya, lalu pilih nama surahnya atau ayat sesudahnya."],
+  ["susun", "Susun", "Urutkan kata-kata sampai jadi satu ayat yang utuh."],
+  ["arti", "Arti", `Pilih arti kata yang disorot. Ada ${vocabulary.length} kata dari surah-surah Juz 30.`],
+];
+const faq = [
+  ["Cocok untuk umur berapa?", "Untuk siapa saja yang sudah bisa membaca huruf Arab dan sedang mengulang Juz 29 atau 30, termasuk orang tuanya. Kalau anak belum lancar membaca, dampingi dulu."],
+  ["Bukannya ini nambah waktu layar?", "Iya, sedikit. Makanya satu ronde cuma lima soal dan nggak ada video atau iklan yang bikin anak lanjut menonton. Selesai satu ronde, simpan HP-nya dan minta anak membacakan surahnya."],
+  ["Apa anak perlu bikin akun?", "Nggak. Nama panggilan boleh dikosongkan, dan progres tersimpan di perangkat. Cadangan lewat akun Google hanya ada di Android dan hanya untuk usia 18 tahun ke atas."],
+  ["Bisa dimainkan tanpa internet?", "Aplikasi Android bisa. Versi browser perlu internet waktu dibuka."],
+  ["Kapan ada di Google Play dan App Store?", "Versi Android sedang disiapkan untuk Google Play. Versi iPhone menyusul, belum ada tanggalnya. Sementara itu, versi browser bisa dibuka di HP maupun laptop."],
+  ["Kalau pindah dari browser ke aplikasi, progresnya ikut?", "Belum. Progres di browser dan di aplikasi Android tersimpan terpisah."],
+];
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#3b4f80" />
+    <link rel="icon" href="/icon.png" />
+    <link rel="canonical" href={`${site}/orang-tua.html`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:url" content={`${site}/orang-tua.html`} />
+    <meta property="og:title" content="Anak bosan murajaah? Ajak main satu ronde." />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${site}/kenalan/bagikan.jpg`} />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body class="kenalan">
+    <header class="top">
+      <a class="name" href="#atas"><img src="/icon.png" alt="" width="36" height="36" />MurajaahKu</a>
+      <a href="#cara">Cara main</a>
+      <a href="#dampingi">Dampingi anak</a>
+      <a href="#tanya">Tanya jawab</a>
+      <a class="quiet" href="/index.html">Buka game</a>
+    </header>
+
+    <main id="atas">
+      <section class="band hero">
+        <div>
+          <h1>Anak bosan murajaah? Ajak main satu ronde.</h1>
+          <p class="lead">MurajaahKu bantu anak mengulang hafalan Juz 29 dan 30 lewat lima soal pendek, tanpa timer.</p>
+          <a class="btn" href="/index.html">Main di browser</a>
+          <p class="note">Tanpa iklan dan tanpa akun. Versi Android sedang disiapkan untuk Google Play.</p>
+        </div>
+
+        <div>
+          <div class="string" aria-hidden="true">
+            {demo.map(() => <Lantern fill={0} size={76} />)}
+          </div>
+          <div class="demo" id="demo">
+            <h2 id="ask" tabindex="-1">{demo[0].ask}</h2>
+            <div class="sheet"><p class="arabic" lang="ar" dir="rtl" id="ayat">{demo[0].words.join(" ")}</p></div>
+            <div class="demo-options" id="options" role="group" aria-labelledby="ask"></div>
+            <div class="demo-foot">
+              <img id="pose" src="/guide/explain.webp" alt="" width="82" height="84" />
+              <p id="say" aria-live="polite">Coba dulu, ya. Tiga soal, tiga lentera.</p>
+              <button class="btn" id="next" type="button" hidden>Lanjut</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band cloth">
+        <h2>Pernah dengar ini di rumah?</h2>
+        <ul class="worries">
+          {worries.map(([said, answer]) => <li><p>{said}</p><p>{answer}</p></li>)}
+        </ul>
+      </section>
+
+      <section class="band" id="cara">
+        <h2>Tiga cara mengulang ayat yang sama</h2>
+        <ul class="games">
+          {games.map(([file, name, text]) => (
+            <li>
+              <img class="phone" src={`/kenalan/${file}.webp`} alt={`Layar permainan ${name} di MurajaahKu`} width="540" height="1080" loading="lazy" />
+              <div><h3>{name}</h3><p>{text}</p></div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="band deep">
+        <h2>Satu surah, satu lentera</h2>
+        <p class="lead">Makin banyak soal yang terjawab benar, makin terang lenteranya. Sekali lihat, kamu tahu surah mana yang sudah kuat dan mana yang perlu ditemani.</p>
+        <div class="sky" tabindex="0" role="group" aria-label="Contoh jalur 48 surah">
+          <ul>
+            {PATH.map((n, i) => <li><Lantern fill={light(i)} size={42} />{surahName.get(n)}</li>)}
+          </ul>
+        </div>
+        <p class="example">Contoh tampilan: 48 surah, dari An-Nas mundur sampai Al-Mulk. Anak boleh mulai dari surah mana saja.</p>
+      </section>
+
+      <section class="band cloth" id="dampingi">
+        <div class="routine">
+          <img src="/guide/calm.webp" alt="" width="352" height="420" loading="lazy" />
+          <div>
+            <h2>Cara menemani anak, satu ronde sehari</h2>
+            <ol>
+              <li><h3>Tandai surah yang sudah dihafal</h3><p>Isi bareng waktu pertama buka, supaya soalnya pas.</p></li>
+              <li><h3>Main satu ronde</h3><p>Biarkan anak menjawab sendiri. Ada petunjuk kalau dia mentok.</p></li>
+              <li><h3>Minta anak membacakan surahnya</h3><p>Game ini nggak mendengar bacaan. Bagian ini tetap butuh telinga kamu atau gurunya.</p></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="band">
+        <h2>Yang perlu kamu tahu sebelum anak main</h2>
+        <div class="plain">
+          <div>
+            <h3>Yang bisa kamu harapkan</h3>
+            <ul>
+              <li>Nggak ada iklan.</li>
+              <li>Nggak perlu akun, dan progres tersimpan di perangkat.</li>
+              <li>Teks Arab dan terjemahan Kementerian Agama ditampilkan apa adanya.</li>
+              <li>Ada target harian yang bisa kamu atur bareng anak.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Yang belum bisa</h3>
+            <ul>
+              <li>Menilai bacaan dan tajwid. Untuk itu tetap perlu guru.</li>
+              <li>Menambah hafalan dari nol. Game ini untuk mengulang yang sudah dihafal.</li>
+              <li>Pasangan kata di game Arti belum diperiksa ahli. <a href="/sumber.html">Lihat sumber teks</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="band cloth" id="tanya">
+        <div class="faq">
+          <h2>Tanya jawab</h2>
+          <div>{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+        </div>
+      </section>
+
+      <section class="band last">
+        <img src="/guide/happy.webp" alt="" width="155" height="180" loading="lazy" />
+        <h2>Malam ini, coba satu ronde bareng</h2>
+        <p class="lead">Buka langsung di browser, nggak perlu pasang apa-apa.</p>
+        <a class="btn" href="/index.html">Main di browser</a>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <a href="/privasi.html">Kebijakan privasi</a>
+      <a href="/hapus-akun.html">Hapus akun</a>
+      <a href="/sumber.html">Sumber teks</a>
+      <a href="mailto:catalyststudio001@gmail.com">catalyststudio001@gmail.com</a>
+      <p>MurajaahKu, dibuat oleh Haq Studio.</p>
+    </footer>
+
+    <script type="application/json" id="demo-data" set:html={JSON.stringify(demo).replace(/</g, "\\u003c")} />
+    <script>
+      type Item = { kind: string; ask: string; words: string[]; ref: string; id: string; mark?: string; options?: string[]; answer?: string; shuffle?: number[] };
+      const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+      const items: Item[] = JSON.parse($("demo-data").textContent!);
+      const ask = $("ask"), ayat = $("ayat"), options = $("options"), say = $("say"), next = $("next");
+      const pose = $<HTMLImageElement>("pose");
+      const glows = document.querySelectorAll<SVGRectElement>(".string .glow");
+      let at = 0;
+
+      const speak = (face: string, text: string) => { pose.src = `/guide/${face}.webp`; say.textContent = text; };
+
+      function won(item: Item) {
+        // The same full lantern as in the game: 44 units of light, resting at 67.
+        glows[at].style.setProperty("y", "23px");
+        glows[at].style.setProperty("height", "44px");
+        options.querySelectorAll("button").forEach((b) => (b.disabled = true));
+        speak("happy", at === items.length - 1 ? "Tiga lentera nyala! Giliran anakmu." : `Betul! ${item.ref}.`);
+        next.textContent = at === items.length - 1 ? "Ulangi" : "Lanjut";
+        next.hidden = false;
+        next.focus({ preventScroll: true });
+      }
+
+      function choice(label: string, press: (b: HTMLButtonElement) => void) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = label;
+        b.addEventListener("click", () => press(b));
+        options.append(b);
+        return b;
+      }
+
+      function deal() {
+        const item = items[at];
+        ask.textContent = item.ask;
+        options.replaceChildren();
+        options.dataset.kind = item.kind;
+        next.hidden = true;
+        if (item.kind === "order") {
+          let placed = 0;
+          ayat.textContent = "\u00a0";
+          for (const i of item.shuffle!) {
+            const b = choice(item.words[i], (b) => {
+              if (i !== placed) return speak("think", "Belum itu. Kata mana yang lebih dulu?");
+              placed++;
+              ayat.textContent = item.words.slice(0, placed).join(" ");
+              b.dataset.state = "used";
+              if (placed === item.words.length) won(item);
+              else speak("explain", "Pas. Lanjut kata berikutnya.");
+            });
+            b.lang = "ar";
+            b.className = "arabic-sm";
+          }
+          return;
+        }
+        ayat.replaceChildren(
+          ...item.words.flatMap((w, i) => {
+            const gap = i ? [" "] : [];
+            if (w !== item.mark) return [...gap, w];
+            const m = document.createElement("mark");
+            m.textContent = w;
+            return [...gap, m];
+          }),
+        );
+        for (const o of item.options!)
+          choice(o, (b) => {
+            const right = o === item.answer;
+            b.dataset.state = right ? "right" : "wrong";
+            if (right) won(item);
+            else { b.disabled = true; speak("surprised", "Belum pas. Coba pilih yang lain."); }
+          });
+      }
+
+      next.addEventListener("click", () => {
+        at = (at + 1) % items.length;
+        if (at === 0) glows.forEach((g) => g.removeAttribute("style"));
+        speak("explain", ["Coba dulu, ya. Tiga soal, tiga lentera.", "Ketuk katanya sesuai urutan.", "Satu lagi."][at]);
+        deal();
+        ask.focus({ preventScroll: true });
+      });
+      deal();
+    </script>
+  </body>
+</html>

@@ -5,7 +5,7 @@ import { feel } from "../lib/feel.ts";
 import { DEFAULT_GOAL } from "../lib/rules.ts";
 import { cleanName } from "../lib/storage.ts";
 import { Guide, GuideSays } from "./Guide.tsx";
-import { BackupProblem, GoogleButton } from "./Backup.tsx";
+import { BackupLogin } from "./BackupLogin.tsx";
 import type { BackupControls } from "./useBackup.ts";
 import { NameField } from "./NameField.tsx";
 import { GoalPicker, KnownPicker } from "./Setup.tsx";
@@ -92,13 +92,7 @@ export function Onboarding({ backup, onDone }: { backup: BackupControls; onDone:
           {backup.status === "on" && !backup.busy && !backup.problem ? (
             <p role="status">Belum ada cadangan di akun ini. Mulai dari awal aja, ya. Progresmu nanti kesimpan otomatis.</p>
           ) : (
-            <>
-              <p className="small soft">Pernah main di HP lain? Ambil lagi progresmu.</p>
-              <GoogleButton busy={backup.busy} onClick={() => void (backup.status === "on" ? backup.save() : backup.connect())}>
-                Masuk dengan Google
-              </GoogleButton>
-              <BackupProblem backup={backup} />
-            </>
+            <BackupLogin backup={backup} invite="Pernah main di HP lain? Ambil lagi progresmu." />
           )}
         </div>
       ) : null}

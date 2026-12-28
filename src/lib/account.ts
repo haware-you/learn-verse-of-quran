@@ -1,6 +1,7 @@
 import { FirebaseAuthentication as Auth, type User } from "@capacitor-firebase/authentication";
 import { Capacitor } from "@capacitor/core";
 import { Preferences } from "@capacitor/preferences";
+import type { AgeMemory } from "./age.ts";
 import { backups, type Accounts, type Link, type Player } from "./backup.ts";
 import { cloud } from "./cloud.ts";
 
@@ -22,6 +23,15 @@ export const accounts: Accounts = {
   },
   signOut: () => Auth.signOut(),
   remove: () => Auth.deleteUser(),
+};
+
+const AGE_KEY = "main-ayat/age";
+export const ageStore = {
+  async get(): Promise<AgeMemory> {
+    const { value } = await Preferences.get({ key: AGE_KEY });
+    return value ? (JSON.parse(value) as AgeMemory) : null;
+  },
+  set: (m: AgeMemory) => (m ? Preferences.set({ key: AGE_KEY, value: JSON.stringify(m) }) : Preferences.remove({ key: AGE_KEY })),
 };
 
 const KEY = "main-ayat/backup";

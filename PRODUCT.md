@@ -24,7 +24,7 @@ Tebak (which surah, which verse next) and Susun (word order).
   scored, then the first round.
 - **Main:** one button that continues or deals the best next round from both games.
 - **Jalur:** 48 lanterns from An-Nas backwards. Tapping one plays that surah. No surah is locked.
-- **Backup:** optional Google sign-in, Android only, in Atur and on the first onboarding step.
+- **Backup:** optional Google sign-in for adults (18+), behind a neutral age question, Android only, in Atur and on the first onboarding step.
 - **Onboarding:** nickname (optional), known surahs, daily goal, one practice question. The guide uses the name on Home only.
 - **Progres:** level, mix-ups, badges. **Atur:** the onboarding answers, changeable.
 

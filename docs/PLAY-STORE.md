@@ -49,6 +49,18 @@ For every later upload, raise `versionCode` in `android/app/build.gradle` by one
   installing the app. Google requires it next to the button in the app. It needs a private
   contact address. [Source](https://support.google.com/googleplay/android-developer/answer/13327111)
 
+## Audience: all ages, children included
+
+- Target audience: choose the real age groups, including those under 13. The Families policy then
+  applies. [Source](https://support.google.com/googleplay/android-developer/answer/9893335)
+- Google sign-in is allowed only because the app is for mixed ages, works fully without it, and
+  asks for a date of birth first. An app aimed mainly at children may not have it at all.
+  [Source](https://developers.google.com/terms/api-services-user-data-policy)
+- Keep the store text and pictures from reading as "for kids". If Google decides the app is mainly
+  for children, remove the sign-in.
+- No analytics or ads code. Check the Families policy again before adding any.
+- Indonesia's PP 17/2025 has its own rules on children's accounts. Not checked by a lawyer.
+
 ## Firebase (optional backup)
 
 - Project `murajaahku-14dad`, Firestore in Jakarta. `android/app/google-services.json` holds

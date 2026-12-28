@@ -41,6 +41,8 @@ Node 24 is required (Capacitor CLI).
   migration in `parseState`. Anything unreadable is kept aside, not overwritten.
 - **Links between pages need `.html`.** Capacitor answers extensionless paths with the home
   page, so `/privasi` works on the web and breaks in the app.
+- **Children use this app.** Sign-in stays behind the age question in `src/lib/age.ts`: nothing
+  preset, no hint about the age needed, the date never stored. No analytics or ads.
 - **The game never waits for the backup**, and two different histories are never merged or
   silently replaced: the player chooses. Every write names the revision it replaces.
 - **`appId` is permanent** after the first store upload.

@@ -1,6 +1,7 @@
 import { App as Phone } from "@capacitor/app";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { accounts, backup, canBackUp } from "../lib/account.ts";
+import { accounts, ageStore, backup, canBackUp } from "../lib/account.ts";
+import { checkAge, CLOSED_MS, isAdult, isClosed, type AgeMemory, type Birth } from "../lib/age.ts";
 import type { Outcome, Player } from "../lib/backup.ts";
 import { CloudError } from "../lib/cloud.ts";
 import type { GameState } from "../lib/game.ts";
@@ -19,6 +20,8 @@ export function useBackup(state: GameState | null, onRestore: (state: GameState)
   const [problem, setProblem] = useState<Problem>(null);
   const [savedAt, setSavedAt] = useState<number | null>(null);
   const [theirs, setTheirs] = useState<{ state: GameState; revision: string } | null>(null);
+
+  const [age, setAge] = useState<AgeMemory>(null);
 
   const latest = useRef(state);
   latest.current = state;
@@ -50,6 +53,11 @@ export function useBackup(state: GameState | null, onRestore: (state: GameState)
     setStatus("off");
   }, []);
 
+  const rememberAge = useCallback(async (m: AgeMemory) => {
+    setAge(m);
+    await ageStore.set(m);
+  }, []);
+
   const apply = useCallback(
     (o: Outcome) => {
       setProblem(null);
@@ -75,16 +83,27 @@ export function useBackup(state: GameState | null, onRestore: (state: GameState)
   const loaded = state !== null;
   useEffect(() => {
     if (!canBackUp || !loaded) return;
-    accounts.current().then(
-      (p) => {
+    void (async () => {
+      try {
+        const known = await ageStore.get();
+        setAge(known);
+        const p = await accounts.current();
         if (!p) return off();
+        // Nobody stays signed in without having answered the age question.
+        if (!isAdult(known)) {
+          off();
+          await backup.forget();
+          await accounts.signOut();
+          return;
+        }
         active.current = p;
         setPlayer(p);
         setStatus("on");
         void save();
-      },
-      () => off(),
-    );
+      } catch {
+        off();
+      }
+    })();
     // The save that failed for lack of a connection gets another try.
     const retry = () => void save();
     window.addEventListener("online", retry);
@@ -105,6 +124,14 @@ export function useBackup(state: GameState | null, onRestore: (state: GameState)
 
   return {
     available: canBackUp,
+    adult: isAdult(age),
+    closed: isClosed(age, Date.now()),
+    async answerAge(birth: Birth) {
+      const answer = checkAge(birth, new Date());
+      if (answer === "adult") await rememberAge({ answer });
+      if (answer === "minor") await rememberAge({ answer, until: Date.now() + CLOSED_MS });
+      return answer;
+    },
     status,
     player,
     busy,
@@ -127,6 +154,8 @@ export function useBackup(state: GameState | null, onRestore: (state: GameState)
         off();
         setProblem(null);
         await backup.forget();
+        // Someone else may use this phone next.
+        await rememberAge(null);
         await accounts.signOut();
       }),
     choose: (which: "phone" | "backup") =>
@@ -166,6 +195,7 @@ export function useBackup(state: GameState | null, onRestore: (state: GameState)
         off();
         try {
           await accounts.remove();
+          await rememberAge(null);
         } catch {
           setProblem("half-deleted");
         }

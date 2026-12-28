@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { GameState } from "../lib/game.ts";
+import { BackupLogin } from "./BackupLogin.tsx";
 import type { BackupControls } from "./useBackup.ts";
 
 /** Google's own mark, in its own colours: their sign-in guidelines do not allow restyling it. */
@@ -53,11 +54,9 @@ export function BackupSection({ backup }: { backup: BackupControls }) {
             : "Kesimpan otomatis tiap selesai ronde."}
         </p>
       </div>
-      <BackupProblem backup={backup} />
+      {backup.status === "off" ? null : <BackupProblem backup={backup} />}
       {backup.status === "off" ? (
-        <GoogleButton busy={backup.busy} onClick={() => void backup.connect()}>
-          Masuk dengan Google
-        </GoogleButton>
+        <BackupLogin backup={backup} />
       ) : (
         <div className="tonal stack">
           <div>

@@ -23,7 +23,7 @@ export function Home({ state, onStart }: { state: GameState; onStart: (scope: Sc
         ? "Target hari ini udah beres. Mau nambah juga boleh."
         : state.rounds === 0
         ? "Ronde pertamamu udah siap."
-        : "Nggak ada ulangan. Main soal baru, yuk.";
+        : "Nggak ada yang perlu diulang, coba soal baru yuk.";
 
   // Used here and in the onboarding only. A name after every answer would wear thin.
   const greeting = state.name ? `Hai, ${state.name}! ` : "";

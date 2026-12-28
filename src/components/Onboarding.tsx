@@ -35,11 +35,11 @@ export function Onboarding({ backup, onDone }: { backup: BackupControls; onDone:
   const name = cleanName(typed);
   const setup = { name, known: known ?? [], goal };
   const correct = choice === PRACTICE.right;
-  const title = ["Aku panggil kamu siapa?", "Udah hafal surah apa aja?", "Mau main berapa ronde sehari?", "Coba satu soal dulu"][step];
+  const title = ["Aku panggil kamu siapa?", "Udah hafal surah apa aja?", "Mau main berapa sesi sehari?", "Coba satu soal dulu"][step];
   const about = [
     "Nama panggilan aja, dan boleh dikosongin.",
     "Nanti soalnya dari sini, plus satu surah berikutnya. Bisa diganti kapan aja.",
-    "Satu ronde isinya 5 soal, nggak pakai timer.",
+    "Satu sesi isinya 5 soal, nggak pakai timer.",
     "Cuma pemanasan, belum dihitung.",
   ][step];
 
@@ -159,7 +159,7 @@ export function Onboarding({ backup, onDone }: { backup: BackupControls; onDone:
               </div>
             </div>
             <button type="button" className="btn" autoFocus onClick={() => onDone(setup, true)}>
-              Mulai ronde pertama
+              Mulai sesi pertama
             </button>
           </div>
         </div>

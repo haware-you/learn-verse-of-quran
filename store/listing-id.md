@@ -10,7 +10,7 @@ Tebak dan susun ayat Juz 29 dan 30, plus kenali arti kata. Tanpa iklan.
 
 ## Deskripsi lengkap (maks. 4000 karakter)
 
-MurajaahKu bantu kamu mengulang hafalan Juz 29 dan 30 lewat ronde pendek. Satu ronde isinya 5 soal, tanpa timer.
+MurajaahKu bantu kamu mengulang hafalan Juz 29 dan 30 lewat sesi pendek. Satu sesi isinya 5 soal, tanpa timer.
 
 CARA MAINNYA
 • Tebak: baca ayatnya, lalu pilih nama surahnya atau ayat berikutnya.
@@ -19,7 +19,7 @@ CARA MAINNYA
 
 YANG BIKIN BEDA
 • 48 surah jadi 48 lentera. Makin banyak jawaban benar, makin terang.
-• Soal yang salah muncul lagi di akhir ronde, lalu di hari-hari berikutnya.
+• Soal yang salah muncul lagi di akhir sesi, lalu di hari-hari berikutnya.
 • Poin nggak pernah berkurang, dan kamu nggak akan terkunci gara-gara salah.
 • Kamu bisa pilih sendiri surah yang mau diulang.
 • Ada terjemahan bahasa Indonesia, dan kamus kecil berisi kata yang udah kamu temui.

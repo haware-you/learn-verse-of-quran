@@ -24,7 +24,7 @@ export function Home({ state, onStart }: { state: GameState; onStart: (scope: Sc
       : p.today >= state.goal
         ? "Target hari ini udah beres. Mau nambah juga boleh."
         : state.rounds === 0
-        ? "Ronde pertamamu udah siap."
+        ? "Sesi pertamamu udah siap."
         : "Nggak ada yang perlu diulang, coba soal baru yuk.";
 
   // Used here and in the onboarding only. A name after every answer would wear thin.
@@ -87,7 +87,7 @@ export function Home({ state, onStart }: { state: GameState; onStart: (scope: Sc
         <div>
           <h3>Target hari ini</h3>
           <p className="small muted">
-            {p.today >= state.goal ? `Beres, udah ${p.today} ronde` : `${p.today} dari ${state.goal} ronde`}
+            {p.today >= state.goal ? `Beres, udah ${p.today} sesi` : `${p.today} dari ${state.goal} sesi`}
           </p>
         </div>
         <div className="row" style={{ gap: "0.375rem" }} aria-hidden="true">

@@ -94,7 +94,7 @@ export function RoundScreen({
   return (
     <div className="screen round with-bar stack">
       <div className="row">
-        <button type="button" className="quiet" style={{ padding: "0 0.75rem" }} aria-label="Keluar. Ronde ini tersimpan." onClick={onExit}>
+        <button type="button" className="quiet" style={{ padding: "0 0.75rem" }} aria-label="Keluar. Sesi ini tersimpan." onClick={onExit}>
           <X size={22} aria-hidden="true" />
         </button>
         <div className="grow">

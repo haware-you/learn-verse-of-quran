@@ -29,7 +29,7 @@ export function ResultScreen({
     ? `Naik ke level ${p.level.level}!`
     : result.goalReached
       ? "Target hari ini beres!"
-      : "Ronde selesai";
+      : "Sesi selesai";
 
   return (
     <div className="screen with-bar stack gap-l">
@@ -71,7 +71,7 @@ export function ResultScreen({
 
       {words ? <WordBar known={words.known} total={words.total} /> : (
       <section className="felt stitched stack" aria-labelledby="light">
-        <h2 id="light">Lentera di ronde ini</h2>
+        <h2 id="light">Lentera di sesi ini</h2>
         <ul className="grid three center cascade">
           {result.lanterns.map(({ surah, gained }) => {
             const s = p.surahs.find((x) => x.n === surah)!;

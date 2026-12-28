@@ -87,7 +87,7 @@ export type Badge = { id: string; name: string; how: string; now: number; goal: 
  */
 export function badgesFor(f: BadgeFacts): Badge[] {
   return [
-    { id: "first", name: "Langkah pertama", how: "Selesaiin 1 ronde", now: f.rounds, goal: 1 },
+    { id: "first", name: "Langkah pertama", how: "Selesaiin 1 sesi", now: f.rounds, goal: 1 },
     { id: "perfect", name: "Siiip", how: "3 Bintang", now: f.perfectRounds, goal: 1 },
     { id: "combo", name: "Kombo 10", how: "Benar 10 kali berturut-turut", now: f.bestCombo, goal: 10 },
     { id: "recover", name: "Gak tertukar lagi", how: "Kuasai 5 soal yang dulu pernah salah", now: f.recovered, goal: 5 },

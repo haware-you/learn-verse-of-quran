@@ -9,7 +9,7 @@ import { PATH, reference, surahName, verse, vocabulary, wordOf } from "../lib/co
 
 const site = "https://murajaahku.vercel.app";
 const title = "MurajaahKu untuk orang tua";
-const description = "Anak bosan murajaah? Ulang hafalan Juz 29 dan 30 lewat ronde pendek berisi 5 soal. Tanpa iklan dan tanpa akun.";
+const description = "Anak bosan murajaah? Ulang hafalan Juz 29 dan 30 lewat sesi pendek berisi 5 soal. Tanpa iklan dan tanpa akun.";
 
 // The three questions a parent can try. Verses and meanings come from the app's own data.
 const orphan = vocabulary.find((q) => q.id === "mean|107:2|3")!;
@@ -23,9 +23,9 @@ const demo = [
 const light = (i: number) => (i < 9 ? 1 : i < 20 ? [0.75, 0.4, 0.9, 0.55][i % 4] : i < 25 ? 0.2 : 0);
 
 const worries = [
-  ["“Ngulang yang itu-itu lagi.”", "Soalnya campur: menebak surah, menyusun ayat, mengenali arti kata. Yang masih sering salah muncul lebih dulu, jadi anak nggak menghabiskan waktu di bagian yang sudah lancar."],
-  ["“Masih lama nggak?”", "Satu ronde isinya lima soal. Nggak ada timer, dan boleh berhenti sesudah satu ronde."],
-  ["“Salah terus, males ah.”", "Poin nggak pernah berkurang dan nggak ada nyawa yang habis. Soal yang salah muncul lagi di akhir ronde, waktu jawabannya masih segar."],
+  ["“Ngulang yang itu-itu lagi.”", "Ada tiga permainan: menebak surah, menyusun ayat, dan mengenali arti kata. Soal yang pernah salah muncul lagi, jadi anak fokus ke bagian yang belum lancar."],
+  ["“Masih lama nggak?”", "Satu sesi isinya lima soal. Nggak ada timer, dan boleh berhenti sesudah satu sesi."],
+  ["“Salah terus, males ah.”", "Poin nggak pernah berkurang dan nggak ada nyawa yang habis. Soal yang salah muncul lagi di akhir sesi, waktu jawabannya masih segar."],
   ["“Udah hafal, kok.”", "Ayat yang mirip sering ketukar tanpa terasa. MurajaahKu mencatat pasangan yang tertukar dan memunculkannya lagi di hari berikutnya."],
 ];
 const games = [
@@ -35,7 +35,7 @@ const games = [
 ];
 const faq = [
   ["Cocok untuk umur berapa?", "Untuk siapa saja yang sudah bisa membaca huruf Arab dan sedang mengulang Juz 29 atau 30, termasuk orang tuanya. Kalau anak belum lancar membaca, dampingi dulu."],
-  ["Bukannya ini nambah waktu layar?", "Iya, sedikit. Makanya satu ronde cuma lima soal dan nggak ada video atau iklan yang bikin anak lanjut menonton. Selesai satu ronde, simpan HP-nya dan minta anak membacakan surahnya."],
+  ["Bukannya ini nambah waktu layar?", "Iya, sedikit. Makanya satu sesi cuma lima soal dan nggak ada video atau iklan yang bikin anak lanjut menonton. Selesai satu sesi, simpan HP-nya dan minta anak membacakan surahnya."],
   ["Apa anak perlu bikin akun?", "Nggak. Nama panggilan boleh dikosongkan, dan progres tersimpan di perangkat. Cadangan lewat akun Google hanya ada di Android dan hanya untuk usia 18 tahun ke atas."],
   ["Bisa dimainkan tanpa internet?", "Aplikasi Android bisa. Versi browser perlu internet waktu dibuka."],
   ["Kapan ada di Google Play dan App Store?", "Versi Android sedang disiapkan untuk Google Play. Versi iPhone menyusul, belum ada tanggalnya. Sementara itu, versi browser bisa dibuka di HP maupun laptop."],
@@ -56,7 +56,7 @@ const faq = [
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="id_ID" />
     <meta property="og:url" content={`${site}/orang-tua.html`} />
-    <meta property="og:title" content="Anak bosan murajaah? Ajak main satu ronde." />
+    <meta property="og:title" content="Anak bosan murajaah? Ajak main satu sesi." />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={`${site}/kenalan/bagikan.jpg`} />
     <meta property="og:image:width" content="1024" />
@@ -75,7 +75,7 @@ const faq = [
     <main id="atas">
       <section class="band hero">
         <div>
-          <h1>Anak bosan murajaah? Ajak main satu ronde.</h1>
+          <h1>Anak bosan murajaah? Ajak main satu sesi.</h1>
           <p class="lead">MurajaahKu bantu anak mengulang hafalan Juz 29 dan 30 lewat lima soal pendek, tanpa timer.</p>
           <a class="btn" href="/index.html">Main di browser</a>
           <p class="note">Tanpa iklan dan tanpa akun. Versi Android sedang disiapkan untuk Google Play.</p>
@@ -132,10 +132,10 @@ const faq = [
         <div class="routine">
           <img src="/guide/calm.webp" alt="" width="352" height="420" loading="lazy" />
           <div>
-            <h2>Cara menemani anak, satu ronde sehari</h2>
+            <h2>Cara menemani anak, satu sesi sehari</h2>
             <ol>
               <li><h3>Tandai surah yang sudah dihafal</h3><p>Isi bareng waktu pertama buka, supaya soalnya pas.</p></li>
-              <li><h3>Main satu ronde</h3><p>Biarkan anak menjawab sendiri. Ada petunjuk kalau dia mentok.</p></li>
+              <li><h3>Main satu sesi</h3><p>Biarkan anak menjawab sendiri. Ada petunjuk kalau dia mentok.</p></li>
               <li><h3>Minta anak membacakan surahnya</h3><p>Game ini nggak mendengar bacaan. Bagian ini tetap butuh telinga kamu atau gurunya.</p></li>
             </ol>
           </div>
@@ -174,7 +174,7 @@ const faq = [
 
       <section class="band last">
         <img src="/guide/happy.webp" alt="" width="155" height="180" loading="lazy" />
-        <h2>Malam ini, coba satu ronde bareng</h2>
+        <h2>Malam ini, coba satu sesi bareng</h2>
         <p class="lead">Buka langsung di browser, nggak perlu pasang apa-apa.</p>
         <a class="btn" href="/index.html">Main di browser</a>
       </section>

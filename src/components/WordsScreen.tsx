@@ -21,7 +21,7 @@ export function WordsScreen({ state, onStart }: { state: GameState; onStart: (sc
           ? `Tadi sampai soal ${step.position}. Lanjut, yuk.`
           : w.due > 0
             ? `Ada ${w.due} kata yang waktunya diulang.`
-            : "Satu ronde isinya 5 kata."}
+            : "Satu sesi isinya 5 kata."}
       </WordBar>
 
       <button type="button" className="btn huge" onClick={() => onStart(WORDS)}>

@@ -58,7 +58,7 @@ export function BackupSection({ backup }: { backup: BackupControls }) {
         <p className="soft small">
           {backup.status === "off"
             ? "Simpan progres ke akun Google, biar aman kalau ganti HP. Nggak wajib."
-            : "Kesimpan otomatis tiap selesai ronde."}
+            : "Kesimpan otomatis tiap selesai sesi."}
         </p>
       </div>
       {backup.status === "off" ? null : <BackupProblem backup={backup} />}
@@ -118,7 +118,7 @@ export function BackupSection({ backup }: { backup: BackupControls }) {
 /** Two different histories. The player decides, because merging would invent a third. */
 export function BackupChoice({ backup, state }: { backup: BackupControls; state: GameState }) {
   if (backup.status !== "choose" || !backup.theirs) return null;
-  const sum = (s: GameState) => `${s.rounds} ronde, ${s.points} poin`;
+  const sum = (s: GameState) => `${s.rounds} sesi, ${s.points} poin`;
   return (
     <section className="felt stack choice" aria-labelledby="choice-title">
       <div>

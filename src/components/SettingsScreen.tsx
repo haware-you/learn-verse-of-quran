@@ -50,7 +50,7 @@ export function SettingsScreen({
       <section className="stack known" aria-labelledby="known-title">
         <div>
           <h2 id="known-title">Surah yang udah hafal</h2>
-          <p className="soft small">Kepakai mulai ronde berikutnya.</p>
+          <p className="soft small">Kepakai mulai sesi berikutnya.</p>
         </div>
         <KnownPicker known={state.known} onKnown={(known) => onChange({ known })} />
       </section>

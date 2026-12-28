@@ -86,7 +86,7 @@ export function GoalPicker({ goal, onGoal }: { goal: number; onGoal: (g: number)
         <button key={g} type="button" className="option goal" aria-pressed={g === goal} onClick={() => onGoal(g)}>
           <span className="tick">{g === goal ? <Check size={16} /> : null}</span>
           <span>{GOAL_NAMES[g]}</span>
-          <span className="small muted">{g} ronde sehari</span>
+          <span className="small muted">{g} sesi sehari</span>
         </button>
       ))}
     </div>

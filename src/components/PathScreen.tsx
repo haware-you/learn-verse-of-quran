@@ -114,7 +114,6 @@ function Part({
           {part.map((n, i) => {
             const s = rows.get(n)!;
             const left = x(i) > 50;
-            const side = `calc(${left ? 100 - x(i) : x(i)}% + 44px)`;
             return (
               <li key={n} className="stop">
                 <button
@@ -127,19 +126,16 @@ function Part({
                   }}
                 >
                   <Lantern fill={s.lit / s.total} strong={s.strong === s.total} size={62} sway={n === now} />
+                  {/* Inside the button, so tapping the name works like tapping the lantern. */}
+                  <span className="stop-label tag" data-side={left ? "left" : "right"}>
+                    <span className="display nowrap small">{s.name}</span>
+                    <span className="small muted nowrap">
+                      {s.lit}/{s.total}
+                      {known.includes(n) ? " · hafal" : ""}
+                    </span>
+                    {n === now ? <span className="here">Kamu di sini</span> : null}
+                  </span>
                 </button>
-                <div
-                  className="stop-label tag"
-                  aria-hidden="true"
-                  style={left ? { right: side, textAlign: "right" } : { left: side }}
-                >
-                  <p className="display nowrap small">{s.name}</p>
-                  <p className="small muted nowrap">
-                    {s.lit}/{s.total}
-                    {known.includes(n) ? " · hafal" : ""}
-                  </p>
-                  {n === now ? <span className="here">Kamu di sini</span> : null}
-                </div>
               </li>
             );
           })}
@@ -192,7 +188,7 @@ function SurahSheet({
         <button type="button" className="btn" onClick={onPlay}>
           Main {size} soal
         </button>
-        {replaces ? <p className="small muted">Ronde yang belum kelar bakal ditutup. Poinnya tetap ada.</p> : null}
+        {replaces ? <p className="small muted">Sesi yang belum kelar bakal ditutup. Poinnya tetap ada.</p> : null}
         <button type="button" className="quiet full" aria-pressed={known} onClick={() => onKnown(!known)}>
           {known ? "Batal, belum hafal" : "Tandai udah hafal"}
         </button>

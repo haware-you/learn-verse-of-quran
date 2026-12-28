@@ -44,7 +44,7 @@ and no verse ever moves; only the loose words in Susun react to a tap. Lists arr
 
 ## Voice
 
-Casual spoken Indonesian: kamu, udah, nggak, aja. A set of questions is a "ronde". Short, plain
+Casual spoken Indonesian: kamu, udah, nggak, aja. A set of questions is a "sesi". Short, plain
 sentences, no slogans. The Qur'an text and its translation are never reworded, and the privacy
 and source pages stay formal.
 

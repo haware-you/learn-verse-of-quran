@@ -53,6 +53,8 @@ a { color: inherit; }
 ul, ol, dl, dd { list-style: none; padding: 0; }
 dialog { border: 0; padding: 0; color: inherit; }
 
+/* Behind the phone's clock and battery, so scrolled text never runs through them. */
+body::before { content: ""; position: fixed; z-index: 9; inset: 0 0 auto; height: var(--top); background: var(--denim); pointer-events: none; }
 .screen { max-width: 520px; margin-inline: auto; padding: calc(1rem + var(--top)) 1.25rem calc(2rem + var(--bottom)); }
 /* Room for whatever is fixed to the bottom. */
 .with-tabs { padding-bottom: 7.5rem; }

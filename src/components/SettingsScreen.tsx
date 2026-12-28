@@ -1,14 +1,18 @@
 import { useState } from "react";
 import type { GameState } from "../lib/game.ts";
 import { cleanName } from "../lib/storage.ts";
+import { BackupSection } from "./Backup.tsx";
+import type { BackupControls } from "./useBackup.ts";
 import { NameField } from "./NameField.tsx";
 import { GoalPicker, KnownPicker } from "./Setup.tsx";
 
 export function SettingsScreen({
   state,
+  backup,
   onChange,
 }: {
   state: GameState;
+  backup: BackupControls;
   onChange: (patch: Partial<Pick<GameState, "name" | "known" | "goal" | "haptics">>) => void;
 }) {
   const [name, setName] = useState(state.name);
@@ -67,6 +71,7 @@ export function SettingsScreen({
           <span className="knob" aria-hidden="true" />
         </button>
       </section>
+      <BackupSection backup={backup} />
       <footer className="grid two">
         <a className="quiet" href="/sumber.html">
           Sumber teks

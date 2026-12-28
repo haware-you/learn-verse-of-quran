@@ -1,4 +1,6 @@
 ext {
+    // Google sign-in, used only for the optional backup.
+    rgcfaIncludeGoogle = true
     minSdkVersion = 26
     compileSdkVersion = 37
     targetSdkVersion = 37

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { startRound, type GameState, type Result, type Scope } from "../lib/game.ts";
 import { setHaptics } from "../lib/feel.ts";
 import { loadState, localDay, saveState } from "../lib/storage.ts";
+import { BackupChoice } from "./Backup.tsx";
 import { Home } from "./Home.tsx";
 import { Onboarding, type Setup } from "./Onboarding.tsx";
 import { PathScreen } from "./PathScreen.tsx";
@@ -12,6 +13,7 @@ import { ResultScreen } from "./ResultScreen.tsx";
 import { RoundScreen } from "./RoundScreen.tsx";
 import { SettingsScreen } from "./SettingsScreen.tsx";
 import { Tabs, type Tab } from "./Tabs.tsx";
+import { useBackup } from "./useBackup.ts";
 
 type View = { name: "tab"; tab: Tab } | { name: "round" } | { name: "result"; scope: Scope; result: Result };
 const HOME: View = { name: "tab", tab: "home" };
@@ -45,6 +47,8 @@ export default function App() {
     },
     [save],
   );
+
+  const backup = useBackup(state, update);
 
   const go = useCallback((next: View) => {
     setSheet(null);
@@ -97,6 +101,7 @@ export default function App() {
   if (!state.onboarded) {
     return (
       <Onboarding
+        backup={backup}
         onDone={(setup: Setup, play) => {
           // Any round dealt before this knew nothing about what is memorised.
           const next = { ...state, ...setup, onboarded: true, open: null };
@@ -146,6 +151,7 @@ export default function App() {
     <>
       <div className="screen with-tabs">
         {alert}
+        <BackupChoice backup={backup} state={state} />
         {view.tab === "home" ? <Home state={state} onStart={start} /> : null}
         {view.tab === "path" ? (
           <PathScreen
@@ -157,7 +163,7 @@ export default function App() {
           />
         ) : null}
         {view.tab === "progress" ? <ProgressScreen state={state} /> : null}
-        {view.tab === "settings" ? <SettingsScreen state={state} onChange={(patch) => update({ ...state, ...patch })} /> : null}
+        {view.tab === "settings" ? <SettingsScreen state={state} backup={backup} onChange={(patch) => update({ ...state, ...patch })} /> : null}
       </div>
       <Tabs tab={view.tab} onTab={(tab) => go({ name: "tab", tab })} />
     </>

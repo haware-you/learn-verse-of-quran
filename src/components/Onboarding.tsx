@@ -5,6 +5,8 @@ import { feel } from "../lib/feel.ts";
 import { DEFAULT_GOAL } from "../lib/rules.ts";
 import { cleanName } from "../lib/storage.ts";
 import { Guide, GuideSays } from "./Guide.tsx";
+import { BackupProblem, GoogleButton } from "./Backup.tsx";
+import type { BackupControls } from "./useBackup.ts";
 import { NameField } from "./NameField.tsx";
 import { GoalPicker, KnownPicker } from "./Setup.tsx";
 
@@ -17,7 +19,7 @@ const PRACTICE = { key: "114:1", options: [112, 114, 113], right: 114 };
  * Asks what to call the player, then two things that change the game: what is
  * memorised decides where questions come from, and the goal sets the day.
  */
-export function Onboarding({ onDone }: { onDone: (setup: Setup, play: boolean) => void }) {
+export function Onboarding({ backup, onDone }: { backup: BackupControls; onDone: (setup: Setup, play: boolean) => void }) {
   const [step, setStep] = useState(0);
   const [typed, setTyped] = useState("");
   const [known, setKnown] = useState<number[] | null>(null);
@@ -35,7 +37,7 @@ export function Onboarding({ onDone }: { onDone: (setup: Setup, play: boolean) =
   const correct = choice === PRACTICE.right;
   const title = ["Aku panggil kamu siapa?", "Udah hafal surah apa aja?", "Mau main berapa ronde sehari?", "Coba satu soal dulu"][step];
   const about = [
-    "Nama panggilan aja. Cuma disimpan di HP kamu, dan boleh dikosongin.",
+    "Nama panggilan aja, dan boleh dikosongin.",
     "Nanti soalnya dari sini, plus satu surah berikutnya. Bisa diganti kapan aja.",
     "Satu ronde isinya 5 soal, nggak pakai timer.",
     "Cuma pemanasan, belum dihitung.",
@@ -84,6 +86,21 @@ export function Onboarding({ onDone }: { onDone: (setup: Setup, play: boolean) =
         >
           <NameField id="name" name={typed} onName={setTyped} />
         </form>
+      ) : null}
+      {step === 0 && backup.available && backup.status !== "loading" ? (
+        <div className="stack" style={{ "--gap": "0.625rem" } as React.CSSProperties}>
+          {backup.status === "on" && !backup.busy && !backup.problem ? (
+            <p role="status">Belum ada cadangan di akun ini. Mulai dari awal aja, ya. Progresmu nanti kesimpan otomatis.</p>
+          ) : (
+            <>
+              <p className="small soft">Pernah main di HP lain? Ambil lagi progresmu.</p>
+              <GoogleButton busy={backup.busy} onClick={() => void (backup.status === "on" ? backup.save() : backup.connect())}>
+                Masuk dengan Google
+              </GoogleButton>
+              <BackupProblem backup={backup} />
+            </>
+          )}
+        </div>
       ) : null}
       {step === 1 ? <KnownPicker known={known} onKnown={setKnown} /> : null}
       {step === 2 ? <GoalPicker goal={goal} onGoal={setGoal} /> : null}

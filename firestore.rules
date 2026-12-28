@@ -1,0 +1,19 @@
+// The backup is one document per player, and only that player can touch it.
+// Paste this whole file in the Firebase console: Firestore Database > Rules > Publish.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /backups/{uid} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      function isBackup() {
+        return request.resource.data.keys().hasOnly(['state'])
+          && request.resource.data.state is string
+          && request.resource.data.state.size() < 900000;
+      }
+      allow get, delete: if isOwner();
+      allow create, update: if isOwner() && isBackup();
+    }
+  }
+}

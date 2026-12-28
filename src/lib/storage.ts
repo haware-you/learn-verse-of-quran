@@ -75,6 +75,9 @@ export function saveState(state: GameState): Promise<void> {
   return write;
 }
 
+/** Keeps the progress a restored backup replaces, in case the player chose the wrong one. */
+export const setAside = (state: GameState) => Preferences.set({ key: `${KEY}.replaced`, value: JSON.stringify(state) });
+
 /** The phone's own date, so a day ends at the player's midnight. */
 export function localDay(d = new Date()): string {
   const p = (n: number) => String(n).padStart(2, "0");

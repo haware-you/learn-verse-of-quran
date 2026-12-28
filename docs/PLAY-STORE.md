@@ -42,7 +42,21 @@ For every later upload, raise `versionCode` in `android/app/build.gradle` by one
   [Source](https://support.google.com/googleplay/android-developer/answer/9898842)
 - Icon, banner and screenshots are in `store/`.
 - Privacy policy: the public address of `/privasi.html` on the deployed site.
-- Data safety form: the app collects and shares no data. Progress stays on the device.
+- Data safety form: with the optional Google backup the app collects name, email address, user ID
+  and app activity (progress). Optional, for app functionality and account management, encrypted
+  in transit, deletable. Not shared, no ads.
+- **Still missing: a web address where people can ask for their account to be deleted**, without
+  installing the app. Google requires it next to the button in the app. It needs a private
+  contact address. [Source](https://support.google.com/googleplay/android-developer/answer/13327111)
+
+## Firebase (optional backup)
+
+- Project `murajaahku-14dad`, Firestore in Jakarta. `android/app/google-services.json` holds
+  identifiers, not secrets: access is decided by the rules.
+- **Rules:** paste `firestore.rules` in the console after every change to it.
+- **Sign-in works only for builds whose signing key is registered** under Project settings > Your
+  apps > SHA-1. Add the upload key, and after the first upload the Play App Signing key too. The
+  file built by GitHub is signed with a throwaway key, so sign-in fails there.
 
 ## iPhone later
 

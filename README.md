@@ -1,7 +1,7 @@
 # MurajaahKu
 
 An offline game for practising Juz 29 and 30: guess the surah, guess the next verse, and put the
-words of a verse in order. In Indonesian. No account, no ads, no server.
+words of a verse in order. In Indonesian. No ads, and no account needed: Google sign-in is only for an optional backup.
 
 Built with Astro and React, packaged for Android with Capacitor. iOS is planned.
 

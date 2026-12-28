@@ -194,6 +194,24 @@ h1:focus { outline: none; }
 .quiet:disabled { opacity: 0.5; cursor: default; }
 .felt .quiet, .actions .quiet { background: rgb(34 48 90 / 0.09); }
 .full { width: 100%; }
+.quiet.danger { background: var(--no-soft); color: var(--no); }
+/* Google's light button: white, their mark untouched, plain text. */
+.google {
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border: 1px solid #747775;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #1f1f1f;
+  font-weight: 600;
+}
+.google:disabled { opacity: 0.7; cursor: default; }
+.alert.flat { margin-bottom: 0; }
+.choice { margin-bottom: 1.25rem; }
 
 /* A choice in a list: onboarding, settings. */
 .option {

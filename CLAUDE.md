@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 MurajaahKu: an offline game for Juz 29 and 30. Astro 7 shell, one React island, Capacitor for Android.
-There is no server and no database.
+The game needs no server. An optional Google backup (Android only) uses Firebase.
 
 ## Commands
 
@@ -21,6 +21,9 @@ Node 24 is required (Capacitor CLI).
 - `src/lib/rules.ts`: points, stars, levels, review dates, badges.
 - `src/lib/game.ts`: the engine. Pure functions from one `GameState` to the next.
 - `src/lib/storage.ts`: loads and saves that state with Capacitor Preferences.
+- `src/lib/backup.ts`: the optional backup's rules. `cloud.ts` is the database over REST,
+  `account.ts` is Google sign-in, `useBackup.ts` connects them to the screens.
+- `firestore.rules`: who may read a backup. Publishing it is a manual step in the console.
 - `src/components/`: `App` holds state and moves between the onboarding, four tabs, the round
   and the result. `Tabs` is the floating notch. `Setup` is shared by onboarding and settings.
 - `src/styles/app.css`: all design tokens. One theme for day and night. Never animate, seam or
@@ -38,6 +41,8 @@ Node 24 is required (Capacitor CLI).
   migration in `parseState`. Anything unreadable is kept aside, not overwritten.
 - **Links between pages need `.html`.** Capacitor answers extensionless paths with the home
   page, so `/privasi` works on the web and breaks in the app.
+- **The game never waits for the backup**, and two different histories are never merged or
+  silently replaced: the player chooses. Every write names the revision it replaces.
 - **`appId` is permanent** after the first store upload.
 - Never commit a keystore or `android/keystore.properties`.
 - Colours are tokens in `src/styles/app.css`. Colour is never the only signal.

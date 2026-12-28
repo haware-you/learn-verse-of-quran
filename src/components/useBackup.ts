@@ -1,7 +1,7 @@
 import { App as Phone } from "@capacitor/app";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { accounts, ageStore, backup, canBackUp } from "../lib/account.ts";
-import { checkAge, CLOSED_MS, isAdult, isClosed, type AgeMemory, type Birth } from "../lib/age.ts";
+import { checkAge, CLOSED_MS, isAdult, isClosed, type AgeMemory } from "../lib/age.ts";
 import type { Outcome, Player } from "../lib/backup.ts";
 import { CloudError } from "../lib/cloud.ts";
 import type { GameState } from "../lib/game.ts";
@@ -126,8 +126,8 @@ export function useBackup(state: GameState | null, onRestore: (state: GameState)
     available: canBackUp,
     adult: isAdult(age),
     closed: isClosed(age, Date.now()),
-    async answerAge(birth: Birth) {
-      const answer = checkAge(birth, new Date());
+    async answerAge(years: number) {
+      const answer = checkAge(years);
       if (answer === "adult") await rememberAge({ answer });
       if (answer === "minor") await rememberAge({ answer, until: Date.now() + CLOSED_MS });
       return answer;

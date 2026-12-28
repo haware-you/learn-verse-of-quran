@@ -2,8 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { BackupProblem, GoogleButton } from "./Backup.tsx";
 import type { BackupControls } from "./useBackup.ts";
 
-const MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
-
 /** The Google button, with the age question in front of it. Used in Atur and in onboarding. */
 export function BackupLogin({ backup, invite }: { backup: BackupControls; invite?: string }) {
   const [asking, setAsking] = useState(false);
@@ -32,71 +30,52 @@ export function BackupLogin({ backup, invite }: { backup: BackupControls; invite
 }
 
 function AgeForm({ backup, onCancel }: { backup: BackupControls; onCancel: () => void }) {
-  const [day, setDay] = useState("");
-  const [month, setMonth] = useState("");
-  const [year, setYear] = useState("");
+  const [age, setAge] = useState("");
   const [invalid, setInvalid] = useState(false);
-  const first = useRef<HTMLInputElement>(null);
-  useEffect(() => first.current?.focus(), []);
-  const digits = (set: (v: string) => void, max: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
-    set(e.target.value.replace(/\D/g, "").slice(0, max));
-    setInvalid(false);
-  };
+  const field = useRef<HTMLInputElement>(null);
+  useEffect(() => field.current?.focus(), []);
   return (
     <form
-      className="tonal stack"
-      aria-labelledby="birth-title"
+      className="tonal stack age"
       onSubmit={async (e) => {
         e.preventDefault();
-        const answer = await backup.answerAge({ day: Number(day), month: Number(month), year: Number(year) });
+        const answer = await backup.answerAge(Number(age));
         if (answer === "invalid") setInvalid(true);
         else if (answer === "adult") void backup.connect();
       }}
     >
       <div>
-        <h3 id="birth-title">Kapan kamu lahir?</h3>
-        <p className="small soft">Diisi dulu sebelum masuk akun. Tanggalnya nggak disimpan.</p>
+        <h3>
+          <label htmlFor="age">Berapa umurmu?</label>
+        </h3>
+        <p className="small soft" id="age-about">
+          Diisi dulu sebelum masuk akun. Umurnya nggak disimpan.
+        </p>
       </div>
-      <div className="birth">
-        <label>
-          <span className="small">Tanggal</span>
-          <input ref={first} className="field" inputMode="numeric" autoComplete="off" value={day} onChange={digits(setDay, 2)} />
-        </label>
-        <label>
-          <span className="small">Bulan</span>
-          <select
-            className="field"
-            value={month}
-            onChange={(e) => {
-              setMonth(e.target.value);
-              setInvalid(false);
-            }}
-          >
-            <option value="" disabled>
-              Pilih
-            </option>
-            {MONTHS.map((m, i) => (
-              <option key={m} value={i + 1}>
-                {m}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          <span className="small">Tahun</span>
-          <input className="field" inputMode="numeric" autoComplete="off" value={year} onChange={digits(setYear, 4)} />
-        </label>
-      </div>
+      <input
+        ref={field}
+        id="age"
+        className="field"
+        inputMode="numeric"
+        autoComplete="off"
+        enterKeyHint="next"
+        aria-describedby="age-about"
+        value={age}
+        onChange={(e) => {
+          setAge(e.target.value.replace(/\D/g, "").slice(0, 3));
+          setInvalid(false);
+        }}
+      />
       {invalid ? (
         <p className="alert flat" role="alert">
-          Tanggalnya belum pas. Coba cek lagi.
+          Umurnya belum pas. Coba cek lagi.
         </p>
       ) : null}
       <div className="grid two">
         <button type="button" className="quiet" onClick={onCancel}>
           Batal
         </button>
-        <button type="submit" className="btn" disabled={!day || !month || year.length < 4}>
+        <button type="submit" className="btn" disabled={!age}>
           Lanjut
         </button>
       </div>

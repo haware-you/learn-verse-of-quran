@@ -1,6 +1,6 @@
 # MurajaahKu: UX flow
 
-Describes version 0.19.0. Screen texts are quoted in Indonesian, as the app shows them.
+Describes version 0.20.0. Screen texts are quoted in Indonesian, as the app shows them.
 
 ## 1. Getting in
 
@@ -78,6 +78,8 @@ flowchart TD
 flowchart TD
   G[Masuk dengan Google] --> A{Berapa umurmu?}
   A -->|Under 18| N[Closed for 24 hours. The game still works]
+  N -->|Ayah atau Bunda mau bantu| M{A sum}
+  M -->|Right| P
   A -->|18 or older| P[Google account picker]
   P --> C{Backup found?}
   C -->|None| U[This device is saved]
@@ -85,11 +87,17 @@ flowchart TD
   C -->|Found, both have progress| Z[Progresmu ada dua: player chooses]
 ```
 
+- The sum keeps small children from wandering through. It does not prove who is answering.
 - On the web, the Google button needs a second tap after the age question, or the browser may
   block Google's window.
 - Inside apps such as Instagram, Google sign-in is blocked by Google. The app says to open Chrome or Safari.
 - **Keluar** signs out and keeps progress on the device. Deleting removes the backup and the
   account, and keeps progress on the device too.
+
+### Reminder, Android only
+
+**Pengingat murajaah** in Atur: explanation, Android's own question, then the time. Refused: Atur
+says so and opens the phone's settings. The website shows nothing about reminders.
 
 ## 6. Pull to refresh
 

@@ -68,6 +68,10 @@ The page promises this within 30 days.
   [Source](https://developers.google.com/terms/api-services-user-data-policy)
 - Keep the store text and pictures from reading as "for kids". If Google decides the app is mainly
   for children, remove the sign-in.
+- A parent may sign in on a child's device after a sum. That is not proof of age. Check Google's
+  current rules on this before the first upload.
+- Notifications: asked for only after the player switches the reminder on. The exact-alarm
+  permission is removed on purpose.
 - No analytics or ads code. Check the Families policy again before adding any.
 - Indonesia's PP 17/2025 has its own rules on children's accounts. Not checked by a lawyer.
 

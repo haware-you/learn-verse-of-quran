@@ -5,6 +5,7 @@ import { localDay } from "../lib/storage.ts";
 import { CountUp } from "./CountUp.tsx";
 import { Guide } from "./Guide.tsx";
 import { Lantern } from "./Lantern.tsx";
+import { hintDue, SaveHint } from "./SaveHint.tsx";
 import { WordBar } from "./WordsScreen.tsx";
 
 const COLOURS = ["var(--sun)", "var(--patch)", "var(--felt)"];
@@ -15,12 +16,15 @@ export function ResultScreen({
   scope,
   onAgain,
   onHome,
+  onSave,
 }: {
   result: Result;
   state: GameState;
   scope: Scope;
   onAgain: () => void;
   onHome: () => void;
+  /** Null when there is a backup already, or none to be had. */
+  onSave: (() => void) | null;
 }) {
   const p = progress(state, localDay());
   const words = scope.mode === "meaning" ? wordProgress(state, localDay(), scope.surah) : null;
@@ -118,6 +122,8 @@ export function ResultScreen({
           </ul>
         </section>
       ) : null}
+
+      {onSave && hintDue(state.rounds) ? <SaveHint onSave={onSave} /> : null}
 
       <div className="actions" data-tone="plain">
         <div className="stack">

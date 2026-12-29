@@ -4,15 +4,19 @@ import { cleanName } from "../lib/storage.ts";
 import { BackupSection } from "./Backup.tsx";
 import type { BackupControls } from "./useBackup.ts";
 import { NameField } from "./NameField.tsx";
+import { ReminderSection } from "./ReminderSection.tsx";
 import { GoalPicker, KnownPicker } from "./Setup.tsx";
+import type { ReminderControls } from "./useReminder.ts";
 
 export function SettingsScreen({
   state,
   backup,
+  reminder,
   onChange,
 }: {
   state: GameState;
   backup: BackupControls;
+  reminder: ReminderControls;
   onChange: (patch: Partial<Pick<GameState, "name" | "known" | "goal" | "haptics">>) => void;
 }) {
   const [name, setName] = useState(state.name);
@@ -47,6 +51,7 @@ export function SettingsScreen({
         <h2 id="goal-title">Target harian</h2>
         <GoalPicker goal={state.goal} onGoal={(goal) => onChange({ goal })} />
       </section>
+      {reminder ? <ReminderSection controls={reminder} /> : null}
       <section className="stack known" aria-labelledby="known-title">
         <div>
           <h2 id="known-title">Surah yang udah hafal</h2>

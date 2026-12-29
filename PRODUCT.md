@@ -26,7 +26,7 @@ Tebak (which surah, which verse next), Susun (word order) and Arti (meaning of k
 - **Jalur:** 48 lanterns from An-Nas backwards. Tapping one plays that surah. No surah is locked.
 - **Arti:** all surahs of Juz 30, or one chosen surah. A surah with fewer than five words gets a shorter session.
 - **Main web address:** opens the parents' page. Anyone who already plays on that device goes straight to the game at `/index.html`. The Android app always opens the game.
-- **Backup:** optional Google sign-in for adults (18+), behind a neutral age question, on Android and the web, in Atur and on the first onboarding step.
+- **Backup:** optional Google sign-in for adults (18+), behind a neutral age question (a child's parent can use their own account), on Android and the web, in Atur and on the first onboarding step.
 - **Onboarding:** nickname (optional), known surahs, daily goal, one practice question. The guide uses the name on Home only.
 - **Progres:** level, mix-ups, badges. **Atur:** the onboarding answers, changeable.
 

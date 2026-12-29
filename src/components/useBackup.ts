@@ -139,6 +139,8 @@ export function useBackup(state: GameState | null, onRestore: (state: GameState)
       if (answer === "minor") await rememberAge({ answer, until: Date.now() + CLOSED_MS });
       return answer;
     },
+    /** A parent signs in on a child's device, with the parent's own account. */
+    parentHelps: () => rememberAge({ answer: "adult" }),
     needsOwnTap,
     /** Loads the sign-in code. Only call this for an adult. */
     prepare: () => run(() => accounts.prepare()),

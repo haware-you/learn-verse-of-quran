@@ -64,6 +64,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 .sky li { display: grid; justify-items: center; gap: 0.375rem; font-size: 0.8125rem; line-height: 1.25; text-align: center; color: var(--on-denim-soft); }
 .example { margin-top: 1.5rem; font-size: 0.9375rem; color: var(--on-denim-soft); }
 
+.devices { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 2rem 3rem; align-items: center; }
+.devices img { display: block; width: 100%; height: auto; }
+
 .routine { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem 4rem; align-items: center; }
 .routine img { justify-self: center; width: min(100%, 330px); height: auto; }
 .routine ol { margin-top: 2rem; display: grid; gap: 1.5rem; counter-reset: step; }
@@ -91,7 +94,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 
 @media (max-width: 900px) {
   .top > a:not(.name, .quiet) { display: none; }
-  .hero, .routine, .faq, .plain { grid-template-columns: minmax(0, 1fr); }
+  .hero, .devices, .routine, .faq, .plain { grid-template-columns: minmax(0, 1fr); }
   .hero { gap: 2.75rem; }
   .worries li { grid-template-columns: minmax(0, 1fr); }
   .games { grid-template-columns: minmax(0, 1fr); gap: 3rem; }

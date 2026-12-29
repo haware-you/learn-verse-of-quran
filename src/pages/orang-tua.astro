@@ -36,7 +36,7 @@ const games = [
 const faq = [
   ["Cocok untuk umur berapa?", "Untuk siapa saja yang sudah bisa membaca huruf Arab dan sedang mengulang Juz 29 atau 30, termasuk orang tuanya. Kalau anak belum lancar membaca, dampingi dulu."],
   ["Bukannya ini nambah waktu layar?", "Iya, sedikit. Makanya satu sesi cuma lima soal dan nggak ada video atau iklan yang bikin anak lanjut menonton. Selesai satu sesi, simpan HP-nya dan minta anak membacakan surahnya."],
-  ["Apa anak perlu bikin akun?", "Nggak. Nama panggilan boleh dikosongkan, dan progres tersimpan di perangkat. Menyimpan progres ke akun Google itu pilihan, dan hanya untuk usia 18 tahun ke atas."],
+  ["Apa anak perlu bikin akun?", "Nggak. Nama panggilan boleh dikosongkan, dan progres tersimpan di perangkat. Menyimpan cadangan ke akun Google itu pilihan. Untuk anak di bawah 18 tahun, pakai akun Google kamu sebagai orang tua."],
   ["Bisa dimainkan tanpa internet?", "Belum. Game-nya perlu internet waktu dibuka."],
   ["Ada di Google Play atau App Store?", "Belum. Sekarang MurajaahKu dimainkan lewat browser di HP atau laptop, jadi nggak perlu pasang apa-apa. Versi aplikasinya menyusul, belum ada tanggalnya."],
   ["Kalau pindah dari HP ke laptop, progresnya ikut?", "Ikut, kalau kamu masuk dengan akun Google yang sama di keduanya. Tanpa akun, progresnya tersimpan di masing-masing perangkat."],
@@ -70,8 +70,8 @@ const faq = [
     <meta property="og:title" content="Anak bosan murajaah? Coba sambil main." />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={`${site}/kenalan/bagikan.jpg`} />
-    <meta property="og:image:width" content="1024" />
-    <meta property="og:image:height" content="500" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="kenalan">
@@ -137,6 +137,16 @@ const faq = [
           </ul>
         </div>
         <p class="example">Contoh tampilan: 48 surah, dari An-Nas mundur sampai Al-Mulk. Anak boleh mulai dari surah mana saja.</p>
+      </section>
+
+      <section class="band">
+        <div class="devices">
+          <div>
+            <h2>Mulai di HP, lanjut di laptop</h2>
+            <p class="lead">Masuk dengan akun Google kamu di keduanya, dan progres anak ikut pindah. Nggak masuk juga nggak apa-apa: progresnya tersimpan di perangkat yang dipakai.</p>
+          </div>
+          <img src="/kenalan/perangkat.webp" alt="MurajaahKu dibuka di laptop dan di HP, dengan lentera dan poin yang sama" width="1740" height="1050" loading="lazy" />
+        </div>
       </section>
 
       <section class="band cloth" id="dampingi">

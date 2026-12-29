@@ -1,6 +1,6 @@
 # MurajaahKu: data
 
-Describes version 0.19.0. **There is no SQL database.** The first plan had three Postgres
+Describes version 0.20.0. **There is no SQL database.** The first plan had three Postgres
 tables. The app now works on the device, so one saved value replaces them.
 
 ## 1. Where everything lives
@@ -17,6 +17,7 @@ flowchart LR
 |---|---|---|
 | Verses, questions, word meanings | `src/data/content.json`, ships with the app | A new version is built |
 | Progress and settings | On the device | After every answer |
+| Reminder time | On the device only, `main-ayat/reminder`. Never in the backup | It is changed in Atur |
 | Backup | Firestore, project `murajaahku-14dad`, Jakarta | After a finished session or a change in Atur |
 
 ## 2. Content

@@ -27,6 +27,7 @@ YANG BIKIN BEDA
 TENANG DIPAKAI
 • Bisa dimainkan tanpa internet dan tanpa akun.
 • Nggak ada iklan.
-• Cadangan ke akun Google bersifat opsional, untuk usia 18 tahun ke atas.
+• Pengingat harian yang bisa kamu nyalain sendiri. Kalau hari itu udah main, nggak diingetin lagi.
+• Cadangan ke akun Google bersifat opsional, untuk usia 18 tahun ke atas atau pakai akun orang tua.
 
 MurajaahKu adalah alat bantu mengulang, bukan pengganti guru. Untuk bacaan dan tajwid, tetap belajar dengan guru, ya.

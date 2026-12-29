@@ -17,6 +17,7 @@ import { Skeleton } from "./Skeleton.tsx";
 import { Tabs, type Tab } from "./Tabs.tsx";
 import { WordsScreen } from "./WordsScreen.tsx";
 import { useBackup } from "./useBackup.ts";
+import { useReminder } from "./useReminder.ts";
 
 type View = { name: "tab"; tab: Tab } | { name: "round" } | { name: "result"; scope: Scope; result: Result };
 const HOME: View = { name: "tab", tab: "home" };
@@ -65,6 +66,7 @@ export default function App() {
   );
 
   const backup = useBackup(state, update);
+  const reminder = useReminder(state);
 
   const go = useCallback((next: View) => {
     setSheet(null);
@@ -169,7 +171,18 @@ export default function App() {
     return (
       <>
         {alert}
-        <ResultScreen result={view.result} state={state} onAgain={() => start(view.scope)} onHome={() => go(backFrom(view.scope))} scope={view.scope} />
+        <ResultScreen result={view.result} state={state} onAgain={() => start(view.scope)} onHome={() => go(backFrom(view.scope))}
+          scope={view.scope}
+          onSave={
+            backup.available && backup.status === "off"
+              ? () => {
+                  go({ name: "tab", tab: "settings" });
+                  // Once Atur is on the page.
+                  setTimeout(() => document.getElementById("backup-title")?.scrollIntoView({ block: "center" }), 60);
+                }
+              : null
+          }
+        />
       </>
     );
   }
@@ -200,7 +213,7 @@ export default function App() {
           />
         ) : null}
         {view.tab === "progress" ? <ProgressScreen state={state} /> : null}
-        {view.tab === "settings" ? <SettingsScreen state={state} backup={backup} onChange={(patch) => update({ ...state, ...patch })} /> : null}
+        {view.tab === "settings" ? <SettingsScreen state={state} backup={backup} reminder={reminder} onChange={(patch) => update({ ...state, ...patch })} /> : null}
       </div>
       <Tabs tab={view.tab} onTab={(tab) => go({ name: "tab", tab })} />
     </>

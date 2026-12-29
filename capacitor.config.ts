@@ -9,6 +9,7 @@ const config: CapacitorConfig = {
   // White clock and battery icons: the app is dark blue in day and night mode.
   plugins: {
     SystemBars: { style: "DARK" },
+    LocalNotifications: { smallIcon: "ic_stat_lantern", iconColor: "#f5b83d" },
     // Without this the plugin refuses every Google sign-in.
     FirebaseAuthentication: { providers: ["google.com"] },
   },

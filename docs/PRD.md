@@ -1,6 +1,6 @@
 # MurajaahKu: product requirements
 
-Describes version 0.19.0, 28 December 2026. The short version of the principles is in
+Describes version 0.20.0, 29 December 2026. The short version of the principles is in
 [PRODUCT.md](../PRODUCT.md). Related: [UX flow](UX-FLOW.md), [data](DATA.md),
 [design system](DESIGN-SYSTEM.md), [Play Store](PLAY-STORE.md).
 
@@ -90,7 +90,13 @@ Practising before the due date never moves a question up. From box 3 a question 
 ## 7. Backup
 
 Optional Google sign-in, for adults (18+), on Android and the web. An age question comes first.
-The age itself is not stored. Under 18, everything except the backup works. Details: [data](DATA.md).
+The age itself is not stored. Under 18, everything except the backup works, and a parent can sign in with the parent's own
+account. After sessions 1, 5, 20, 40 and so on, a player without a backup is told that progress
+is only on this device. Details: [data](DATA.md).
+
+**Reminder, Android only.** Off until switched on in Atur. At most one a day, at a chosen time,
+none on a day already played. Made by the phone itself. Known limits: it can come up to about an
+hour late, some phones stop it to save battery, and it ends after 14 days without opening the app.
 
 ## 8. Requirements that always hold
 

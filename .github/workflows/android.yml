@@ -1,5 +1,5 @@
 # Tests the app, then builds an Android file you can install on a phone for testing.
-# It is a debug build: it cannot be uploaded to Google Play. See docs/PLAY-STORE.md.
+# It is a debug build: it cannot be uploaded to Google Play. For that, see signed.yml.
 name: Android
 on:
   push:

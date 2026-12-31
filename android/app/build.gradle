@@ -8,11 +8,17 @@ def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 // The upload key stays on your computer, in android/keystore.properties (gitignored).
-// Without that file, release builds still work but come out unsigned.
+// Without a key, release builds still work but come out unsigned.
 def keystoreFile = rootProject.file('keystore.properties')
 def keystore = new Properties()
 if (keystoreFile.exists()) {
     keystoreFile.withInputStream { keystore.load(it) }
+} else if (System.getenv('UPLOAD_KEY_FILE')) {
+    // GitHub's signed build. The workflow gets these from the repository's secrets.
+    keystore['storeFile'] = System.getenv('UPLOAD_KEY_FILE')
+    keystore['storePassword'] = System.getenv('UPLOAD_KEY_PASSWORD')
+    keystore['keyAlias'] = 'upload'
+    keystore['keyPassword'] = System.getenv('UPLOAD_KEY_PASSWORD')
 }
 
 android {
@@ -31,7 +37,7 @@ android {
         }
     }
     signingConfigs {
-        if (keystoreFile.exists()) {
+        if (keystore) {
             release {
                 storeFile rootProject.file(keystore['storeFile'])
                 storePassword keystore['storePassword']
@@ -42,7 +48,7 @@ android {
     }
     buildTypes {
         release {
-            if (keystoreFile.exists()) {
+            if (keystore) {
                 signingConfig signingConfigs.release
             }
             minifyEnabled true

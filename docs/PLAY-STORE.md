@@ -9,21 +9,22 @@ Checked 27 December 2026. Google changes these rules, so confirm them in Play Co
    from git.
 2. **Have someone who knows the Qur'an review it** on a real phone: the text, the word
    splitting in Susun, and the marks.
-3. **Create the upload key** on your own computer, and back it up somewhere safe:
+3. **Create the upload key** and back it up with its password. Losing either means this app can
+   no longer be updated on phones that installed it outside Google Play.
    ```bash
-   keytool -genkeypair -v -keystore android/upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
+   keytool -genkeypair -keystore upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=haqstudio"
    ```
-4. **Create `android/keystore.properties`** (gitignored):
-   ```
-   storeFile=upload.jks
-   storePassword=...
-   keyAlias=upload
-   keyPassword=...
-   ```
-5. **Build the upload file**, `android/app/build/outputs/bundle/release/app-release.aab`:
-   ```bash
-   npm run android && cd android && ./gradlew bundleRelease
-   ```
+4. **Add two secrets** in GitHub, Settings > Secrets and variables > Actions:
+   `UPLOAD_KEY_BASE64` (the output of `base64 -w0 upload.jks`) and `UPLOAD_KEY_PASSWORD`.
+5. **Run it:** Actions > Signed app > Run workflow, on `main`. The result holds the APK to install
+   and the AAB to upload to Google Play. The summary shows the key's fingerprints.
+6. **Add the SHA-1 and SHA-256 fingerprints** to the Android app in Firebase, or Google login fails.
+
+To build on your own computer instead, put the key at `android/upload.jks` and create
+`android/keystore.properties` (gitignored) with `storeFile=upload.jks`, `storePassword`,
+`keyAlias=upload` and `keyPassword`, then run `npm run android && cd android && ./gradlew bundleRelease`.
+
+A phone with the test build must uninstall it first, because the key is different. Back up before.
 
 For every later upload, raise `versionCode` in `android/app/build.gradle` by one.
 

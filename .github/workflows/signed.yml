@@ -1,10 +1,11 @@
 # Builds the signed app. Started by hand, on main only: Actions > Signed app > Run workflow.
+# It also publishes the APK as a release, which the download link on the website points to.
 # Needs two repository secrets, UPLOAD_KEY_BASE64 and UPLOAD_KEY_PASSWORD. See docs/PLAY-STORE.md.
 name: Signed app
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write # to publish the release
 jobs:
   build:
     if: github.ref == 'refs/heads/main'
@@ -44,3 +45,15 @@ jobs:
           path: |
             android/app/build/outputs/apk/release/app-release.apk
             android/app/build/outputs/bundle/release/app-release.aab
+      - name: Publish the APK for the download link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          cp android/app/build/outputs/apk/release/app-release.apk MurajaahKu.apk
+          if gh release view "v$VERSION" > /dev/null 2>&1; then
+            echo "::error::v$VERSION is already published. Raise the version, then run this again."
+            exit 1
+          fi
+          gh release create "v$VERSION" MurajaahKu.apk --target "$GITHUB_SHA" --latest \
+            --title "MurajaahKu $VERSION" --notes "APK untuk Android 8 ke atas."

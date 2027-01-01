@@ -17,7 +17,9 @@ Checked 27 December 2026. Google changes these rules, so confirm them in Play Co
 4. **Add two secrets** in GitHub, Settings > Secrets and variables > Actions:
    `UPLOAD_KEY_BASE64` (the output of `base64 -w0 upload.jks`) and `UPLOAD_KEY_PASSWORD`.
 5. **Run it:** Actions > Signed app > Run workflow, on `main`. The result holds the APK to install
-   and the AAB to upload to Google Play. The summary shows the key's fingerprints.
+   and the AAB to upload to Google Play. The summary shows the key's fingerprints. It also publishes
+   the APK as a GitHub release; the download link on `/orang-tua.html` always gives the newest one.
+   A version can be published once, so raise it first.
 6. **Add the SHA-1 and SHA-256 fingerprints** to the Android app in Firebase, or Google login fails.
 
 To build on your own computer instead, put the key at `android/upload.jks` and create

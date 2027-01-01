@@ -26,6 +26,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 .hero h1 { font-size: clamp(1.875rem, 4.3vw, 3.125rem); line-height: 1.15; }
 .hero .lead { font-size: 1.1875rem; color: var(--on-denim-soft); }
 .hero .btn { margin-top: 2rem; width: fit-content; }
+.hero .quiet { margin-top: 0.875rem; width: fit-content; }
+.hero .btn + .quiet { display: flex; }
 .hero .note { margin-top: 1.25rem; font-size: 0.9375rem; color: var(--on-denim-soft); max-width: 44ch; }
 
 .string { position: relative; display: flex; justify-content: space-around; padding: 0 1.5rem; }
@@ -77,6 +79,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 .plain ul { margin-top: 0.75rem; }
 .plain li { padding: 0.875rem 0; border-top: 2px dashed rgb(255 255 255 / 0.25); }
 
+.install { margin: 1.75rem 0 2rem; max-width: 56ch; display: grid; gap: 0.875rem; padding-left: 1.5rem; list-style: decimal; }
+.install li { padding-left: 0.375rem; }
+.install li::marker { color: var(--sun); font-weight: 700; }
+
 .faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2rem 4rem; }
 .faq details { border-top: 2px dashed var(--felt-edge); }
 .faq summary { cursor: pointer; padding: 1.125rem 0; font-weight: 700; }
@@ -105,7 +111,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
   .sky ul { width: 1000px; }
 }
 @media (max-width: 480px) {
-  .kenalan .hero > div > .btn, .kenalan .last .btn { width: 100%; padding: 0 1rem; }
+  .kenalan .hero > div > .btn, .kenalan .hero > div > .quiet, .kenalan .last .btn { width: 100%; padding: 0 1rem; }
   .top .name { font-size: 0.9375rem; }
   .demo-foot img { height: 68px; }
 }

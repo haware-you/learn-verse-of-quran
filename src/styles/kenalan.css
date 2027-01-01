@@ -57,7 +57,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 .games { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin-top: 3rem; }
 .games h3 { margin-top: 1.5rem; color: var(--sun); font-size: 1.25rem; }
 .games p { margin-top: 0.5rem; }
-.phone { display: block; width: 100%; max-width: 300px; height: auto; border: 8px solid #17213f; border-radius: 34px; }
+.phone { display: block; width: 100%; max-width: 300px; height: auto; }
 
 .sky { margin-top: 2.5rem; overflow-x: auto; }
 .sky ul { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem 0.25rem; }

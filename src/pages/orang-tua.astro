@@ -79,6 +79,7 @@ const faq = [
   <body class="kenalan">
     <header class="top">
       <a class="name" href="#atas"><img src="/icon.png" alt="" width="36" height="36" />MurajaahKu</a>
+      <a href="#coba">Coba soal</a>
       <a href="#cara">Cara main</a>
       <a href="#dampingi">Dampingi anak</a>
       <a href="#tanya">Tanya jawab</a>
@@ -88,19 +89,33 @@ const faq = [
     <main id="atas">
       <section class="band hero">
         <div>
-          <h1>Anak bosan murajaah? Coba sambil main.</h1>
+          <h1>Anak bosan murajaah? <span>Coba sambil main.</span></h1>
           <p class="lead">MurajaahKu bantu anak mengulang hafalan Juz 29 dan 30 lewat lima soal pendek, tanpa timer.</p>
           <a class="btn" href="/index.html">Main di browser</a>
           <a class="quiet" href="#android">Download APK Android</a>
           <p class="note">Tanpa iklan dan nggak wajib punya akun. Bisa di HP atau laptop.</p>
         </div>
 
+        <div class="stage">
+          <div class="held" role="img" aria-label="Soal di MurajaahKu: ini surah apa? Jawaban Al-Ma'un dipilih, dan hasilnya betul.">
+            <img src="/kenalan/hero-soal.webp" alt="" width="682" height="1441" fetchpriority="high" />
+            <img class="after" src="/kenalan/hero-betul.webp" alt="" width="682" height="1441" />
+            <i class="tap"></i>
+          </div>
+        </div>
+      </section>
+
+      <section class="band deep try" id="coba">
+        <div>
+          <h2>Coba tiga soal dulu</h2>
+          <p class="lead">Langsung di sini, nggak perlu daftar atau pasang apa-apa. Kamu boleh coba sendiri, boleh juga kasih ke anak.</p>
+        </div>
         <div>
           <div class="string" aria-hidden="true">
             {demo.map(() => <Lantern fill={0} size={76} />)}
           </div>
           <div class="demo" id="demo">
-            <h2 id="ask" tabindex="-1">{demo[0].ask}</h2>
+            <h3 id="ask" tabindex="-1">{demo[0].ask}</h3>
             <div class="sheet"><p class="arabic" lang="ar" dir="rtl" id="ayat">{demo[0].words.join(" ")}</p></div>
             <div class="demo-options" id="options" role="group" aria-labelledby="ask"></div>
             <div class="demo-foot">

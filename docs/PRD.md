@@ -1,6 +1,6 @@
 # MurajaahKu: product requirements
 
-Describes version 0.21.0, 1 January 2027. The short version of the principles is in
+Describes version 0.22.0, 1 January 2027. The short version of the principles is in
 [PRODUCT.md](../PRODUCT.md). Related: [UX flow](UX-FLOW.md), [data](DATA.md),
 [design system](DESIGN-SYSTEM.md), [Play Store](PLAY-STORE.md).
 
@@ -97,6 +97,10 @@ is only on this device. Details: [data](DATA.md).
 **Reminder, Android only.** Off until switched on in Atur. At most one a day, at a chosen time,
 none on a day already played. Made by the phone itself. Known limits: it can come up to about an
 hour late, some phones stop it to save battery, and it ends after 14 days without opening the app.
+
+**Updates, Android app from the website only.** The app finds, downloads and hands over a new
+version; the person confirms in Android's own screen. It cannot be silent. The Google Play edition
+does not contain this, because Google Play forbids it.
 
 ## 8. Requirements that always hold
 

@@ -6,17 +6,21 @@ import type { BackupControls } from "./useBackup.ts";
 import { NameField } from "./NameField.tsx";
 import { ReminderSection } from "./ReminderSection.tsx";
 import { GoalPicker, KnownPicker } from "./Setup.tsx";
+import { VersionLine } from "./Update.tsx";
+import type { UpdateControls } from "./useUpdate.ts";
 import type { ReminderControls } from "./useReminder.ts";
 
 export function SettingsScreen({
   state,
   backup,
   reminder,
+  appUpdate,
   onChange,
 }: {
   state: GameState;
   backup: BackupControls;
   reminder: ReminderControls;
+  appUpdate: UpdateControls;
   onChange: (patch: Partial<Pick<GameState, "name" | "known" | "goal" | "haptics">>) => void;
 }) {
   const [name, setName] = useState(state.name);
@@ -77,6 +81,7 @@ export function SettingsScreen({
         </button>
       </section>
       <BackupSection backup={backup} />
+      <VersionLine update={appUpdate} />
       <footer className="grid two">
         <a className="quiet" href="/sumber.html">
           Sumber teks
@@ -84,6 +89,10 @@ export function SettingsScreen({
         <a className="quiet" href="/privasi.html">
           Privasi
         </a>
+        <p className="small soft center credit">
+          Dibuat oleh Haq Studio
+          <br />© 2026 Haq Studio
+        </p>
       </footer>
     </div>
   );

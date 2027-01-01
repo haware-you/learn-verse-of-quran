@@ -1,6 +1,6 @@
 # MurajaahKu: UX flow
 
-Describes version 0.21.0. Screen texts are quoted in Indonesian, as the app shows them.
+Describes version 0.22.0. Screen texts are quoted in Indonesian, as the app shows them.
 
 ## 1. Getting in
 
@@ -98,6 +98,13 @@ flowchart TD
 
 **Pengingat murajaah** in Atur: explanation, Android's own question, then the time. Refused: Atur
 says so and opens the phone's settings. The website shows nothing about reminders.
+
+### New version, Android app from the website only
+
+The app asks GitHub for the newest release when it opens, and again after 12 hours. If there is one,
+Main and Atur show **Ada versi baru** with **Perbarui**: download with a progress bar, then
+Android's own install question. The first time, Android wants a permission; the card opens that
+setting. Never shown during a session. Atur always shows the version, and **Cek versi baru**.
 
 ## 6. Pull to refresh
 

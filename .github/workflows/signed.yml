@@ -33,24 +33,24 @@ jobs:
           fi
           trap 'rm -f "$UPLOAD_KEY_FILE"' EXIT
           printf '%s' "$UPLOAD_KEY_BASE64" | base64 -di > "$UPLOAD_KEY_FILE"
-          ./gradlew --no-daemon assembleRelease bundleRelease
+          ./gradlew --no-daemon assembleSiteRelease bundlePlayRelease
       - name: Check the signature and show its fingerprints
         run: |
-          APK=android/app/build/outputs/apk/release/app-release.apk
+          APK=android/app/build/outputs/apk/site/release/app-site-release.apk
           TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           "$TOOLS/apksigner" verify --print-certs "$APK" | grep -E "SHA-(1|256) digest" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: murajaahku-signed
           path: |
-            android/app/build/outputs/apk/release/app-release.apk
-            android/app/build/outputs/bundle/release/app-release.aab
+            android/app/build/outputs/apk/site/release/app-site-release.apk
+            android/app/build/outputs/bundle/playRelease/app-play-release.aab
       - name: Publish the APK for the download link
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION=$(node -p "require('./package.json').version")
-          cp android/app/build/outputs/apk/release/app-release.apk MurajaahKu.apk
+          cp android/app/build/outputs/apk/site/release/app-site-release.apk MurajaahKu.apk
           if gh release view "v$VERSION" > /dev/null 2>&1; then
             echo "::error::v$VERSION is already published. Raise the version, then run this again."
             exit 1

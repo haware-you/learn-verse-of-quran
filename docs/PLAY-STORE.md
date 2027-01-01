@@ -24,11 +24,25 @@ Checked 27 December 2026. Google changes these rules, so confirm them in Play Co
 
 To build on your own computer instead, put the key at `android/upload.jks` and create
 `android/keystore.properties` (gitignored) with `storeFile=upload.jks`, `storePassword`,
-`keyAlias=upload` and `keyPassword`, then run `npm run android && cd android && ./gradlew bundleRelease`.
+`keyAlias=upload` and `keyPassword`, then run `npm run android && cd android && ./gradlew bundlePlayRelease`.
 
 A phone with the test build must uninstall it first, because the key is different. Back up before.
 
 For every later upload, raise `versionCode` in `android/app/build.gradle` by one.
+
+## Two editions
+
+| Edition | Built as | Updates |
+|---|---|---|
+| `site` | APK, published as a GitHub release | The app offers and downloads them itself |
+| `play` | AAB, for Google Play | Google Play only. No updater and no install permission inside |
+
+Google Play forbids an app to update itself. Never upload the `site` build there.
+[Source](https://support.google.com/googleplay/android-developer/answer/16273414),
+[permission](https://support.google.com/googleplay/android-developer/answer/12085295)
+
+Running **Signed app** on `main` is what sends an update to phones, so test first and raise
+`version` in `package.json` with `versionName` and `versionCode` in `android/app/build.gradle`.
 
 ## Google's requirements
 

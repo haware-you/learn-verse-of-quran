@@ -1,6 +1,6 @@
 # MurajaahKu: design system
 
-Describes version 0.21.0. The values live in `src/styles/app.css`. If this file and the code
+Describes version 0.22.0. The values live in `src/styles/app.css`. If this file and the code
 disagree, the code is right. Desktop: `desktop.css`. Launch page: `kenalan.css`.
 
 ## 1. Direction

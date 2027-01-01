@@ -18,6 +18,8 @@ import { Skeleton } from "./Skeleton.tsx";
 import { TAB_ORDER, Tabs, type Tab } from "./Tabs.tsx";
 import { WordsScreen } from "./WordsScreen.tsx";
 import { useBackup } from "./useBackup.ts";
+import { UpdateCard } from "./Update.tsx";
+import { useUpdate } from "./useUpdate.ts";
 import { useReminder } from "./useReminder.ts";
 
 type View = { name: "tab"; tab: Tab } | { name: "round" } | { name: "result"; scope: Scope; result: Result };
@@ -72,6 +74,7 @@ export default function App() {
 
   const backup = useBackup(state, update);
   const reminder = useReminder(state);
+  const appUpdate = useUpdate();
 
   const go = useCallback((next: View) => {
     setSheet(null);
@@ -199,6 +202,7 @@ export default function App() {
       <div className="screen with-tabs" style={{ "--side": side } as React.CSSProperties}>
         {alert}
         <BackupChoice backup={backup} state={state} />
+        {view.tab === "home" ? <UpdateCard update={appUpdate} /> : null}
         {view.tab === "home" ? <Home state={state} onStart={start} /> : null}
         {view.tab === "path" ? (
           <PathScreen
@@ -220,7 +224,7 @@ export default function App() {
           />
         ) : null}
         {view.tab === "progress" ? <ProgressScreen state={state} /> : null}
-        {view.tab === "settings" ? <SettingsScreen state={state} backup={backup} reminder={reminder} onChange={(patch) => update({ ...state, ...patch })} /> : null}
+        {view.tab === "settings" ? <SettingsScreen state={state} backup={backup} reminder={reminder} appUpdate={appUpdate} onChange={(patch) => update({ ...state, ...patch })} /> : null}
       </div>
       <Tabs
         tab={view.tab}

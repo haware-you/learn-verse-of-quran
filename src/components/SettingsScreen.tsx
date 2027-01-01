@@ -1,5 +1,7 @@
+import { ChevronRight } from "lucide-react";
 import { useState } from "react";
 import type { GameState } from "../lib/game.ts";
+import { canSupport } from "../lib/support.ts";
 import { cleanName } from "../lib/storage.ts";
 import { BackupSection } from "./Backup.tsx";
 import type { BackupControls } from "./useBackup.ts";
@@ -81,6 +83,17 @@ export function SettingsScreen({
         </button>
       </section>
       <BackupSection backup={backup} />
+      {canSupport() ? (
+        <a className="tonal row between full switch" href="/dukung.html" style={{ textDecoration: "none" }}>
+          <span>
+            <span className="strong">Dukung MurajaahKu</span>
+            <span className="small soft" style={{ display: "block" }}>
+              Buat orang dewasa. Nggak wajib.
+            </span>
+          </span>
+          <ChevronRight size={22} aria-hidden="true" />
+        </a>
+      ) : null}
       <VersionLine update={appUpdate} />
       <footer className="grid two">
         <a className="quiet" href="/sumber.html">

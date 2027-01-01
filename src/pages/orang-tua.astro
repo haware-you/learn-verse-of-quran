@@ -5,6 +5,7 @@ import "@fontsource/amiri/arabic-400.css";
 import "../styles/app.css";
 import "../styles/kenalan.css";
 import { Lantern } from "../components/Lantern.tsx";
+import { SAWERIA } from "../lib/support.ts";
 import { PATH, reference, surahName, verse, vocabulary, wordOf } from "../lib/content.ts";
 
 const site = "https://murajaahku.vercel.app";
@@ -246,6 +247,7 @@ const faq = [
 
     <footer class="foot">
       <a href="/privasi.html">Kebijakan privasi</a>
+      {SAWERIA ? <a href="/dukung.html">Dukung MurajaahKu</a> : null}
       <a href="/hapus-akun.html">Hapus akun</a>
       <a href="/sumber.html">Sumber teks</a>
       <a href="mailto:catalyststudio001@gmail.com">catalyststudio001@gmail.com</a>

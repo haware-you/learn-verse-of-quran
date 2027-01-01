@@ -1,6 +1,6 @@
 # MurajaahKu: data
 
-Describes version 0.21.0. **There is no SQL database.** The first plan had three Postgres
+Describes version 0.21.1. **There is no SQL database.** The first plan had three Postgres
 tables. The app now works on the device, so one saved value replaces them.
 
 ## 1. Where everything lives
@@ -30,6 +30,10 @@ Built by `scripts/build-content.ts`. Never edit `content.json` by hand.
 | `verses` | 995 | surah, ayah, Arabic, Kemenag translation |
 | `questions` | 2,584 | an ID, see below |
 | `words` | 553 | verse, word position, kind, meaning, group |
+
+The source writes open tanween with three code points made for the King Fahd Complex's older
+fonts. The build turns them into the standard ones (U+08F0 to U+08F2), because Amiri draws the old
+ones as other marks. Nothing else in the Arabic changes.
 
 All 114 surahs stay in `data/quran/`, because duplicates are checked against the whole Qur'an.
 

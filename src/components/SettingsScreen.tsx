@@ -58,8 +58,8 @@ export function SettingsScreen({
       {reminder ? <ReminderSection controls={reminder} /> : null}
       <section className="stack known" aria-labelledby="known-title">
         <div>
-          <h2 id="known-title">Surah yang udah hafal</h2>
-          <p className="soft small">Kepakai mulai sesi berikutnya.</p>
+          <h2 id="known-title">Pilihan murajaah</h2>
+          <p className="soft small">Soalnya cuma dari juz yang kamu pilih, mulai sesi berikutnya.</p>
         </div>
         <KnownPicker known={state.known} onKnown={(known) => onChange({ known })} />
       </section>

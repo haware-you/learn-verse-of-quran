@@ -1,13 +1,13 @@
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
-import { PATH, questions, surahName } from "../lib/content.ts";
+import { juzOf, PATH, questions, surahName } from "../lib/content.ts";
 import { currentSurah, progress, type GameState, type Scope } from "../lib/game.ts";
 import { feel } from "../lib/feel.ts";
 import { localDay } from "../lib/storage.ts";
 import { Drawer } from "./Drawer.tsx";
 import { Lantern } from "./Lantern.tsx";
 
-/** Short groups, so the path never shows 48 things at once. */
+/** Short groups, so the path never shows 69 things at once. */
 const PARTS = [
   [114, 105],
   [104, 97],
@@ -15,6 +15,9 @@ const PARTS = [
   [86, 78],
   [77, 72],
   [71, 67],
+  [66, 58],
+  [57, 52],
+  [51, 46],
 ].map(([from, to]) => PATH.filter((n) => n <= from && n >= to));
 
 const STEP = 116;
@@ -44,7 +47,7 @@ export function PathScreen({
   return (
     <div className="stack cascade">
       <header>
-        <h1>Jalur Juz 29 dan 30</h1>
+        <h1>Jalur Juz 26 sampai 30</h1>
         <p className="soft">Ketuk lentera buat pilih surah.</p>
       </header>
       {PARTS.map((part) => (
@@ -94,7 +97,7 @@ function Part({
             {surahName.get(part[0])} sampai {surahName.get(part.at(-1)!)}
           </span>
           <span className="small muted" style={{ display: "block" }}>
-            {full} dari {part.length} lentera udah penuh
+            Juz {juzOf(part[0])}: {full} dari {part.length} lentera udah penuh
           </span>
         </span>
         <ChevronDown size={22} aria-hidden="true" />

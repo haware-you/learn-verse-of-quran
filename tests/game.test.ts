@@ -39,7 +39,7 @@ describe("question pool", () => {
     expect([...verses.values()].filter((v) => juzOf(v.s) === 30).length).toBe(564);
     expect(count(30, "surah")).toBe(564 - 13); // also found in another surah
     expect(count(30, "next")).toBe(527 - 21); // more than one possible next verse
-    expect(verses.size).toBe(564 + 431);
+    expect(verses.size).toBe(564 + 431 + 731);
     // Juz 29 also loses the verses that are too long to fit.
     expect([count(29, "surah"), count(29, "next"), count(29, "order")]).toEqual([396, 381, 302]);
     expect(questions.some((q) => q.type !== "order" && q.key === "83:10")).toBe(false);
@@ -60,7 +60,7 @@ describe("question pool", () => {
       expect(verse(q.key).words.length).toBeLessThanOrEqual(21);
       for (const o of dealItem(q, rand).options) {
         expect(juzOf(q.type === "surah" ? Number(o) : verse(o).s)).toBe(juzOf(q.surah));
-        if (q.type === "next") expect(verse(o).words.length).toBeLessThanOrEqual(juzOf(q.surah) === 29 ? 14 : 21);
+        if (q.type === "next") expect(verse(o).words.length).toBeLessThanOrEqual(juzOf(q.surah) === 29 || q.surah < 57 ? 14 : 21);
       }
     }
   });
@@ -151,7 +151,7 @@ describe("where questions come from", () => {
   const mix: Scope = { mode: "mix", surah: null };
   const surahsOf = (s: GameState) => s.open!.items.map((i) => questionById.get(i.id)!.surah);
   it("follows the path, and moves past what is memorised", () => {
-    expect(PATH.length).toBe(48);
+    expect(PATH.length).toBe(69);
     expect(currentSurah(emptyState())).toBe(114);
     expect(currentSurah({ ...emptyState(), known: [114, 113, 112] })).toBe(111);
     expect(currentSurah({ ...emptyState(), known: [...PATH] })).toBe(114);
@@ -172,12 +172,27 @@ describe("where questions come from", () => {
           for (const n of surahsOf(s)) expect(juzOf(n)).toBe(30);
         }
   });
+  it("stays inside the juz that were chosen", () => {
+    const of = (juz: number) => PATH.filter((n) => juzOf(n) === juz);
+    for (const known of [of(30), of(29), of(28), of(27), of(26), PATH.slice(0, 43), [...of(26), ...of(28)]])
+      for (const mode of ["mix", "guess", "puzzle"] as const) {
+        const allowed = new Set(known.map(juzOf));
+        let s: GameState = { ...emptyState(), known, memory: { "next|112:1": { box: 1, dueOn: DAY, seen: 1, wrong: 1 }, "next|67:1": { box: 1, dueOn: DAY, seen: 1, wrong: 1 }, "next|53:1": { box: 1, dueOn: DAY, seen: 1, wrong: 1 } } };
+        expect(allowed).toContain(juzOf(currentSurah(s)));
+        expect(progress(s, DAY).due).toBe([30, 29, 27].filter((j) => allowed.has(j as 30)).length);
+        for (let seed = 0; seed < 10; seed++) {
+          s = startRound({ ...s, open: null }, { mode, surah: null }, DAY, seeded(seed));
+          expect(s.open!.items.length).toBe(5);
+          for (const n of surahsOf(s)) expect(allowed).toContain(juzOf(n));
+        }
+      }
+  });
   it("plays any single surah, without asking which surah it is", () => {
     for (const surah of PATH) {
       const s = startRound(emptyState(), { mode: "mix", surah }, DAY, seeded(surah));
       const items = s.open!.items;
       expect(new Set(items.map((i) => i.id)).size).toBe(items.length);
-      expect(items.length).toBe(surah === 103 ? 3 : 5);
+      expect(items.length).toBe(({ 103: 3, 65: 3, 66: 2, 49: 4 } as Record<number, number>)[surah] ?? 5);
       expect(items.every((i) => i.id.includes(`|${surah}:`) && !i.id.startsWith("surah|"))).toBe(true);
     }
   });
@@ -260,8 +275,9 @@ describe("saved state", () => {
 describe("Arabic text", () => {
   // Amiri draws these three as other marks: dhammatain became a percent sign.
   it("ships open tanween as the code points the font understands", () => {
-    const all = [...verses.values()].map((v) => v.ar).join(" ");
-    expect(all).not.toMatch(/[\u0656\u0657\u065E]/);
+    const text = (from: number) => [...verses.values()].filter((v) => v.s >= from).map((v) => v.ar).join(" ");
+    const all = text(67);
+    expect(text(1)).not.toMatch(/[\u0656\u0657\u065E]/);
     // The same counts as the King Fahd Complex's own Unicode text of Juz 29 and 30.
     expect(["\u08F0", "\u08F1", "\u08F2"].map((c) => all.split(c).length - 1)).toEqual([282, 146, 173]);
   });

@@ -22,7 +22,7 @@ flowchart TD
 | Step | Asks | Notes |
 |---|---|---|
 | 1 | "Aku panggil kamu siapa?" | May stay empty. Also offers "Masuk dengan Google" to fetch earlier progress |
-| 2 | "Udah hafal surah apa aja?" | Nothing yet, to Al-Fil, to Ad-Duhaa, all of Juz 30, both juz, or pick one by one |
+| 2 | "Mau murajaah yang mana?" | Nothing yet, 10 surahs, half a juz, Juz 30, Juz 29, 1.5, 2, 3 or 5 juz, or pick by juz or surah |
 | 3 | "Mau main berapa sesi sehari?" | Santai 1, Rutin 3, Semangat 5 |
 | 4 | "Coba satu soal dulu" | One practice question, not scored |
 
@@ -48,7 +48,7 @@ flowchart LR
 | **Jalur** | 48 lanterns from An-Nas backwards | Tap a lantern or its name to open that surah. None is locked |
 | **Arti** | Chosen surah, words known, "Kamus kecilmu" | **Main**: a session from that surah or all of them |
 | **Progres** | Level, "Sering ketuker nih", 7 badges | None, it is for reading |
-| **Atur** | Name, goal, memorised surahs, vibration, backup, source and privacy pages | Changes save at once |
+| **Atur** | Name, goal, what to revise, vibration, backup, source and privacy pages | Changes save at once |
 
 ## 4. A session
 

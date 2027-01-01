@@ -6,7 +6,7 @@ Describes version 0.22.0, 1 January 2027. The short version of the principles is
 
 ## 1. What it is
 
-A game for revising Juz 29 and 30, in casual Indonesian. One session is five short questions.
+A game for revising Juz 26 to 30, in casual Indonesian. One session is five short questions.
 It is free, has no ads, needs no account, and keeps progress on the device.
 
 | Where | Status |
@@ -17,7 +17,7 @@ It is free, has no ads, needs no account, and keeps progress on the device.
 
 ## 2. Who it is for
 
-- **Player:** someone memorising or revising Juz 29 or 30, children included.
+- **Player:** someone memorising or revising any of Juz 26 to 30, children included.
 - **Parent:** someone whose child gets bored during murajaah. The launch page speaks to them.
 
 **Job:** find the weak spots (mixed-up surahs, lost sequence, lost word order, forgotten key
@@ -27,12 +27,12 @@ words) and bring them back until they hold.
 
 | Game | Question | Content | Where |
 |---|---|---|---|
-| **Tebak** | "Ini surah apa?" with 4 surahs | 947 questions | Main, Jalur (see note) |
-| | "Ayat berikutnya yang mana?" with 4 verses | 887 questions | Main, Jalur |
-| **Susun** | Put the words of one verse in order | 750 questions | Main, Jalur |
+| **Tebak** | "Ini surah apa?" with 4 surahs | 1,578 questions | Main, Jalur (see note) |
+| | "Ayat berikutnya yang mana?" with 4 verses | 1,384 questions | Main, Jalur |
+| **Susun** | Put the words of one verse in order | 1,124 questions | Main, Jalur |
 | **Arti** | Meaning of one key word, with 4 meanings | 553 words, Juz 30 only | Its own tab |
 
-Together: 48 surahs, 995 verses, 2,584 verse questions and 553 word questions.
+Together: 69 surahs, 1,726 verses, 4,086 verse questions and 553 word questions.
 
 Note: "Ini surah apa?" is never asked after the player picked a surah, because it would answer
 itself. Arti is never mixed into the other games and doesn't fill lanterns.
@@ -41,14 +41,14 @@ itself. Arti is never mixed into the other games and doesn't fill lanterns.
 
 1. A verse that also appears word for word in another surah is left out of "Ini surah apa?".
 2. A verse that is followed by different verses in different places is left out of "Ayat berikutnya".
-3. Both are checked against the whole Qur'an, not only Juz 29 and 30.
+3. Both are checked against the whole Qur'an, not only Juz 26 to 30.
 4. In Susun, a repeated word is right in either place.
 5. In Arti, words close in meaning are never offered against each other.
 
 ### Length limits
 
 - Susun: verses of 3 to 8 words.
-- Tebak: verses of up to 21 words. In Juz 29 the next verse may have up to 14.
+- Tebak: verses of up to 21 words. The next verse may have up to 14, except in Juz 30 and surahs 57 to 66, where it may have 21.
 
 ## 4. A session
 
@@ -61,7 +61,8 @@ itself. Arti is never mixed into the other games and doesn't fill lanterns.
 - Leaving keeps the session. Starting a different one drops only the questions not yet asked.
 
 **What gets asked, in order:** reviews that are due, then new questions, then free practice.
-New questions come from the surahs the player has memorised plus the next one on the path. With
+New questions come from the surahs the player chose plus the next one on the path. Sessions never
+leave the juz those surahs are in, so "Juz 29 saja" never asks about Juz 30, not even for a review. With
 nothing memorised, they come from the first five surahs, starting at An-Nas.
 
 ## 5. Rewards
@@ -148,7 +149,7 @@ Only the abstracts were read. None of these studies tested Qur'an memorisation.
 | First plan | Now | Why |
 |---|---|---|
 | A `/play` section in the study app | A separate app | Aimed at Google Play |
-| Juz 30 only | Juz 29 and 30 | Asked for after 0.6 |
+| Juz 30 only | Juz 26 to 30 | Juz 29 asked for after 0.6, Juz 26 to 28 after 0.22 |
 | Meanings for surahs 105 to 114, 103 words | All of Juz 30, 553 words | Kemenag's own wording could be used |
 | Puzzle rejects a wrong word at once | Place every word, then check | Tests the whole verse instead of guess and tap |
 | Two difficulty levels | One | Hints do that job |
@@ -156,5 +157,5 @@ Only the abstracts were read. None of these studies tested Qur'an memorisation.
 
 ## 13. Not built
 
-Arti for Juz 29, recitation audio, sound effects, other juz, several players on one device,
+Arti for Juz 26 to 29, recitation audio, sound effects, other juz, several players on one device,
 leaderboards, a website that opens without internet.

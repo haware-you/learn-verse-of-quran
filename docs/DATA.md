@@ -26,9 +26,9 @@ Built by `scripts/build-content.ts`. Never edit `content.json` by hand.
 
 | Part | Count | Shape |
 |---|---|---|
-| `surahs` | 48 | number, name, Arabic name |
-| `verses` | 995 | surah, ayah, Arabic, Kemenag translation |
-| `questions` | 2,584 | an ID, see below |
+| `surahs` | 69 | number, name, Arabic name |
+| `verses` | 1,726 | surah, ayah, Arabic, Kemenag translation |
+| `questions` | 4,086 | an ID, see below |
 | `words` | 553 | verse, word position, kind, meaning, group |
 
 The source writes open tanween with three code points made for the King Fahd Complex's older

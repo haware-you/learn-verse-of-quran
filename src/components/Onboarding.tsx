@@ -35,10 +35,10 @@ export function Onboarding({ backup, onDone }: { backup: BackupControls; onDone:
   const name = cleanName(typed);
   const setup = { name, known: known ?? [], goal };
   const correct = choice === PRACTICE.right;
-  const title = ["Aku panggil kamu siapa?", "Udah hafal surah apa aja?", "Mau main berapa sesi sehari?", "Coba satu soal dulu"][step];
+  const title = ["Aku panggil kamu siapa?", "Mau murajaah yang mana?", "Mau main berapa sesi sehari?", "Coba satu soal dulu"][step];
   const about = [
     "Nama panggilan aja, dan boleh dikosongin.",
-    "Nanti soalnya dari sini, plus satu surah berikutnya. Bisa diganti kapan aja.",
+    "Pilih yang udah kamu hafal. Soalnya nggak bakal keluar dari juz itu, dan bisa diganti kapan aja.",
     "Satu sesi isinya 5 soal, nggak pakai timer.",
     "Cuma pemanasan, belum dihitung.",
   ][step];
@@ -62,7 +62,7 @@ export function Onboarding({ backup, onDone }: { backup: BackupControls; onDone:
       {step === 1 ? (
         <GuideSays pose="happy">
           {name ? `Salam kenal, ${name}! ` : "Salam kenal! "}
-          Yuk, nyalain 48 lentera Juz 29 dan 30.
+          Yuk, nyalain lentera surah-surahmu.
         </GuideSays>
       ) : null}
       {step === 2 ? (

@@ -11,7 +11,7 @@ const site = "https://murajaahku.vercel.app";
 // Always the newest APK: the "Signed app" workflow publishes it under this file name.
 const apk = "https://github.com/haware-you/learn-verse-of-quran/releases/latest/download/MurajaahKu.apk";
 const title = "MurajaahKu untuk orang tua";
-const description = "Anak bosan murajaah? Ulang hafalan Juz 29 dan 30 lewat sesi pendek berisi 5 soal. Tanpa iklan dan nggak wajib punya akun.";
+const description = "Anak bosan murajaah? Ulang hafalan Juz 26 sampai 30 lewat sesi pendek berisi 5 soal. Tanpa iklan dan nggak wajib punya akun.";
 
 // The three questions a parent can try. Verses and meanings come from the app's own data.
 const orphan = vocabulary.find((q) => q.id === "mean|107:2|3")!;
@@ -36,11 +36,11 @@ const games = [
   ["arti", "Arti", `Pilih arti kata yang disorot. Ada ${vocabulary.length} kata dari surah-surah Juz 30.`],
 ];
 const faq = [
-  ["Cocok untuk umur berapa?", "Untuk siapa saja yang sudah bisa membaca huruf Arab dan sedang mengulang Juz 29 atau 30, termasuk orang tuanya. Kalau anak belum lancar membaca, dampingi dulu."],
+  ["Cocok untuk umur berapa?", "Untuk siapa saja yang sudah bisa membaca huruf Arab dan sedang mengulang hafalan Juz 26 sampai 30, termasuk orang tuanya. Kalau anak belum lancar membaca, dampingi dulu."],
   ["Bukannya ini nambah waktu layar?", "Iya, sedikit. Makanya satu sesi cuma lima soal dan nggak ada video atau iklan yang bikin anak lanjut menonton. Selesai satu sesi, simpan HP-nya dan minta anak membacakan surahnya."],
   ["Apa anak perlu bikin akun?", "Nggak. Nama panggilan boleh dikosongkan, dan progres tersimpan di perangkat. Menyimpan cadangan ke akun Google itu pilihan. Untuk anak di bawah 18 tahun, pakai akun Google kamu sebagai orang tua."],
   ["Bisa dimainkan tanpa internet?", "Belum. Game-nya perlu internet waktu dibuka."],
-  ["Ada di Google Play atau App Store?", "Belum. Kamu bisa main lewat browser di HP atau laptop, atau download APK-nya dari halaman ini untuk Android."],
+  ["Ada di Google Play atau App Store?", "Belum. Kamu bisa main lewat browser di HP atau laptop, atau download APK-nya dari halaman ini untuk Android. Di iPhone, game-nya bisa ditaruh di Layar Utama."],
   ["Kalau pindah dari HP ke laptop, progresnya ikut?", "Ikut, kalau kamu masuk dengan akun Google yang sama di keduanya. Tanpa akun, progresnya tersimpan di masing-masing perangkat."],
 ];
 ---
@@ -90,7 +90,7 @@ const faq = [
       <section class="band hero">
         <div>
           <h1>Anak bosan murajaah? <span>Coba sambil main.</span></h1>
-          <p class="lead">MurajaahKu bantu anak mengulang hafalan Juz 29 dan 30 lewat lima soal pendek, tanpa timer.</p>
+          <p class="lead">MurajaahKu bantu anak mengulang hafalan Juz 26 sampai 30 lewat lima soal pendek, tanpa timer.</p>
           <a class="btn" href="/index.html">Main di browser</a>
           <a class="quiet" href="#android">Download APK Android</a>
           <p class="note">Tanpa iklan dan nggak wajib punya akun. Bisa di HP atau laptop.</p>
@@ -149,12 +149,12 @@ const faq = [
       <section class="band deep">
         <h2>Satu surah, satu lentera</h2>
         <p class="lead">Makin banyak soal yang terjawab benar, makin terang lenteranya. Sekali lihat, kamu tahu surah mana yang sudah kuat dan mana yang perlu diulang.</p>
-        <div class="sky" tabindex="0" role="group" aria-label="Contoh jalur 48 surah">
+        <div class="sky" tabindex="0" role="group" aria-label="Contoh jalur 69 surah">
           <ul>
             {PATH.map((n, i) => <li><Lantern fill={light(i)} size={42} />{surahName.get(n)}</li>)}
           </ul>
         </div>
-        <p class="example">Contoh tampilan: 48 surah, dari An-Nas mundur sampai Al-Mulk. Anak boleh mulai dari surah mana saja.</p>
+        <p class="example">Contoh tampilan: 69 surah, dari An-Nas mundur sampai Al-Ahqaf. Anak boleh mulai dari surah mana saja.</p>
       </section>
 
       <section class="band">
@@ -206,7 +206,7 @@ const faq = [
 
       <section class="band deep" id="android">
         <h2>Pasang di HP Android</h2>
-        <p class="lead">Isinya sama dengan versi browser, ditambah pengingat harian. Untuk Android 8 ke atas. Di iPhone, main lewat browser dulu, ya.</p>
+        <p class="lead">Isinya sama dengan versi browser, ditambah pengingat harian. Untuk Android 8 ke atas.</p>
         <ol class="install">
           <li>Ketuk tombol download di bawah, lalu buka file-nya.</li>
           <li>Kalau HP minta izin memasang aplikasi dari browser, izinkan. Sesudah selesai, izinnya boleh dimatikan lagi.</li>
@@ -214,6 +214,18 @@ const faq = [
         </ol>
         <a class="quiet" href={apk}>Download APK</a>
         <p class="example">Kalau ada versi baru, aplikasinya kasih tahu dan bisa langsung diperbarui dari situ. Progresnya tetap ada.</p>
+      </section>
+
+      <section class="band" id="iphone">
+        <h2>Pasang di iPhone</h2>
+        <p class="lead">Nggak perlu download. Taruh ikonnya di Layar Utama, dan MurajaahKu terbuka layar penuh seperti aplikasi.</p>
+        <ol class="install">
+          <li>Buka <a href="/index.html">game-nya</a> di Safari.</li>
+          <li>Ketuk tombol Bagikan, kotak dengan panah ke atas. Kalau nggak kelihatan, ketuk tombol titik tiga dulu.</li>
+          <li>Gulir ke bawah, lalu pilih Tambah ke Layar Utama.</li>
+          <li>Kalau ada pilihan Buka sebagai App Web, nyalakan. Lalu ketuk Tambah.</li>
+        </ol>
+        <p class="example">Progres di Safari nggak ikut pindah ke ikon ini, jadi pasang dulu sebelum mulai main. Pengingat harian belum ada di iPhone.</p>
       </section>
 
       <section class="band cloth" id="tanya">

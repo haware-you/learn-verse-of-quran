@@ -64,7 +64,7 @@ export type GameState = {
   onboarded: boolean;
   /** What the guide calls the player. Empty when they would rather not say. */
   name: string;
-  /** Surahs the player says they have memorised. New questions come from these first. */
+  /** Surahs the player has memorised and wants to revise. Questions stay inside the juz of these. */
   known: number[];
   /** Rounds a day. */
   goal: number;
@@ -189,16 +189,27 @@ export function dealItem(q: Question, rand: Rand): Item {
 const isLit = (m: Memory | undefined) => !!m && m.box >= 2;
 
 /**
- * The surah to work on now: the first one on the path that is not yet memorised and not yet
+ * The surahs a round may ask about when no single surah was picked: every surah in the juz the
+ * player chose from. Someone revising Juz 29 is never asked about Juz 30. Everything, while
+ * nothing is chosen.
+ */
+export function reach(state: GameState): number[] {
+  const juz = new Set(state.known.map(juzOf));
+  return juz.size ? PATH.filter((n) => juz.has(juzOf(n))) : PATH;
+}
+
+/**
+ * The surah to work on now: the first one within reach that is not yet memorised and not yet
  * full of light. Once those run out, the first that is not strong.
  */
 export function currentSurah(state: GameState): number {
   const open = (n: number) => questions.some((q) => q.surah === n && !isLit(state.memory[q.id]));
+  const path = reach(state);
   return (
-    PATH.find((n) => !state.known.includes(n) && open(n)) ??
-    PATH.find(open) ??
-    PATH.find((n) => questions.some((q) => q.surah === n && (state.memory[q.id]?.box ?? 0) < STRONG_BOX)) ??
-    PATH[0]
+    path.find((n) => !state.known.includes(n) && open(n)) ??
+    path.find(open) ??
+    path.find((n) => questions.some((q) => q.surah === n && (state.memory[q.id]?.box ?? 0) < STRONG_BOX)) ??
+    path[0]
   );
 }
 
@@ -210,7 +221,7 @@ export function currentSurah(state: GameState): number {
 function window(state: GameState, fresh: Question[]): Set<number> {
   const left = new Set(fresh.map((q) => q.surah));
   if (!state.known.length) return new Set(PATH.filter((n) => left.has(n)).slice(0, 5));
-  const next = PATH.find((n) => !state.known.includes(n) && left.has(n));
+  const next = reach(state).find((n) => !state.known.includes(n) && left.has(n));
   return new Set([...state.known.filter((n) => left.has(n)), ...(next ? [next] : [])]);
 }
 
@@ -230,11 +241,12 @@ function pickWords(state: GameState, surah: number | null, today: string, rand: 
 /** Due reviews first, then new questions, then free practice. */
 export function pickQuestions(state: GameState, scope: Scope, today: string, rand: Rand): Question[] {
   if (scope.mode === "meaning") return pickWords(state, scope.surah, today, rand);
+  const within = new Set(reach(state));
   const pool = questions.filter(
     (q) =>
       (scope.mode === "mix" || modeOf(q.type) === scope.mode) &&
       // "Which surah is this?" gives itself away when the player has just picked the surah.
-      (scope.surah === null || (q.surah === scope.surah && q.type !== "surah")),
+      (scope.surah === null ? within.has(q.surah) : q.surah === scope.surah && q.type !== "surah"),
   );
   const due = pool
     .filter((q) => state.memory[q.id] && state.memory[q.id].dueOn <= today)
@@ -456,6 +468,8 @@ export function hint(state: GameState, rand: Rand): GameState {
 
 export function progress(state: GameState, today: string) {
   const surahs = new Map<number, { total: number; lit: number; strong: number }>();
+  // Only what the next round would really ask.
+  const within = new Set(reach(state));
   let due = 0;
   for (const q of questions) {
     const row = surahs.get(q.surah) ?? { total: 0, lit: 0, strong: 0 };
@@ -463,7 +477,7 @@ export function progress(state: GameState, today: string) {
     row.total++;
     if (isLit(m)) row.lit++;
     if (m && m.box >= STRONG_BOX) row.strong++;
-    if (m && m.dueOn <= today) due++;
+    if (m && m.dueOn <= today && within.has(q.surah)) due++;
     surahs.set(q.surah, row);
   }
   const map = [...surahs].map(([n, row]) => ({ n, name: surahName.get(n)!, ...row }));

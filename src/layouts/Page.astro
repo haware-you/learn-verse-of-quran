@@ -5,7 +5,7 @@ import "@fontsource/amiri/arabic-400.css";
 import "../styles/app.css";
 import "../styles/desktop.css";
 
-const { title, description = "Hafal urutan dan surah ayat Juz 29 dan 30 lewat permainan singkat." } = Astro.props;
+const { title, description = "Murajaah Juz 26 sampai 30 lewat permainan singkat." } = Astro.props;
 ---
 
 <!doctype html>
@@ -16,6 +16,12 @@ const { title, description = "Hafal urutan dan surah ayat Juz 29 dan 30 lewat pe
     <meta name="description" content={description} />
     <meta name="theme-color" content="#3b4f80" />
     <link rel="icon" href="/icon.png" />
+    {/* iPhone: Safari > Share > Add to Home Screen opens the game full screen, under this icon. */}
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="MurajaahKu" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>{title}</title>
   </head>
   <body>

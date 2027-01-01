@@ -1,6 +1,6 @@
 # Product
 
-**For:** someone memorising or revising Juz 29 or 30 who has a few minutes and a phone.
+**For:** someone memorising or revising any of Juz 26 to 30 who has a few minutes and a phone.
 
 **Job:** find the weak spots in memory (mixed-up surahs, lost sequence, lost word order) and
 bring them back until they hold.

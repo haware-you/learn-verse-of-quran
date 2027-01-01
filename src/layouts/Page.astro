@@ -23,6 +23,7 @@ const { title, description = "Murajaah Juz 26 sampai 30 lewat permainan singkat.
     <meta name="apple-mobile-web-app-title" content="MurajaahKu" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>{title}</title>
+    <slot name="head" />
   </head>
   <body>
     <main><slot /></main>

@@ -1,0 +1,36 @@
+---
+import Page from "../layouts/Page.astro";
+---
+
+{/* For the maker: GitHub's own public download counts. Nothing is stored and no visitor is tracked. */}
+<Page title="Jumlah download | MurajaahKu">
+  <meta name="robots" content="noindex" slot="head" />
+  <div class="screen"><article class="stack prose">
+    <h1>Jumlah download</h1>
+    <p id="total" role="status">Sebentar…</p>
+    <ul id="list"></ul>
+    <p class="small soft">
+      Angka dari GitHub. Yang dihitung jumlah download, bukan jumlah orang: download dua kali tetap dihitung dua.
+      Sampai versi 0.22.0, download dari website dan update di aplikasi masih tercampur, jadi nggak ikut dijumlah.
+    </p>
+  </article></div>
+  <script>
+    import { countDownloads } from "../lib/downloads.ts";
+    const total = document.getElementById("total")!;
+    try {
+      const answer = await fetch("https://api.github.com/repos/haware-you/learn-verse-of-quran/releases?per_page=100");
+      if (!answer.ok) throw new Error(`HTTP ${answer.status}`);
+      const { website, versions } = countDownloads(await answer.json());
+      total.textContent = `${website} download dari website`;
+      document.getElementById("list")!.append(
+        ...versions.map((v) => {
+          const li = document.createElement("li");
+          li.textContent = v.website === null ? `${v.version}: ${v.app} (tercampur)` : `${v.version}: ${v.website} dari website, ${v.app} update di aplikasi`;
+          return li;
+        }),
+      );
+    } catch {
+      total.textContent = "Belum bisa ambil angkanya dari GitHub. Coba lagi nanti.";
+    }
+  </script>
+</Page>

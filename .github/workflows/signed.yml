@@ -51,9 +51,12 @@ jobs:
         run: |
           VERSION=$(node -p "require('./package.json').version")
           cp android/app/build/outputs/apk/site/release/app-site-release.apk MurajaahKu.apk
+          # The same app under two names, so GitHub counts them apart: the website links to
+          # MurajaahKu-Android.apk, and updates inside the app download MurajaahKu.apk.
+          cp MurajaahKu.apk MurajaahKu-Android.apk
           if gh release view "v$VERSION" > /dev/null 2>&1; then
             echo "::error::v$VERSION is already published. Raise the version, then run this again."
             exit 1
           fi
-          gh release create "v$VERSION" MurajaahKu.apk --target "$GITHUB_SHA" --latest \
+          gh release create "v$VERSION" MurajaahKu-Android.apk MurajaahKu.apk --target "$GITHUB_SHA" --latest \
             --title "MurajaahKu $VERSION" --notes "APK untuk Android 8 ke atas."

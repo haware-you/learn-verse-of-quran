@@ -108,3 +108,10 @@ The page promises this within 30 days.
 Needs a Mac with Xcode and an Apple developer account. Run `npm i @capacitor/ios`, then
 `npx cap add ios`. Apple can reject apps that feel like a repackaged website (guideline 4.2),
 so test it as an app first.
+
+## Counting downloads
+
+Open [murajaahku.vercel.app/unduhan.html](https://murajaahku.vercel.app/unduhan.html). Each release holds
+the same APK twice: the website links to `MurajaahKu-Android.apk`, and the updater inside the app fetches
+`MurajaahKu.apk`, so GitHub counts them apart. Releases up to 0.22.0 mix the two. Don't delete old
+releases: their counts go with them.

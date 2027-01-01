@@ -16,6 +16,7 @@ import {
 } from "../lib/game.ts";
 import { HINTS_PER_ROUND } from "../lib/rules.ts";
 import { feel } from "../lib/feel.ts";
+import { sparks } from "../lib/motion.ts";
 import { localDay } from "../lib/storage.ts";
 import { Guide, GuideSays } from "./Guide.tsx";
 
@@ -56,7 +57,15 @@ export function RoundScreen({
   const shown = done?.shown ?? shownFrom(state.open);
 
   useEffect(() => {
-    if (done) nextButton.current?.focus({ preventScroll: true });
+    if (!done) return;
+    nextButton.current?.focus({ preventScroll: true });
+    const { correct, combo } = done.outcome;
+    if (!correct) return;
+    const count = combo >= 10 ? 18 : combo >= 5 ? 14 : 9;
+    // Next to a verse the light stays inside the answer panel.
+    const tile = document.querySelector(".tile[data-moves='true'][data-state='right']");
+    if (tile) sparks(tile, count, 150, "down", 90);
+    else sparks(document.querySelector(".actions .guide"), count, 46, "around", 260);
   }, [done]);
 
   if (!shown) return null;
@@ -116,7 +125,7 @@ export function RoundScreen({
             disabled={!!outcome || !canHint(round)}
             onClick={() => onState(hint(state, Math.random))}
           >
-            <Lightbulb size={22} aria-hidden="true" />
+            <Lightbulb key={round.hints} className={round.hints ? "flash" : undefined} size={22} aria-hidden="true" />
             {HINTS_PER_ROUND - round.hints}
           </button>
         ) : null}
@@ -140,6 +149,8 @@ export function RoundScreen({
       ) : (
         <ChoiceQuestion key={key} item={item} question={question} choice={done?.choice[0] ?? null} onSubmit={submit} />
       )}
+
+      {outcome && (outcome.combo === 3 || (outcome.combo > 0 && outcome.combo % 5 === 0)) ? <div className="heat" aria-hidden="true" /> : null}
 
       {outcome ? (
         <div className="actions" data-tone={outcome.correct ? "ok" : "no"}>

@@ -180,7 +180,7 @@ h1:focus { outline: none; }
   opacity: 0.35;
   pointer-events: none;
 }
-.btn:active:not(:disabled) { transform: translateY(5px) scale(0.96); box-shadow: none; }
+.btn:active:not(:disabled) { transform: translateY(5px) var(--press); box-shadow: none; }
 .btn:disabled { background: var(--unlit); box-shadow: none; color: var(--on-denim); cursor: default; }
 .btn:disabled::after { border-color: currentColor; }
 .btn.huge { min-height: 76px; font-size: 1.25rem; border-radius: 26px; }
@@ -383,7 +383,7 @@ details[open] > summary svg { transform: rotate(180deg); }
   text-align: start;
   transition: transform 100ms ease-out;
 }
-.tile[data-moves="true"]:active:not([aria-disabled="true"]) { transform: scale(0.96); }
+.tile[data-moves="true"]:active:not([aria-disabled="true"]) { transform: var(--press); }
 .tile:active:not([aria-disabled="true"]) { background: var(--sheet); border-color: var(--sun); }
 .tile .arabic-sm { padding-top: 0.625rem; }
 .tile[aria-disabled="true"] { cursor: default; }
@@ -455,8 +455,8 @@ details[open] > summary svg { transform: rotate(180deg); }
 
 /* Micro-interactions ------------------------------------------------------- */
 /*
-  One rule: a movement reports something that happened. Under half a second, transform and
-  opacity only, and never on a verse.
+  One rule: a movement reports something that happened. Short, transform and opacity
+  wherever possible, and never on a verse.
 */
 /* Down at once, back up on a spring: a slow press would feel like a missed tap. */
 :root { --spring: 320ms cubic-bezier(0.34, 1.6, 0.6, 1); --out: cubic-bezier(0.16, 1, 0.3, 1); }
@@ -468,7 +468,12 @@ details[open] > summary svg { transform: rotate(180deg); }
 
 /* Lists arrive one after another. From the eighth item on they arrive together, so nobody waits.
    Sheets do not travel: they hold verses, and a verse never moves. */
-@keyframes arrive { from { transform: translateY(16px); opacity: 0; } }
+/* A tab comes in from the side it sits on. Lists inside it, and every other screen, rise. */
+@keyframes arrive { from { transform: translate(calc(var(--side, 0) * 32px), calc((1 - var(--side, 0) * var(--side, 0)) * 16px)); opacity: 0; } }
+.cascade > * { --side: 0; }
+.with-tabs { overflow-x: clip; }
+.with-tabs > .cascade > * { --side: inherit; }
+.with-tabs > .cascade > * > * { --side: 0; }
 .cascade > :not(.sheet, ul, dialog) { animation: arrive 700ms var(--out) backwards; animation-delay: calc(40ms * var(--i, 7)); }
 /* Anything holding Qur'an text fades in where it stands. */
 @keyframes appear { from { opacity: 0; } }
@@ -481,7 +486,7 @@ details[open] > summary svg { transform: rotate(180deg); }
 .cascade > :nth-child(5) { --i: 4; }
 .cascade > :nth-child(6) { --i: 5; }
 .cascade > :nth-child(7) { --i: 6; }
-.quiet:active:not(:disabled), .google:active:not(:disabled), .option:active { transform: scale(0.96); }
+.quiet:active:not(:disabled), .google:active:not(:disabled), .option:active { transform: var(--press); }
 summary:active { transform: scale(0.98); }
 .tab:active svg { transform: scale(0.8); }
 
@@ -556,7 +561,47 @@ html { overscroll-behavior-y: contain; }
 .switch[aria-checked="true"] .knob { background: var(--sun); }
 .switch[aria-checked="true"] .knob::after { transform: translateX(24px); background: var(--ink); }
 
+/* A control leans to where it was pressed. motion.ts says where that was, from -1 to 1. */
+:is(.btn, .quiet, .google, .option, .tile) { --press: perspective(520px) rotateX(calc(var(--lean-y, 0) * -9deg)) rotateY(calc(var(--lean-x, 0) * 7deg)) scale(0.96); }
+
+/* A round opens as a circle from the button that started it. Nothing inside it travels. */
+[data-opening]::view-transition-old(root) { animation: none; }
+[data-opening]::view-transition-new(root) { animation: open-up 620ms cubic-bezier(0.5, 0, 0.3, 1); mix-blend-mode: normal; }
+@keyframes open-up { from { clip-path: circle(0 at var(--press-x) var(--press-y)); } to { clip-path: circle(115vmax at var(--press-x) var(--press-y)); } }
+
+/* Lantern light: sparks for a right answer and for each star that lands. */
+.sparks { position: fixed; z-index: 12; width: 0; height: 0; pointer-events: none; }
+.sparks i { position: absolute; left: -9px; top: -3px; width: 18px; height: 6px; border-radius: 3px; }
+@keyframes slam { 0% { transform: scale(2.6) rotate(-28deg); opacity: 0; } 55% { transform: scale(0.84) rotate(6deg); opacity: 1; } 78% { transform: scale(1.08) rotate(-2deg); } 100% { transform: none; } }
+.slam { animation: slam 400ms ease-in both; }
+
+/* A combo of three, five, ten and so on warms the edge of the screen, once. */
+/* Behind everything, so it never tints a verse. */
+.round { isolation: isolate; }
+.heat { position: fixed; z-index: -1; inset: 0; margin: 0 !important; pointer-events: none; box-shadow: inset 0 0 72px 10px var(--sun); opacity: 0; animation: heat 1000ms ease-out; }
+@keyframes heat { 25% { opacity: 0.85; } }
+
+/* The verse is complete: its frames light up one after another, in reading order. */
+.line > li:nth-child(2) > .word { animation-delay: 70ms; }
+.line > li:nth-child(3) > .word { animation-delay: 140ms; }
+.line > li:nth-child(4) > .word { animation-delay: 210ms; }
+.line > li:nth-child(5) > .word { animation-delay: 280ms; }
+.line > li:nth-child(n + 6) > .word { animation-delay: 350ms; }
+
+@keyframes bump { 40% { transform: scaleY(1.7); } }
+.pips li[data-new="true"][data-s="ok"] { animation: bump 420ms ease-out 120ms; }
+@keyframes flash { 30% { transform: scale(1.35) rotate(-10deg); color: var(--sun); filter: drop-shadow(0 0 8px var(--sun)); } }
+.flash { animation: flash 560ms ease-out; }
+
+/* Lanterns on the path come closer as they scroll into view. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes nearer { from { scale: 0.62; opacity: 0.35; } }
+    .stop .lantern:not(.sway) { animation: nearer linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  .scraps { display: none; }
+  .scraps, .heat { display: none; }
 }

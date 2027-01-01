@@ -1,6 +1,6 @@
 # MurajaahKu: product requirements
 
-Describes version 0.20.0, 29 December 2026. The short version of the principles is in
+Describes version 0.21.0, 1 January 2027. The short version of the principles is in
 [PRODUCT.md](../PRODUCT.md). Related: [UX flow](UX-FLOW.md), [data](DATA.md),
 [design system](DESIGN-SYSTEM.md), [Play Store](PLAY-STORE.md).
 

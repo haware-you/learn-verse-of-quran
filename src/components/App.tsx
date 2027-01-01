@@ -3,6 +3,7 @@ import { Capacitor } from "@capacitor/core";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { startRound, type GameState, type Result, type Scope } from "../lib/game.ts";
 import { setHaptics } from "../lib/feel.ts";
+import { listenForPresses, openFromPress } from "../lib/motion.ts";
 import { loadState, localDay, saveState } from "../lib/storage.ts";
 import { BackupChoice } from "./Backup.tsx";
 import { Home } from "./Home.tsx";
@@ -14,7 +15,7 @@ import { ResultScreen } from "./ResultScreen.tsx";
 import { RoundScreen } from "./RoundScreen.tsx";
 import { SettingsScreen } from "./SettingsScreen.tsx";
 import { Skeleton } from "./Skeleton.tsx";
-import { Tabs, type Tab } from "./Tabs.tsx";
+import { TAB_ORDER, Tabs, type Tab } from "./Tabs.tsx";
 import { WordsScreen } from "./WordsScreen.tsx";
 import { useBackup } from "./useBackup.ts";
 import { useReminder } from "./useReminder.ts";
@@ -43,6 +44,10 @@ export default function App() {
   const [scope, setScope] = useState<Scope>({ mode: "mix", surah: null });
   const [loadFailed, setLoadFailed] = useState(false);
   const [unsaved, setUnsaved] = useState(false);
+  /** Which side a tab comes in from: 1 from the right, -1 from the left. */
+  const [side, setSide] = useState(0);
+
+  useEffect(listenForPresses, []);
 
   const load = useCallback(() => {
     loadState().then(setState, () => setLoadFailed(true));
@@ -113,9 +118,11 @@ export default function App() {
 
   const start = (next: Scope, from: GameState = state) => {
     const started = startRound(from, next, localDay(), Math.random);
-    if (started !== state) update(started);
-    setScope(next);
-    go({ name: "round" });
+    openFromPress(() => {
+      if (started !== state) update(started);
+      setScope(next);
+      go({ name: "round" });
+    });
   };
 
   if (!state.onboarded) {
@@ -189,7 +196,7 @@ export default function App() {
   return (
     <>
       <PullToRefresh onRefresh={refresh} />
-      <div className="screen with-tabs">
+      <div className="screen with-tabs" style={{ "--side": side } as React.CSSProperties}>
         {alert}
         <BackupChoice backup={backup} state={state} />
         {view.tab === "home" ? <Home state={state} onStart={start} /> : null}
@@ -215,7 +222,13 @@ export default function App() {
         {view.tab === "progress" ? <ProgressScreen state={state} /> : null}
         {view.tab === "settings" ? <SettingsScreen state={state} backup={backup} reminder={reminder} onChange={(patch) => update({ ...state, ...patch })} /> : null}
       </div>
-      <Tabs tab={view.tab} onTab={(tab) => go({ name: "tab", tab })} />
+      <Tabs
+        tab={view.tab}
+        onTab={(tab) => {
+          setSide(Math.sign(TAB_ORDER.indexOf(tab) - TAB_ORDER.indexOf(view.tab)));
+          go({ name: "tab", tab });
+        }}
+      />
     </>
   );
 }

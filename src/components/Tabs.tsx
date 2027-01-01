@@ -10,6 +10,7 @@ const TABS = [
   { id: "progress", label: "Progres", Icon: ChartNoAxesColumn },
   { id: "settings", label: "Atur", Icon: Settings2 },
 ] as const;
+export const TAB_ORDER: Tab[] = TABS.map((t) => t.id);
 
 /** A felt bar with a dip that slides to the active tab, and a button that hops into it. */
 export function Tabs({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {

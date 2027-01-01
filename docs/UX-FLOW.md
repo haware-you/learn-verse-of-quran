@@ -1,6 +1,6 @@
 # MurajaahKu: UX flow
 
-Describes version 0.20.0. Screen texts are quoted in Indonesian, as the app shows them.
+Describes version 0.21.0. Screen texts are quoted in Indonesian, as the app shows them.
 
 ## 1. Getting in
 

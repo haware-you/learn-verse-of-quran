@@ -1,6 +1,6 @@
 # MurajaahKu: data
 
-Describes version 0.20.0. **There is no SQL database.** The first plan had three Postgres
+Describes version 0.21.0. **There is no SQL database.** The first plan had three Postgres
 tables. The app now works on the device, so one saved value replaces them.
 
 ## 1. Where everything lives

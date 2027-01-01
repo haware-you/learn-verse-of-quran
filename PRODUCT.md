@@ -42,7 +42,7 @@ pictures in `public/guide/`.
 
 Colour runs 60:30:10: denim, felt, then sun and patch. The third share goes to the main action,
 what is chosen and what is earned. Every movement or vibration reports something that happened,
-and no verse ever moves; only the loose words in Susun react to a tap. Lists arrive one after another (700 ms, 40 ms apart) and buttons spring back after a press. Vibration can be switched off, and reduced motion is respected.
+and no verse ever moves; only the loose words in Susun react to a tap. Lists arrive one after another (700 ms, 40 ms apart) and buttons lean towards the finger and spring back. A right answer gives off sparks, and a round opens from the button that started it. Vibration can be switched off, and reduced motion is respected.
 
 ## Voice
 

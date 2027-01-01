@@ -1,6 +1,6 @@
 # MurajaahKu: design system
 
-Describes version 0.20.0. The values live in `src/styles/app.css`. If this file and the code
+Describes version 0.21.0. The values live in `src/styles/app.css`. If this file and the code
 disagree, the code is right. Desktop: `desktop.css`. Launch page: `kenalan.css`.
 
 ## 1. Direction
@@ -86,12 +86,20 @@ Never use colour alone: right, wrong and chosen also have an icon.
 | Motion | Value |
 |---|---|
 | Lists arrive | 700 ms, `cubic-bezier(0.16, 1, 0.3, 1)`, 40 ms apart, together from the eighth |
-| Press | Down in 90 ms to 0.96, back on a 520 ms spring |
+| Press | Down in 90 ms to 0.96, leaning up to 9 degrees to where it was pressed, back on a 520 ms spring |
+| Round opens | A circle from the button that was pressed, 620 ms. Browsers without view transitions just switch |
+| Tab changes | The new tab comes in 32 px from the side it sits on |
+| Right answer | Sparks of lantern light, 860 ms: 9, 14 from combo 5, 18 from combo 10 |
+| Combo of 3, 5, 10, 15... | The screen's edge warms once, 1 s, behind everything |
+| Stars on the result | Land one by one, 260 ms apart, with sparks and a vibration |
+| Lanterns on the path | Come closer as they scroll into view |
+| Home lantern and guide | Swing or hop when touched, just for fun |
 | Lantern light | 700 ms |
 | Sheet closes | 180 ms |
 
 1. Every movement or vibration reports something that happened.
-2. **A verse never moves.** It may only fade in. In Susun, loose words react to a tap.
+2. **A verse never moves.** It may only fade in. Sparks start below it or inside the answer
+   panel, the warm edge sits behind it, and a word tile never leans. In Susun, loose words react to a tap.
 3. With reduced motion set on the device, movement is off.
 4. Vibration works in the Android app only and can be switched off.
 

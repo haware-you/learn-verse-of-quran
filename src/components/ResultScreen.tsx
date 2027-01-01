@@ -1,4 +1,7 @@
 import { Star } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { feel } from "../lib/feel.ts";
+import { sparks } from "../lib/motion.ts";
 import { nextKey, questionById, reference, surahName, verse, wordOf } from "../lib/content.ts";
 import { progress, wordProgress, type GameState, type Result, type Scope } from "../lib/game.ts";
 import { localDay } from "../lib/storage.ts";
@@ -7,6 +10,9 @@ import { Guide } from "./Guide.tsx";
 import { Lantern } from "./Lantern.tsx";
 import { hintDue, SaveHint } from "./SaveHint.tsx";
 import { WordBar } from "./WordsScreen.tsx";
+
+/** When star n lands, in milliseconds. */
+const landsAt = (n: number) => 120 + n * 260;
 
 const COLOURS = ["var(--sun)", "var(--patch)", "var(--felt)"];
 
@@ -35,6 +41,17 @@ export function ResultScreen({
       ? "Target hari ini beres!"
       : "Sesi selesai";
 
+  const stars = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const timers = [1, 2, 3].filter((n) => n <= result.stars).map((n) =>
+      setTimeout(() => {
+        sparks(stars.current?.children[n - 1], n === 3 ? 16 : 10, n === 3 ? 92 : 62);
+        feel.tap();
+      }, landsAt(n)),
+    );
+    return () => timers.forEach(clearTimeout);
+  }, [result]);
+
   return (
     <div className="screen with-bar stack gap-l">
       {party ? (
@@ -49,9 +66,9 @@ export function ResultScreen({
       ) : null}
 
       <section className="center stack">
-        <div className="row middle" role="img" aria-label={`${result.stars} dari 3 bintang`}>
+        <div ref={stars} className="row middle" role="img" aria-label={`${result.stars} dari 3 bintang`}>
           {[1, 2, 3].map((n) => (
-            <span key={n} className="pop sunny" style={{ animationDelay: `${n * 160}ms` }} aria-hidden="true">
+            <span key={n} className={`sunny ${n <= result.stars ? "slam" : "pop"}`} style={{ animationDelay: `${landsAt(n) - 220}ms` }} aria-hidden="true">
               <Star
                 size={n === 2 ? 76 : 58}
                 strokeWidth={1.5}
@@ -66,7 +83,7 @@ export function ResultScreen({
         </div>
         <h1>{title}</h1>
         <p className="display sunny" style={{ fontSize: "1.25rem" }}>
-          +<CountUp to={result.points} delay={500} /> poin
+          +<CountUp to={result.points} delay={900} /> poin
         </p>
         <p className="soft">
           {result.correct} dari {result.total} benar, kombo {result.bestCombo}, {result.hints ? `pakai ${result.hints} petunjuk` : "tanpa petunjuk"}

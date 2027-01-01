@@ -1,6 +1,6 @@
 # MurajaahKu
 
-A game for practising Juz 26 to 30: guess the surah, guess the next verse, put the words of a
+A game for practising Juz 29 and 30: guess the surah, guess the next verse, put the words of a
 verse in order, and learn key words of Juz 30. Play it at [murajaahku.vercel.app](https://murajaahku.vercel.app). In Indonesian. No ads, and no account needed: Google sign-in is only for an optional backup.
 
 Built with Astro and React, packaged for Android with Capacitor. iOS is planned.

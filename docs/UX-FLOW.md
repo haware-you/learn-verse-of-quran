@@ -22,7 +22,7 @@ flowchart TD
 | Step | Asks | Notes |
 |---|---|---|
 | 1 | "Aku panggil kamu siapa?" | May stay empty. Also offers "Masuk dengan Google" to fetch earlier progress |
-| 2 | "Mau murajaah yang mana?" | Nothing yet, 10 surahs, half a juz, Juz 30, Juz 29, 1.5, 2, 3 or 5 juz, or pick by juz or surah |
+| 2 | "Mau murajaah yang mana?" | Nothing yet, 10 surahs, half a juz, Juz 30, Juz 29, 1.5 or 2 juz, or pick by juz or surah |
 | 3 | "Mau main berapa sesi sehari?" | Santai 1, Rutin 3, Semangat 5 |
 | 4 | "Coba satu soal dulu" | One practice question, not scored |
 

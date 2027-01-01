@@ -10,11 +10,10 @@ export type Verse = { key: string; s: number; a: number; ar: string; id: string;
 
 /** From An-Nas backwards, the order in which these surahs are usually learned. */
 export const PATH: number[] = raw.surahs.map((s) => s.n).reverse();
-export type Juz = 26 | 27 | 28 | 29 | 30;
-/** By where the surah begins. Adh-Dhariyat (51) runs on into Juz 27, and counts as Juz 26. */
-export const juzOf = (surah: number): Juz => (surah >= 78 ? 30 : surah >= 67 ? 29 : surah >= 58 ? 28 : surah >= 52 ? 27 : 26);
+export type Juz = 29 | 30;
+export const juzOf = (surah: number): Juz => (surah >= 78 ? 30 : 29);
 /** Each juz with its surahs, in path order. */
-export const JUZ: { juz: Juz; surahs: number[] }[] = ([30, 29, 28, 27, 26] as const).map((juz) => ({
+export const JUZ: { juz: Juz; surahs: number[] }[] = ([30, 29] as const).map((juz) => ({
   juz,
   surahs: PATH.filter((n) => juzOf(n) === juz),
 }));

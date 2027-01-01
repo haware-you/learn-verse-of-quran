@@ -9,8 +9,8 @@
  * WHAT IS LEFT OUT MATTERS MOST. Some verses are worded identically in two surahs, and
  * some are followed by different verses in different places. Asking about those would mark
  * a right answer wrong. They are found by comparing against the WHOLE Qur'an, not only
- * Juz 26 to 30, because a reader who knows the other place is still right. That is why all 114
- * files stay in the repository although 69 of them ship.
+ * Juz 29 and 30, because a reader who knows the other place is still right. That is why all 114
+ * files stay in the repository although 48 of them ship.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { plainArabic, standardTanween } from "../src/lib/arabic.ts";
@@ -49,10 +49,7 @@ const MAX_GUESS_WORDS = 21;
 const MAX_ANSWER_WORDS = 14;
 const wordCount = (ar: string) => ar.trim().split(/\s+/).length;
 
-/** Surahs 57 to 66 are mostly long verses. With the shorter limit some would have one question left. */
-const roomy = (surah: number) => surah >= 78 || (surah >= 57 && surah <= 66);
-
-const juz = files.filter((f) => f.surah >= 46);
+const juz = files.filter((f) => f.surah >= 67);
 // Questions run from An-Nas backwards, the order in which these surahs are usually learned.
 const questions: string[] = [];
 for (const f of [...juz].reverse()) {
@@ -62,7 +59,7 @@ for (const f of [...juz].reverse()) {
     const short = wordCount(v.ar) <= MAX_GUESS_WORDS;
     const next = f.verses[i + 1];
     if (short && surahsByText.get(plain)!.size === 1) questions.push(`surah|${key}`);
-    if (short && next && wordCount(next.ar) <= (roomy(f.surah) ? MAX_GUESS_WORDS : MAX_ANSWER_WORDS) && followers.get(plain)!.size === 1) questions.push(`next|${key}`);
+    if (short && next && wordCount(next.ar) <= (f.surah >= 78 ? MAX_GUESS_WORDS : MAX_ANSWER_WORDS) && followers.get(plain)!.size === 1) questions.push(`next|${key}`);
     const words = wordCount(v.ar);
     if (words >= MIN_WORDS && words <= MAX_WORDS) questions.push(`order|${key}`);
   });

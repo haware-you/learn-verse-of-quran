@@ -15,9 +15,7 @@ const PRESETS = [
   { label: "Juz 30 saja", detail: "1 juz", surahs: upTo(78) },
   { label: "Juz 29 saja", detail: "1 juz", surahs: JUZ.find((j) => j.juz === 29)!.surahs },
   { label: "1,5 juz", detail: through(72), surahs: upTo(72) },
-  { label: "2 juz", detail: "Juz 29 dan 30", surahs: upTo(67) },
-  { label: "3 juz", detail: "Juz 28 sampai 30", surahs: upTo(58) },
-  { label: "5 juz", detail: "Juz 26 sampai 30", surahs: PATH },
+  { label: "2 juz", detail: "Juz 29 dan 30", surahs: PATH },
 ];
 const same = (a: number[], b: number[]) => a.length === b.length && a.every((n) => b.includes(n));
 

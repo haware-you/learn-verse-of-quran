@@ -1,4 +1,5 @@
 import { Preferences } from "@capacitor/preferences";
+import { standardTanween } from "./arabic.ts";
 import { questionById, verses } from "./content.ts";
 import { correctOption, emptyState, type GameState, type Round } from "./game.ts";
 
@@ -38,6 +39,11 @@ function playable(round: Round): boolean {
   });
 }
 
+/** Puzzle words saved before 0.21.1 still hold the old tanween code points. */
+function withStandardTanween(round: Round): Round {
+  return { ...round, items: round.items.map((it) => ({ ...it, options: it.options.map(standardTanween) })) };
+}
+
 export const MAX_NAME = 20;
 /** One line, no stray spaces, short enough for the guide's bubble. */
 export function cleanName(name: unknown): string {
@@ -50,8 +56,9 @@ export function parseState(raw: string): GameState | null {
     let s = JSON.parse(raw);
     if (s?.v === 1) s = fromV1(s);
     if (s?.v !== 2 || typeof s.points !== "number" || !s.memory || !s.days) return null;
+    const open = s.open && withStandardTanween(s.open);
     const memory = Object.fromEntries(Object.entries(s.memory).filter(([id]) => questionById.has(id)));
-    return { ...emptyState(), ...s, name: cleanName(s.name), memory, open: s.open && playable(s.open) ? s.open : null } as GameState;
+    return { ...emptyState(), ...s, name: cleanName(s.name), memory, open: open && playable(open) ? open : null } as GameState;
   } catch {
     return null;
   }

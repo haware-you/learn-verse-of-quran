@@ -27,7 +27,7 @@ android {
     defaultConfig {
         applicationId "com.haqstudio.murajaahku"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 27
+        versionCode 28
         versionName "0.22.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {

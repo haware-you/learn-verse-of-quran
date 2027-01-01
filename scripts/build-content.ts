@@ -3,7 +3,8 @@
  *
  * Input: data/quran/*.json, from risan/quran-json v3.1.2 (CC-BY-SA 4.0). Arabic from The
  * Noble Qur'an Encyclopedia, Indonesian translation from Kemenag. Neither text is altered
- * here, and neither may be: QuranEnc's terms forbid modifying the translation.
+ * here, and neither may be: QuranEnc's terms forbid modifying the translation. The one
+ * conversion is of encoding, not text: see standardTanween.
  *
  * WHAT IS LEFT OUT MATTERS MOST. Some verses are worded identically in two surahs, and
  * some are followed by different verses in different places. Asking about those would mark
@@ -12,7 +13,7 @@
  * files stay in the repository although 48 of them ship.
  */
 import { readFileSync, writeFileSync } from "node:fs";
-import { plainArabic } from "../src/lib/arabic.ts";
+import { plainArabic, standardTanween } from "../src/lib/arabic.ts";
 
 type Surah = {
   surah: number;
@@ -82,7 +83,7 @@ if (new Set(words.map((w) => `${w.k}:${w.i}`)).size !== words.length) throw new 
 
 const out = {
   surahs: juz.map((f) => ({ n: f.surah, name: f.transliteration, ar: f.name })),
-  verses: juz.flatMap((f) => f.verses.map((v) => ({ s: f.surah, a: v.ayah, ar: v.ar.trim(), id: v.id }))),
+  verses: juz.flatMap((f) => f.verses.map((v) => ({ s: f.surah, a: v.ayah, ar: standardTanween(v.ar.trim()), id: v.id }))),
   questions,
   words,
 };

@@ -242,8 +242,27 @@ describe("saved state", () => {
     const { name: _n, ...older } = { ...emptyState(), points: 50 };
     expect(parseState(JSON.stringify(older))).toMatchObject({ points: 50, name: "" });
   });
+  it("keeps an unfinished puzzle saved with the old tanween code points", () => {
+    const q = questions.find((q) => q.type === "order" && verse(q.key).ar.includes("\u08F1"))!;
+    const item = dealItem(q, seeded());
+    const old = { ...item, options: item.options.map((w) => w.replaceAll("\u08F0", "\u0657").replaceAll("\u08F1", "\u065E").replaceAll("\u08F2", "\u0656")) };
+    const s: GameState = { ...emptyState(), open: { scope: { mode: "puzzle", surah: null }, items: [old], answers: [], hints: 0 } };
+    const loaded = parseState(JSON.stringify(s))!;
+    expect(loaded.open!.items).toEqual([item]);
+    expect(answer(loaded, choose(loaded, true), DAY).correct).toBe(true);
+  });
   it("forgets questions that no longer exist", () => {
     const s = { ...emptyState(), points: 50, memory: { "surah|1:1": { box: 1, dueOn: DAY, seen: 1, wrong: 0 } } };
     expect(parseState(JSON.stringify(s))).toMatchObject({ points: 50, memory: {} });
+  });
+});
+
+describe("Arabic text", () => {
+  // Amiri draws these three as other marks: dhammatain became a percent sign.
+  it("ships open tanween as the code points the font understands", () => {
+    const all = [...verses.values()].map((v) => v.ar).join(" ");
+    expect(all).not.toMatch(/[\u0656\u0657\u065E]/);
+    // The same counts as the King Fahd Complex's own Unicode text of Juz 29 and 30.
+    expect(["\u08F0", "\u08F1", "\u08F2"].map((c) => all.split(c).length - 1)).toEqual([282, 146, 173]);
   });
 });

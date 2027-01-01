@@ -27,7 +27,7 @@ branch.
 
 ## Sources and licences
 
-Code and design: © 2026 Haq Studio, all rights reserved. Versions up to 0.21.0 were MIT. See
+Code and design: © 2026 Haq Studio, all rights reserved. Versions up to 0.21.1 were MIT. See
 [LICENSE](LICENSE). Qur'an text and translation: [quran-json](https://github.com/risan/quran-json)
 3.1.2, CC BY-SA 4.0, with Arabic from The Noble Qur'an Encyclopedia and the Indonesian
 translation from Kemenag. Fonts: Amiri, Unbounded and Albert Sans, SIL OFL 1.1.

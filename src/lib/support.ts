@@ -5,7 +5,7 @@ import { canUpdate } from "./update.ts";
 export const QRIS: string = "";
 
 /** The maker's portfolio, for parents who need a website. Empty hides that part of /dukung.html. */
-export const PORTFOLIO: string = "";
+export const PORTFOLIO: string = "https://frontend-hawaree.vercel.app/";
 
 /** Nothing links to /dukung.html until there is a way to support. */
 export const SUPPORT_OPEN = QRIS !== "" || PORTFOLIO !== "";

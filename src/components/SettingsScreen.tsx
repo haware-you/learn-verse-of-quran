@@ -103,7 +103,7 @@ export function SettingsScreen({
           Privasi
         </a>
         <p className="small soft center credit">
-          Dibuat oleh Haq Studio
+          Dibuat oleh hawaree_yu dari Haq Studio
           <br />© 2026 Haq Studio
         </p>
       </footer>

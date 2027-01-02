@@ -1,18 +1,9 @@
 ---
-import { ChevronRight } from "lucide-react";
-import { Lantern } from "../components/Lantern.tsx";
 import Page from "../layouts/Page.astro";
-import { SAWERIA } from "../lib/support.ts";
-
-// Saweria has no link that fills in the amount, so the page says to type it there.
-const amounts = [
-  { price: "Rp15 ribu", fill: 0.2, strong: false },
-  { price: "Rp50 ribu", fill: 0.6, strong: false },
-  { price: "Rp99 ribu", fill: 1, strong: true },
-];
+import { PORTFOLIO, QRIS, SUPPORT_OPEN } from "../lib/support.ts";
 ---
 
-<Page title="Dukung MurajaahKu" description="MurajaahKu gratis dan tanpa iklan. Kalau mau, kamu bisa bantu biayanya.">
+<Page title="Dukung MurajaahKu" description="MurajaahKu gratis dan tanpa iklan. Kalau mau, kamu bisa bantu.">
   <div class="screen stack support">
     <a class="quiet back" href="/index.html">Kembali</a>
     <h1>Dukung MurajaahKu</h1>
@@ -26,45 +17,44 @@ const amounts = [
         </div>
       </div>
       <h2>Assalamu'alaikum</h2>
-      <p>Makasih udah pakai MurajaahKu. Aplikasinya gratis dan nggak ada iklannya. Dukunganmu dipakai buat biaya jalanin dan ngembangin aplikasi ini, termasuk waktu dan tenaga bikinnya.</p>
+      <p>Makasih udah pakai MurajaahKu. Game-nya gratis dan nggak ada iklannya. Dukunganmu dipakai buat biaya jalanin dan ngembangin aplikasi ini, termasuk waktu dan tenaga bikinnya.</p>
       <p>Yang sekarang gratis tetap gratis, kamu dukung atau nggak. Semoga Allah balas kebaikanmu. Aamiin.</p>
     </section>
 
-    <section class="stack" aria-labelledby="pick">
-      <h2 id="pick">Mau dukung berapa?</h2>
-      <ul class="felt amounts">
-        {amounts.map(({ price, fill, strong }) => (
-          <li>
-            <a href={SAWERIA || undefined} aria-disabled={SAWERIA ? undefined : "true"} role={SAWERIA ? undefined : "link"} target="_blank" rel="noopener">
-              <span class="pic"><Lantern fill={fill} strong={strong} size={34} /></span>
-              <span class="strong grow">{price}</span>
-              <ChevronRight size={22} aria-hidden="true" />
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p class="small soft center">
-        {SAWERIA
-          ? "Pembayarannya lewat Saweria. Nominalnya kamu isi di sana, dan boleh beda dari pilihan di atas."
-          : "Belum dibuka. Tunggu sebentar lagi, ya."}
-      </p>
-      <p class="small soft center">Khusus orang dewasa. Kalau kamu masih anak-anak, tanya orang tuamu dulu.</p>
-    </section>
+    {QRIS ? (
+      <section class="felt part">
+        <h2>Lewat QRIS</h2>
+        <p>Nominalnya bebas. Bisa dari e-wallet atau m-banking apa aja.</p>
+        <img class="qris" src={QRIS} alt="Kode QRIS untuk mendukung MurajaahKu" />
+        <a class="quiet full save" href={QRIS} download="qris-murajaahku.png">Simpan gambar QRIS</a>
+        <p class="small muted">Bayar dari HP yang sama? Simpan atau screenshot QRIS-nya, buka menu scan di aplikasi pembayaranmu, lalu pilih gambarnya dari galeri.</p>
+      </section>
+    ) : null}
+
+    {PORTFOLIO ? (
+      <section class="felt part">
+        <h2>Lewat kerja bareng</h2>
+        <p>Ayah Bunda punya bisnis yang perlu katalog digital atau website buat branding? Kita bisa ngobrol dan konsultasi dulu soal pembuatannya. Ini juga bantu MurajaahKu terus jalan.</p>
+        <a class="quiet full" href={PORTFOLIO} target="_blank" rel="noopener">Lihat portofolio</a>
+      </section>
+    ) : null}
+
+    <p class="small soft center">
+      {SUPPORT_OPEN ? "Halaman ini buat orang dewasa. Kalau kamu masih anak-anak, tanya orang tuamu dulu." : "Belum dibuka. Tunggu sebentar lagi, ya."}
+    </p>
   </div>
+  <script is:inline>
+    // The Android app cannot save a picture from a link. A screenshot works there.
+    if (window.androidBridge) document.querySelector(".save")?.remove();
+  </script>
 </Page>
 
 <style>
   .support { --gap: 1.25rem; }
   .back { align-self: start; justify-self: start; width: fit-content; }
-  .letter > * + * { margin-top: 0.75rem; }
+  .letter > * + *, .part > * + * { margin-top: 0.75rem; }
   .maker { display: flex; align-items: center; gap: 0.875rem; }
   .maker img { width: 64px; height: 64px; object-fit: cover; object-position: top; border-radius: 50%; background: var(--denim); }
-  .letter + section { margin-top: 1.5rem; }
-  .amounts { padding-block: 0.25rem; }
-  .amounts li + li { border-top: 2px solid var(--felt-edge); }
-  .amounts a { display: flex; align-items: center; gap: 1rem; min-height: 76px; color: inherit; text-decoration: none; transition: transform var(--spring); }
-  .amounts a:active { transform: scale(0.96); }
-  .amounts a[aria-disabled] { opacity: 0.55; pointer-events: none; }
-  .pic { display: grid; place-items: center; width: 56px; height: 60px; border-radius: 16px; background: var(--denim); }
-  .grow { flex: 1; }
+  /* White around the code, whatever the picture has, so scanners can find its edges. */
+  .qris { display: block; width: 100%; max-width: 320px; height: auto; margin-inline: auto; padding: 0.75rem; border-radius: 16px; background: #fff; }
 </style>

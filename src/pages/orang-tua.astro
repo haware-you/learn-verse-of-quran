@@ -5,7 +5,7 @@ import "@fontsource/amiri/arabic-400.css";
 import "../styles/app.css";
 import "../styles/kenalan.css";
 import { Lantern } from "../components/Lantern.tsx";
-import { SAWERIA } from "../lib/support.ts";
+import { SUPPORT_OPEN } from "../lib/support.ts";
 import { PATH, reference, surahName, verse, vocabulary, wordOf } from "../lib/content.ts";
 
 const site = "https://murajaahku.vercel.app";
@@ -13,7 +13,7 @@ const site = "https://murajaahku.vercel.app";
 // is the number of downloads from the website. See /unduhan.html.
 const apk = "https://github.com/haware-you/learn-verse-of-quran/releases/latest/download/MurajaahKu-Android.apk";
 const title = "MurajaahKu untuk orang tua";
-const description = "Anak bosan murajaah? Ulang hafalan Juz 29 dan 30 lewat sesi pendek berisi 5 soal. Tanpa iklan dan nggak wajib punya akun.";
+const description = "Anak bosan murajaah? Ulang hafalan Juz 29 dan 30 lewat sesi pendek berisi 5 soal. Game-nya tanpa iklan dan nggak wajib punya akun.";
 
 // The three questions a parent can try. Verses and meanings come from the app's own data.
 const orphan = vocabulary.find((q) => q.id === "mean|107:2|3")!;
@@ -95,7 +95,7 @@ const faq = [
           <p class="lead">MurajaahKu bantu anak mengulang hafalan Juz 29 dan 30 lewat lima soal pendek, tanpa timer.</p>
           <a class="btn" href="/index.html">Main di browser</a>
           <a class="quiet" href="#android">Download APK Android</a>
-          <p class="note">Tanpa iklan dan nggak wajib punya akun. Bisa di HP atau laptop.</p>
+          <p class="note">Game-nya tanpa iklan dan nggak wajib punya akun. Bisa di HP atau laptop.</p>
         </div>
 
         <div class="stage">
@@ -189,7 +189,7 @@ const faq = [
           <div>
             <h3>Yang bisa kamu harapkan</h3>
             <ul>
-              <li>Nggak ada iklan.</li>
+              <li>Nggak ada iklan di dalam game.</li>
               <li>Nggak perlu akun, dan progres tersimpan di perangkat.</li>
               <li>Teks Arab dan terjemahan Kementerian Agama ditampilkan apa adanya.</li>
               <li>Ada target harian yang bisa kamu atur bareng anak.</li>
@@ -247,7 +247,7 @@ const faq = [
 
     <footer class="foot">
       <a href="/privasi.html">Kebijakan privasi</a>
-      {SAWERIA ? <a href="/dukung.html">Dukung MurajaahKu</a> : null}
+      {SUPPORT_OPEN ? <a href="/dukung.html">Dukung MurajaahKu</a> : null}
       <a href="/hapus-akun.html">Hapus akun</a>
       <a href="/sumber.html">Sumber teks</a>
       <a href="mailto:catalyststudio001@gmail.com">catalyststudio001@gmail.com</a>
